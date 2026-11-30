@@ -7,7 +7,7 @@
 
 ## 1. Immediate GitHub & GitHub Pages Activation (5 Minutes)
 
-1. **Push staged release (`dist/github_release_staging/`):**
+1. **Verify `main` branch GitHub Pages files:**
    - Ensure `docs/index.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/llms.txt`, and `.github/workflows/pages.yml` are on `main`.
 2. **Enable GitHub Pages:**
    - GitHub Repo -> **Settings** -> **Pages** -> **Source**: select **GitHub Actions**.
@@ -53,9 +53,9 @@
 
 ## 3. Hugging Face & PyPI Discoverability (10 Minutes)
 
-1. **Sync Hugging Face Space (`dist/hf_space_pace_studio/` -> `huggingface.co/spaces/sajjadi/pace-studio`):**
+1. **Sync Hugging Face Space (`huggingface.co/spaces/sajjadi/pace-studio`):**
    - Push updated `index.html` (with `citation_*`, Schema.org JSON-LD, and canonical tags) and `README.md` (with expanded tags and official links).
-2. **Publish `pace-eval` to PyPI (from `dist/github_release_staging/`):**
+2. **Publish `pace-eval` to PyPI (from the repository root):**
    ```bash
    python -m build
    twine upload dist/*

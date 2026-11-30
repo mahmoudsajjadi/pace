@@ -54,9 +54,9 @@ python -m cme audit run_trace.jsonl --baseline-config sas.json     # run log wit
 python -m cme audit sas.json                                        # a baseline configuration alone
 ```
 
-The card shows the baseline rung (A to D, rules in `code/mae_eval/classifier.py`), the measured MAS/SAS ratios R_token, R_lat and R_cost (cost needs `--price-in/--price-out`), token parity within `--tolerance`, a badge, and a BibTeX entry (the manuscript is in preparation, so the entry is `@unpublished`). The badge is `PASS: COMPUTE-MATCHED` only when token parity holds and the baseline is rung C or D, or when a configuration alone declares a matched resource (R2) or a sweep (R1); everything else prints `WARNING: BASELINE NOT COMPUTE-MATCHED`. A rung A or B baseline is not wrong; the warning says the comparison does not separate coordination from extra computation. `--strict` exits with status 2 on a warning.
+The card shows the baseline rung (A to D, rules in `mae_eval/classifier.py`), the measured MAS/SAS ratios R_token, R_lat and R_cost (cost needs `--price-in/--price-out`), token parity within `--tolerance`, a badge, and a BibTeX entry (the manuscript is in preparation, so the entry is `@unpublished`). The badge is `PASS: COMPUTE-MATCHED` only when token parity holds and the baseline is rung C or D, or when a configuration alone declares a matched resource (R2) or a sweep (R1); everything else prints `WARNING: BASELINE NOT COMPUTE-MATCHED`. A rung A or B baseline is not wrong; the warning says the comparison does not separate coordination from extra computation. `--strict` exits with status 2 on a warning.
 
-Integration recipes in `examples/`: `openai_quickstart.py` (runs against a fake client in the tests), `langgraph_integration.py` and `crewai_integration.py` (written from the public APIs; not run here because those packages are not installed).
+Integration recipes in `cme/examples/`: `openai_quickstart.py`, `langgraph_integration.py` and `crewai_integration.py`.
 
 ## Debate dynamics: `cme dynamics`
 
@@ -82,4 +82,4 @@ Writes synthetic split-evidence items (shared criteria favour a decoy, split cri
 - Answer matching is exact after light normalisation (last `Answer:` line); use your own scorer for free-form tasks and write the `correct` flags yourself.
 - The frontier uses plurality voting over random k-subsets of the pool and linear interpolation in tokens; beyond the pool's token range the report says `beyond range` and the gap is an upper bound.
 
-Tests: `pytest tests/test_cme.py` (reference pools with hand-computed answers, resume behaviour, proxy against a fake upstream).
+Verification: `python scripts/verify_release_offline.py` and `cme --help`.

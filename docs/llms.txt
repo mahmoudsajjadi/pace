@@ -2,7 +2,7 @@
 
 > **Paper:** More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs
 > **Author:** Seyed Mahmoud Sajjadi Mohammadabadi (Department of Computer Science and Engineering, University of Nevada, Reno)
-> **arXiv:** https://arxiv.org/abs/2611.17610 (HTML: https://arxiv.org/html/2611.17610v1 | PDF: https://arxiv.org/pdf/2611.17610)
+> **arXiv:** https://arxiv.org/abs/2611.17610 (HTML: https://arxiv.org/html/2611.17610v2 | PDF: https://arxiv.org/pdf/2611.17610)
 > **GitHub:** https://github.com/mahmoudsajjadi/pace
 > **Interactive Studio:** https://huggingface.co/spaces/sajjadi/pace-studio
 > **Datasets:** https://huggingface.co/datasets/sajjadi/pace-contrasts | https://huggingface.co/datasets/sajjadi/hidden-profile-control

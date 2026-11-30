@@ -5,7 +5,7 @@
 ## 1. Open-Source Ecosystem PR Targets (This Week)
 
 1. **UK AISI Inspect AI (`UKGovernmentBEIS/inspect_ai` / `inspect_evals`)**
-   - `code/pace/importers.py` and `code/pace/cli.py` now natively support `pace import-logs --format inspect`.
+   - `pace/importers.py` and `pace/cli.py` now natively support `pace import-logs --format inspect`.
    - **PR Title:** `docs(evals): add PACE compute-parity & baseline-ladder audit recipe for multi-agent solvers`
    - **PR Body:**
      > When evaluating multi-agent solvers (e.g., debate, sub-agent delegation, or Mixture-of-Agents) in Inspect AI, comparing against a single pass ($k=1$) confounds inter-agent coordination with independent sample multiplicity and expanded test-time compute.
