@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACE Appendix and Rebuttal Kit (ICML, ICLR, NeurIPS, ACL)</title>
+  <meta name="description" content="Copy-paste LaTeX PACE Evaluation Card, token-equated pool sizing command, and methodology citation template for multi-agent LLM papers and rebuttals.">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; color: #1f2937; max-width: 840px; margin: 2.5rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.3rem; margin-top: 2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    pre { background: #111827; color: #f9fafb; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; position: relative; }
+    button.copy-btn { background: #176b68; color: #fff; border: 0; border-radius: 4px; padding: 0.35rem 0.75rem; font-size: 0.82rem; cursor: pointer; margin-bottom: 0.5rem; }
+    button.copy-btn:hover { background: #115350; }
+    .meta { color: #4b5563; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    a { color: #176b68; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .nav { margin-bottom: 1.5rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="../">PACE Home</a> &middot;
+    <a href="../blog/">Practical Guide</a> &middot;
+    <a href="../workbench.html">Local Workbench</a> &middot;
+    <a href="https://huggingface.co/spaces/sajjadi/pace-studio" target="_blank" rel="noopener">PACE Studio</a> &middot;
+    <a href="https://arxiv.org/abs/2611.17610" target="_blank" rel="noopener">arXiv:2611.17610</a>
+  </div>
+
+  <h1>PACE Appendix and Rebuttal Kit</h1>
+  <p class="meta">Ready-to-use commands, booktabs LaTeX evaluation card, and citation text for multi-agent LLM submissions and rebuttals (ICML, ICLR, NeurIPS, ACL, COLM).</p>
+
+  <h2>1. Size a Token-Equated Single-Agent Baseline in One Command</h2>
+  <p>Install <code>pace-eval</code> and compute the token-equated independent sample pool size <code>k_tok</code> before running experiments or answering a compute-parity review question:</p>
+  <button class="copy-btn" onclick="copyBlock('cmd1', this)">Copy Command</button>
+  <pre id="cmd1"><code>pip install pace-eval
+pace pool-size --agents 4 --rounds 3 --prompt-tokens 400 --msg-tokens 100
+# Output: k_tok = 16.800 (r = 0.2000)
+# Credit a gain: beat >= 17 independent samples. Rule out a gain: <= 16 samples match or beat the multi-agent arm.</code></pre>
+
+  <h2>2. Generate a PACE Evaluation Card From Existing Logs</h2>
+  <p>Import existing evaluation traces (including Inspect AI JSON logs) and export a LaTeX card:</p>
+  <button class="copy-btn" onclick="copyBlock('cmd2', this)">Copy Command</button>
+  <pre id="cmd2"><code>pace import-logs --format inspect --input eval_log.json --output trace.jsonl
+pace card trace.jsonl --latex --output pace_card.tex</code></pre>
+
+  <h2>3. Copy-Paste LaTeX PACE Evaluation Card (Appendix or Rebuttal)</h2>
+  <p>Requires <code>\usepackage{booktabs}</code>. Replace bracketed values with your measured quantities and mark unmeasured axes as <code>n/a</code> rather than imputing them.</p>
+  <button class="copy-btn" onclick="copyBlock('latex-card', this)">Copy LaTeX Table</button>
+  <pre id="latex-card"><code>\begin{table}[t]
+\centering
+\caption{PACE Evaluation Card for [System Name] on [Benchmark] ($n = [N]$ items). Unmeasured resource axes are reported as n/a.}
+\label{tab:pace_card}
+\begin{tabular}{lll}
+\toprule
+Field &amp; Multi-Agent Arm &amp; Noncommunicating Baseline \\
+\midrule
+Baseline category &amp; [Architecture, e.g., 4-agent debate] &amp; [Category B / C, e.g., $k = 17$ self-consistency] \\
+Total tokens / item ($R_{\mathrm{token}}$) &amp; [e.g., 8{,}400] &amp; [e.g., 8{,}500] \\
+Thinking tokens / item ($R_{\mathrm{reason}}$) &amp; [value or n/a] &amp; [value or n/a] \\
+Monetary cost / item ($R_{\mathrm{cost}}$) &amp; [value or n/a] &amp; [value or n/a] \\
+Execution latency ($R_{\mathrm{lat}}$) &amp; [value or n/a] &amp; [value or n/a] \\
+Independent samples ($R_{\mathrm{sample}}$) &amp; [e.g., 4 initial draws] &amp; [e.g., 17 draws] \\
+External tool / verifier calls ($R_{\mathrm{sys}}$) &amp; [matched / none] &amp; [matched / none] \\
+Accuracy (95\% paired bootstrap CI) &amp; [e.g., 0.612] &amp; [e.g., 0.594] \\
+Frontier gap $\Delta$ (95\% CI) &amp; \multicolumn{2}{l}{[e.g., $+0.018$ ($-0.012, +0.048$)]} \\
+Directional feasibility verdict &amp; \multicolumn{2}{l}{[Ahead / Not ahead / Undetermined on declared axes $\mathcal{J}$]} \\
+\bottomrule
+\end{tabular}
+\end{table}</code></pre>
+
+  <h2>4. Methodology and Related Work Paragraph (LaTeX)</h2>
+  <p>Drop-in prose summarizing the baseline taxonomy and token-equated pool sizing rule:</p>
+  <button class="copy-btn" onclick="copyBlock('latex-prose', this)">Copy LaTeX Prose</button>
+  <pre id="latex-prose"><code>To separate inter-agent communication from extra independent sampling and expanded inference compute, we follow Parity-Aware Compute Evaluation (PACE) \citep{sajjadi2026more}. We report a resource vector with six dimensions (thinking tokens, total tokens, monetary cost, execution latency, independent sample count, and external tool or verifier calls) and compare our multi-agent system against a noncommunicating baseline on the four-category baseline ladder (Category~A: single greedy pass; Category~B: sampled baseline; Category~C: budget-matched baseline; Category~D: compute-cost Pareto frontier). Under previous-round message passing, the token-equated independent sample pool is $k_{\mathrm{tok}} = KT + (T - 1)K(K - 1)r$ with completion share $r = \ell / (c_p + \ell)$; we round up to $\lceil k_{\mathrm{tok}} \rceil$ samples when testing for a positive coordination gain and round down to $\lfloor k_{\mathrm{tok}} \rfloor$ when testing whether a lower-budget noncommunicating baseline matches or exceeds the multi-agent arm.</code></pre>
+
+  <h2>5. BibTeX Entry</h2>
+  <button class="copy-btn" onclick="copyBlock('bibtex', this)">Copy BibTeX</button>
+  <pre id="bibtex"><code>@article{sajjadi2026more,
+  title         = {PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs},
+  author        = {Sajjadi Mohammadabadi, Seyed Mahmoud},
+  journal       = {arXiv preprint arXiv:2611.17610},
+  year          = {2026},
+  eprint        = {2611.17610},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  doi           = {10.48550/arXiv.2611.17610},
+  url           = {https://arxiv.org/abs/2611.17610}
+}</code></pre>
+
+  <script>
+    function copyBlock(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.innerText;
+        btn.innerText = 'Copied';
+        setTimeout(() => { btn.innerText = prev; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

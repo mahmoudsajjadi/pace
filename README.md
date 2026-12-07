@@ -7,7 +7,7 @@
 **Correspondence:** `mahmoud.sajjadi@unr.edu`  
 **Repository:** [https://github.com/mahmoudsajjadi/pace](https://github.com/mahmoudsajjadi/pace)  
 **arXiv Preprint:** [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) ([HTML version](https://arxiv.org/html/2611.17610v2))  
-**Paper & Studio:** Preprint: [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) | Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Interactive Studio: [PACE Studio (HF Space)](https://huggingface.co/spaces/sajjadi/pace-studio) ([Local Workbench](docs/workbench.html))
+**Paper & Studio:** Preprint: [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) | Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Interactive Studio: [PACE Studio (HF Space)](https://huggingface.co/spaces/sajjadi/pace-studio) ([Local Workbench](docs/workbench.html)) | [ICML / ICLR Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/)
 
 [![arXiv:2611.17610](https://img.shields.io/badge/arXiv-2611.17610-b31b1b.svg)](https://arxiv.org/abs/2611.17610)
 [![Upvote on Hugging Face](https://img.shields.io/badge/🤗_Upvote_Paper-Hugging_Face_Daily_Papers-ffd21e.svg)](https://huggingface.co/papers/2611.17610)
