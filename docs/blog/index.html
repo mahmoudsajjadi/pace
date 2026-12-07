@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Are Your AI Agents Actually Better, or Just Using More Compute? — PACE</title>
+  <title>Are Your AI Agents Actually Better, or Just Using More Compute?: PACE</title>
   <meta name="description" content="How to check whether a multi-agent LLM system beats a single model that is given the same token budget.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -24,6 +24,7 @@
   <h1>Are Your AI Agents Actually Better, or Just Using More Compute?</h1>
   <p><em>How to check whether a multi-agent LLM system beats a single model that is given the same token budget.</em></p>
   <p><a href="wunderlich-case-study.html">Worked case study using public MMLU-Pro runs from Wunderlich et al.</a></p>
+  <p><a href="mast-case-study.html">Resource accounting of the public MAST AG2 failure traces</a> · <a href="mast-interventions-case-study.html">What the MAST AG2 intervention runs support, and what they cost</a></p>
   <hr>
   <p>A debate between five agents over three rounds makes fifteen model calls, and in every round after the first each agent also reads what its peers wrote. Many evaluations compare that system against <strong>one greedy call</strong> from a single model. When the multi-agent system wins, three things are tangled together: communication between agents, the extra independent samples, and the extra test-time compute.</p>
   <p>The fix is to compare against a single model that gets to spend the same tokens, for example by sampling several answers and taking a majority vote (self-consistency). I wrote PACE to make that comparison routine.</p>

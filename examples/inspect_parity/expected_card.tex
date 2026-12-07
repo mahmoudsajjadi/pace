@@ -1,0 +1,31 @@
+% PACE Evaluation Card, pace-eval 0.3.0. Requires \usepackage{booktabs}.
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{PACE Evaluation Card (resource-matched comparison). Resources are means per item. Accuracy gap with a 95\% interval (paired bootstrap over items, 2000 resamples, seed 0). n/r: not recorded in the logs (not zero).}
+\label{tab:pace-card}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Field & MAS & SAS baseline \\
+\midrule
+Baseline category & \multicolumn{2}{l}{C (verified)} \\
+Paired items & \multicolumn{2}{l}{40 (unpaired: 0 MAS, 0 SAS)} \\
+Trials & $1.00$ & $1.00$ \\
+Samples & n/a & 7 \\
+Aggregation & final-round score & plurality vote \\
+Accuracy & $0.725$ & $0.758$ \\
+Tokens & $3600$ & $3500$ \\
+Reasoning tokens & n/r & n/r \\
+Calls & $6.00$ & $7.00$ \\
+Cost (USD) & n/r & n/r \\
+Latency (s), summed & $6.00$ & $7.00$ \\
+Tool calls & n/r & n/r \\
+Verifier calls & n/r & n/r \\
+\midrule
+Token ratio (MAS/SAS) & \multicolumn{2}{l}{$1.03$} \\
+Accuracy gap (MAS $-$ SAS) & \multicolumn{2}{l}{$-0.033$ [$-0.233$, $0.163$]} \\
+Verdict & \multicolumn{2}{l}{\textsc{inconclusive}} \\
+\bottomrule
+\end{tabular}
+\end{table}

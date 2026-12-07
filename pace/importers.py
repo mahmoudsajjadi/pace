@@ -189,6 +189,130 @@ def import_inspect(records: list[Any]) -> list[ItemLog]:
     return result
 
 
+INSPECT_EXTRA_HINT = (
+    "reading a native Inspect AI .eval log needs the inspect_ai package: pip install 'pace-eval[inspect]' (or pip install inspect_ai). "
+    "Alternatively convert the log to JSON with `inspect log convert --to json <log.eval> --output-dir <dir>` and pass the .json file."
+)
+
+
+def read_inspect_log(path: str | Path) -> dict[str, Any]:
+    """Read an Inspect AI EvalLog as a plain dict.
+
+    ``.json`` logs are parsed with the standard library. Native ``.eval`` logs (a zip container) are read with Inspect's supported reader,
+    ``inspect_ai.log.read_eval_log``, which is an optional dependency (``pip install 'pace-eval[inspect]'``).
+    """
+    path = Path(path)
+    if path.suffix.lower() != ".eval":
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(value, dict):
+            raise ValueError("%s is not an Inspect EvalLog (expected a JSON object)" % path)
+        return value
+    try:
+        from inspect_ai.log import read_eval_log  # type: ignore
+    except ImportError:
+        raise ImportError(INSPECT_EXTRA_HINT) from None
+    log = read_eval_log(str(path))
+    if hasattr(log, "model_dump"):
+        return log.model_dump(mode="json", exclude_none=True)
+    if hasattr(log, "dict"):
+        return log.dict()
+    raise TypeError("unexpected object returned by inspect_ai.log.read_eval_log")
+
+
+_INSPECT_VALUE = {"C": 1.0, "I": 0.0, "P": 0.5, "N": 0.0}
+
+
+def _inspect_score(scores: Any, scorer: str | None) -> tuple[float | None, str | None]:
+    """Score (in [0, 1]) and extracted answer from a sample's ``scores``; (None, None) when the sample was not scored."""
+    if not isinstance(scores, dict) or not scores:
+        return None, None
+    if scorer is not None:
+        if scorer not in scores:
+            raise ValueError("scorer %r not found; available: %s" % (scorer, ", ".join(scores)))
+        chosen = scores[scorer]
+    else:
+        chosen = next(iter(scores.values()))
+    value, answer = (chosen.get("value"), chosen.get("answer")) if isinstance(chosen, dict) else (chosen, None)
+    if isinstance(value, bool):
+        return (1.0 if value else 0.0), answer
+    if isinstance(value, str):
+        if value.upper() in _INSPECT_VALUE:
+            return _INSPECT_VALUE[value.upper()], answer
+        try:
+            value = float(value)
+        except ValueError:
+            return None, answer
+    if isinstance(value, (int, float)):
+        return float(value), answer
+    return None, answer
+
+
+def _usage_sum(usage: Any, *keys: str) -> float | None:
+    """Sum of the first present key over the models in an Inspect ``model_usage`` map; None when no model reports any of the keys."""
+    if not isinstance(usage, dict) or not usage:
+        return None
+    values = []
+    for per_model in usage.values():
+        if not isinstance(per_model, dict):
+            continue
+        for key in keys:
+            if per_model.get(key) is not None:
+                values.append(float(per_model[key]))
+                break
+    return sum(values) if values else None
+
+
+def inspect_rows(log: str | Path | dict[str, Any], *, epochs_as: str = "trials", scorer: str | None = None) -> list[dict[str, Any]]:
+    """One audit row per Inspect sample and epoch, for :func:`pace.audit` and :func:`pace.compare`.
+
+    ``epochs_as="trials"`` (default) treats Inspect epochs as repeated runs of the same system (use it for a multi-agent log); ``"samples"``
+    treats them as independent samples of one baseline (use it for a single-agent log run with ``epochs=k``), so ``pace.compare`` can vote over them.
+
+    Fields: item_id (sample id), trial_id or sample_id (epoch), correct (C=1, I=0, P=0.5, N=0, or a numeric value), answer (the scorer's
+    extracted answer), gold (target), prompt/completion/reasoning/cached tokens summed over ``model_usage`` (None when the sample has no usage),
+    calls (the number of model events when the log stores events, else None), latency_s (``total_time`` when present) and model_id.
+
+    Inspect's own epoch reducers act on scores. The ``mode`` reducer takes the most common score, which over binary C/I scores is not the
+    plurality vote over extracted answers: with answers A, A, B, C, D and gold A, the vote picks A (correct) while the mode of C, C, I, I, I is
+    I. PACE therefore reads the per-epoch samples and votes over the extracted answers itself; reductions stored in the log are ignored.
+    """
+    if epochs_as not in ("trials", "samples"):
+        raise ValueError("epochs_as must be 'trials' or 'samples'")
+    value = log if isinstance(log, dict) else read_inspect_log(log)
+    meta = value.get("eval", {}) if isinstance(value.get("eval"), dict) else {}
+    model = meta.get("model")
+    rows: list[dict[str, Any]] = []
+    for sample in value.get("samples") or []:
+        if not isinstance(sample, dict):
+            continue
+        score, answer = _inspect_score(sample.get("scores"), scorer)
+        target = sample.get("target")
+        if isinstance(target, list):
+            target = target[0] if len(target) == 1 else None
+        usage = sample.get("model_usage")
+        events = sample.get("events")
+        epoch = sample.get("epoch", 1)
+        row = {
+            "item_id": str(sample.get("id")),
+            "correct": score,
+            "answer": answer,
+            "gold": target,
+            "prompt_tokens": _usage_sum(usage, "input_tokens"),
+            "completion_tokens": _usage_sum(usage, "output_tokens"),
+            "reasoning_tokens": _usage_sum(usage, "reasoning_tokens"),
+            "cached_prompt_tokens": _usage_sum(usage, "input_tokens_cache_read"),
+            "total_tokens": _usage_sum(usage, "total_tokens"),
+            "calls": float(sum(1 for e in events if isinstance(e, dict) and e.get("event") == "model")) if isinstance(events, list) else None,
+            "latency_s": sample.get("total_time"),
+            "model_id": model,
+        }
+        row["trial_id" if epochs_as == "trials" else "sample_id"] = str(epoch)
+        rows.append(row)
+    if not rows:
+        raise ValueError("the Inspect log has no samples (was it written with samples, i.e. not header-only?)")
+    return rows
+
+
 LM_EVAL_METRICS = ("acc", "acc_norm", "exact_match", "pass@1", "em", "accuracy", "correct")
 
 
@@ -230,7 +354,7 @@ def load_and_import(path: str, format_name: str) -> list[ItemLog]:
     if format_name == "csv":
         with open(path, newline="", encoding="utf-8") as handle:
             return import_csv(list(csv.DictReader(handle)))
-    records = _records(path)
+    records = [read_inspect_log(path)] if format_name == "inspect" and str(path).lower().endswith(".eval") else _records(path)
     importer = {
         "autogen": import_autogen,
         "langgraph": import_langgraph,

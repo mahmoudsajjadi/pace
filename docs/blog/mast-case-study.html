@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A PACE resource accounting of the 38 annotated AG2 traces published with the MAST failure taxonomy: what the traces record, what they do not, and what can be concluded.">
+  <title>PACE accounting of the public MAST AG2 traces</title>
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/blog/mast-case-study.html">
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #1f2937; margin: 2.5rem auto; max-width: 52rem; padding: 0 1.25rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; }
+    a { color: #1d4ed8; }
+    pre { padding: 1rem; border-radius: .375rem; background: #111827; color: #f9fafb; overflow-x: auto; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; padding-bottom: .5rem; }
+    th, td { border-bottom: 1px solid #d1d5db; padding: .45rem .6rem; text-align: right; }
+    th:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <nav><a href="./">PACE blog</a></nav>
+  <main>
+    <h1>PACE accounting of the public MAST AG2 traces</h1>
+    <p>The MAST taxonomy classifies how multi-agent LLM systems fail. Its repository publishes annotated execution traces alongside <cite>Why Do Multi-Agent LLM Systems Fail?</cite> by Mert Cemri, Melissa Z. Pan, Shuyi Yang, and coauthors. This page applies PACE resource accounting to the 38 AG2 MathChat traces in <code>traces/AG2</code> and asks a narrow question: what do these traces record about the resources a run consumed, and what can and cannot be concluded from them? <a href="https://arxiv.org/abs/2503.13657">Paper</a> · <a href="https://github.com/multi-agent-systems-failure-taxonomy/MAST/tree/a70542e541b2104ef8fcd785778179e173fb8d70/traces/AG2">Traces at the pinned commit</a></p>
+    <p>Each trace is a conversation between an LLM assistant and a proxy agent that runs the assistant's code, on a perturbed grade-school math problem (perturbation types such as critical thinking, reversing an operation, or inserting a distraction). Each file also carries a correctness flag and yes or no labels for 22 MAST failure modes. This analysis does not evaluate MAST or AG2, and nothing here is endorsed by their authors.</p>
+
+    <h2>Run the example</h2>
+    <p>The script downloads the 38 files (about 0.3 MB) from the pinned commit once, checks each against the git blob hash recorded in the repository tree, and works offline afterwards. A local checkout of the same commit can be passed with <code>--source-dir</code>. The MAST repository does not state a license, so the traces are not copied into the PACE repository. <a href="https://github.com/mahmoudsajjadi/pace/blob/main/examples/mast_case_study.py">Example script</a></p>
+    <pre><code>python -m pip install pace-eval
+python examples/mast_case_study.py --out mast-output</code></pre>
+
+    <h2>What the traces record</h2>
+    <p>PACE describes a run by a resource vector: tokens, reasoning tokens, cost, latency, calls, independent samples, and tool or verifier calls. The AG2 traces store message text only. The script therefore counts what the text shows and leaves every other axis missing, rather than estimating tokens from characters.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Resource axes in the 38 AG2 traces.</caption>
+        <thead><tr><th scope="col">Axis</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Model-written messages per trace</th><td>observed (messages by the LLM assistant)</td></tr>
+          <tr><th scope="row">Characters of model-written text</th><td>observed (characters, not tokens)</td></tr>
+          <tr><th scope="row">Characters of transcript before each model-written message</th><td>observed (characters, not tokens)</td></tr>
+          <tr><th scope="row">Fixed "Continue" replies from the proxy</th><td>observed</td></tr>
+          <tr><th scope="row">Prompt, completion and reasoning tokens</th><td>not recorded</td></tr>
+          <tr><th scope="row">Cost and latency</th><td>not recorded</td></tr>
+          <tr><th scope="row">Single-agent baseline on the same problems</th><td>not available</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>pace.audit</code> reports the same picture: 2.76 calls per item (one per model-written message) and "not recorded (left missing, not set to zero)" on every token, cost and latency axis.</p>
+
+    <h2>Observable spend</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Per-trace quantities over the 38 traces (mean and median).</caption>
+        <thead><tr><th scope="col">Quantity</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Model-written messages</th><td>2.76</td><td>3</td></tr>
+          <tr><th scope="row">Characters of model-written text</th><td>1,370</td><td>1,130</td></tr>
+          <tr><th scope="row">Characters of transcript preceding the model-written messages (summed)</th><td>6,077</td><td>5,500</td></tr>
+          <tr><th scope="row">Fixed "Continue" replies</th><td>0.68</td><td>0.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Two patterns are visible without any token counts. First, the transcript that precedes the assistant's messages is 4.4 times longer, in characters, than the text the assistant writes. In a two-agent AG2 chat each reply is generated from the conversation so far, so if the full transcript is sent with every call, re-read context rather than generated text accounts for most of the text volume. The system prompt is not in the trace and is not counted. Second, 26 of the 105 model-written messages (25%) follow the proxy's fixed reply "Continue. Please keep solving the problem until you need to query.", and 19 of the 38 traces contain at least one such reply. These are turns spent because the conversation did not stop, the behavior that MAST's "Unaware of stopping conditions" label names.</p>
+
+    <h2>Outcome and failure labels</h2>
+    <p>Five of the 38 traces are flagged correct. We do not know how these 38 files were selected for annotation, so this share says nothing about AG2's accuracy. The five correct traces averaged 3.4 model-written messages against 2.67 for the 33 incorrect ones; with five traces, this is a description, not a finding.</p>
+    <p>31 of the 38 files carry a <code>_human</code> suffix. The table below uses only those files and only the labels that are set on at least five of them. The groups are small and overlap, so no test is reported.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Mean model-written messages and preceding-transcript characters, traces with versus without a label (31 files with the _human suffix).</caption>
+        <thead><tr><th scope="col">MAST label</th><th scope="col">Traces with label</th><th scope="col">Messages (with / without)</th><th scope="col">Transcript characters (with / without)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Evaluator agent fails to be critical</th><td>19</td><td>2.68 / 2.92</td><td>5,833 / 6,426</td></tr>
+          <tr><th scope="row">No attempt to verify outcome</th><td>7</td><td>3.29 / 2.62</td><td>8,037 / 5,487</td></tr>
+          <tr><th scope="row">Proceed with incorrect assumptions</th><td>7</td><td>2.57 / 2.83</td><td>5,565 / 6,208</td></tr>
+          <tr><th scope="row">Fail to detect ambiguities or contradictions</th><td>5</td><td>3.00 / 2.73</td><td>7,007 / 5,881</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What PACE can and cannot say here</h2>
+    <ul>
+      <li><strong>Supported:</strong> per-trace counts of model-written messages, generated characters, preceding-transcript characters and fixed replies, each traceable to the pinned files.</li>
+      <li><strong>Not supported:</strong> any token, cost or latency figure; any claim that one failure mode costs more compute than another (there are no tokens, and the label groups are small); and any comparison with a single-agent system, because no baseline was run on the same problems. With no baseline there is no PACE category (A to D) and no verdict.</li>
+      <li><strong>What would make the comparison possible:</strong> per-call usage logged with the traces (for example with <code>pace.PaceLogger</code> through LiteLLM), and a sampled single-agent arm on the same problems sized with <code>pace.plan_from_df</code>, so that <code>pace.compare</code> can check token parity.</li>
+    </ul>
+    <p>A second page uses the larger set of MAST intervention runs, where the same problems were solved under three AG2 configurations and six seeds. <a href="mast-interventions-case-study.html">PACE accounting of the MAST AG2 interventions</a> · <a href="https://arxiv.org/abs/2611.17610">PACE paper</a></p>
+  </main>
+</body>
+</html>

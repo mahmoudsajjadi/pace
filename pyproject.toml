@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pace-eval"
-version = "0.2.2"
+version = "0.3.0"
 description = "PACE: Parity-Aware Compute Evaluation for Multi-Agent LLMs (CLI, Resource Vector Auditor, Debate Dynamics & Browser Studio)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -37,7 +37,10 @@ dependencies = [
 
 [project.optional-dependencies]
 plot = ["matplotlib>=3.7.0"]
-dev = ["pytest>=7.4.0", "matplotlib>=3.7.0"]
+pandas = ["pandas>=1.5"]
+inspect = ["inspect_ai>=0.3"]
+litellm = ["litellm>=1.40"]
+dev = ["pytest>=7.4.0", "matplotlib>=3.7.0", "pandas>=1.5"]
 
 [project.urls]
 Homepage = "https://github.com/mahmoudsajjadi/pace"

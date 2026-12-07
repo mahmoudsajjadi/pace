@@ -1,0 +1,208 @@
+{
+  "source": {
+    "repository": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",
+    "revision": "a70542e541b2104ef8fcd785778179e173fb8d70",
+    "model": "gpt-4",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "configs": {
+      "baseline": "orig_prompt_orig_topology",
+      "prompt": "impr_prompt_orig_topology",
+      "topology": "impr_prompt_impr_topology"
+    }
+  },
+  "shared_items": 200,
+  "arms": {
+    "baseline": {
+      "config": "orig_prompt_orig_topology",
+      "items_scored": 200,
+      "accuracy_on_shared_items": 0.8498,
+      "accuracy_by_seed": {
+        "42": {
+          "items": 200,
+          "accuracy": 0.835
+        },
+        "43": {
+          "items": 200,
+          "accuracy": 0.85
+        },
+        "44": {
+          "items": 200,
+          "accuracy": 0.885
+        },
+        "45": {
+          "items": 197,
+          "accuracy": 0.8477
+        },
+        "46": {
+          "items": 199,
+          "accuracy": 0.8492
+        },
+        "47": {
+          "items": 199,
+          "accuracy": 0.8392
+        }
+      },
+      "per_item_means_on_shared_items": {
+        "model_messages": 2.609,
+        "model_chars": 1251.071,
+        "prior_transcript_chars": 6206.411,
+        "continue_replies": 0.458
+      },
+      "message_authors": {
+        "assistant": 1195
+      },
+      "pace_audit_summary": "PACE audit of list of 4304 dicts: 4304 rows, 200 items, 6 trials.\nAccuracy: 0.850 over 200 scored items.\n  total_tokens           not recorded (left missing, not set to zero)\n  prompt_tokens          not recorded (left missing, not set to zero)\n  completion_tokens      not recorded (left missing, not set to zero)\n  reasoning_tokens       not recorded (left missing, not set to zero)\n  cached_prompt_tokens   not recorded (left missing, not set to zero)\n  cost_usd               not recorded (left missing, not set to zero)\n  latency_s              not recorded (left missing, not set to zero)\n  calls                  2.61 per item over 200 of 200 items (complete: 3109 of 3109 call rows)\n  independent_samples    not recorded (left missing, not set to zero)\n  tool_calls             not recorded (left missing, not set to zero)\n  verifier_calls         not recorded (left missing, not set to zero)\nNote: 1195 rows carry a score but no resource field (final-answer rows, as pace.log_result writes them); they set the item's score and are not counted as calls.\nNote: no calls column was given, so each row is counted as one model call (pass rows_are_calls=False if rows are item-level totals)."
+    },
+    "prompt": {
+      "config": "impr_prompt_orig_topology",
+      "items_scored": 200,
+      "accuracy_on_shared_items": 0.8982,
+      "accuracy_by_seed": {
+        "42": {
+          "items": 200,
+          "accuracy": 0.905
+        },
+        "43": {
+          "items": 200,
+          "accuracy": 0.9
+        },
+        "44": {
+          "items": 200,
+          "accuracy": 0.905
+        },
+        "45": {
+          "items": 199,
+          "accuracy": 0.8844
+        },
+        "46": {
+          "items": 200,
+          "accuracy": 0.915
+        },
+        "47": {
+          "items": 200,
+          "accuracy": 0.88
+        }
+      },
+      "per_item_means_on_shared_items": {
+        "model_messages": 3.099,
+        "model_chars": 1899.879,
+        "prior_transcript_chars": 10664.165,
+        "continue_replies": 0.867
+      },
+      "message_authors": {
+        "assistant": 1199
+      },
+      "pace_audit_summary": "PACE audit of list of 4915 dicts: 4915 rows, 200 items, 6 trials.\nAccuracy: 0.898 over 200 scored items.\n  total_tokens           not recorded (left missing, not set to zero)\n  prompt_tokens          not recorded (left missing, not set to zero)\n  completion_tokens      not recorded (left missing, not set to zero)\n  reasoning_tokens       not recorded (left missing, not set to zero)\n  cached_prompt_tokens   not recorded (left missing, not set to zero)\n  cost_usd               not recorded (left missing, not set to zero)\n  latency_s              not recorded (left missing, not set to zero)\n  calls                  3.10 per item over 200 of 200 items (complete: 3716 of 3716 call rows)\n  independent_samples    not recorded (left missing, not set to zero)\n  tool_calls             not recorded (left missing, not set to zero)\n  verifier_calls         not recorded (left missing, not set to zero)\nNote: 1199 rows carry a score but no resource field (final-answer rows, as pace.log_result writes them); they set the item's score and are not counted as calls.\nNote: no calls column was given, so each row is counted as one model call (pass rows_are_calls=False if rows are item-level totals)."
+    },
+    "topology": {
+      "config": "impr_prompt_impr_topology",
+      "items_scored": 200,
+      "accuracy_on_shared_items": 0.8555,
+      "accuracy_by_seed": {
+        "42": {
+          "items": 200,
+          "accuracy": 0.84
+        },
+        "43": {
+          "items": 200,
+          "accuracy": 0.87
+        },
+        "44": {
+          "items": 200,
+          "accuracy": 0.85
+        },
+        "45": {
+          "items": 200,
+          "accuracy": 0.86
+        },
+        "46": {
+          "items": 199,
+          "accuracy": 0.8693
+        },
+        "47": {
+          "items": 200,
+          "accuracy": 0.845
+        }
+      },
+      "per_item_means_on_shared_items": {
+        "model_messages": 6.127,
+        "model_chars": 3148.339,
+        "prior_transcript_chars": 19309.847,
+        "continue_replies": 0.0
+      },
+      "message_authors": {
+        "Agent_Code_Executor": 1194,
+        "Agent_Problem_Solver": 1191,
+        "Agent_Verifier": 1130
+      },
+      "pace_audit_summary": "PACE audit of list of 8544 dicts: 8544 rows, 200 items, 6 trials.\nAccuracy: 0.855 over 200 scored items.\n  total_tokens           not recorded (left missing, not set to zero)\n  prompt_tokens          not recorded (left missing, not set to zero)\n  completion_tokens      not recorded (left missing, not set to zero)\n  reasoning_tokens       not recorded (left missing, not set to zero)\n  cached_prompt_tokens   not recorded (left missing, not set to zero)\n  cost_usd               not recorded (left missing, not set to zero)\n  latency_s              not recorded (left missing, not set to zero)\n  calls                  6.13 per item over 200 of 200 items (complete: 7345 of 7345 call rows)\n  independent_samples    not recorded (left missing, not set to zero)\n  tool_calls             not recorded (left missing, not set to zero)\n  verifier_calls         not recorded (left missing, not set to zero)\nNote: 1199 rows carry a score but no resource field (final-answer rows, as pace.log_result writes them); they set the item's score and are not counted as calls.\nNote: no calls column was given, so each row is counted as one model call (pass rows_are_calls=False if rows are item-level totals)."
+    }
+  },
+  "contrasts": {
+    "prompt_vs_baseline": {
+      "accuracy_gain": 0.0483,
+      "ci95": [
+        0.0256,
+        0.0727
+      ],
+      "interval": "paired bootstrap over 200 shared items, 4000 resamples, seed 0; seeds averaged within item",
+      "resource_ratios": {
+        "model_messages": 1.188,
+        "model_chars": 1.519,
+        "prior_transcript_chars": 1.718,
+        "continue_replies": 1.891
+      },
+      "items_better": 44,
+      "items_worse": 18,
+      "items_equal": 138
+    },
+    "topology_vs_baseline": {
+      "accuracy_gain": 0.0057,
+      "ci95": [
+        -0.0267,
+        0.0377
+      ],
+      "interval": "paired bootstrap over 200 shared items, 4000 resamples, seed 0; seeds averaged within item",
+      "resource_ratios": {
+        "model_messages": 2.348,
+        "model_chars": 2.517,
+        "prior_transcript_chars": 3.111,
+        "continue_replies": 0.0
+      },
+      "items_better": 40,
+      "items_worse": 44,
+      "items_equal": 116
+    },
+    "topology_vs_prompt": {
+      "accuracy_gain": -0.0427,
+      "ci95": [
+        -0.0707,
+        -0.0157
+      ],
+      "interval": "paired bootstrap over 200 shared items, 4000 resamples, seed 0; seeds averaged within item",
+      "resource_ratios": {
+        "model_messages": 1.977,
+        "model_chars": 1.657,
+        "prior_transcript_chars": 1.811,
+        "continue_replies": 0.0
+      },
+      "items_better": 22,
+      "items_worse": 51,
+      "items_equal": 127
+    }
+  },
+  "not_recorded": [
+    "prompt and completion tokens",
+    "cost",
+    "latency",
+    "group-chat speaker-selection calls (not written to the transcript)",
+    "a single-agent baseline on the same items"
+  ]
+}
