@@ -113,7 +113,7 @@ End-to-end examples, interactive Colab notebook, GitHub Action CI workflow, and 
 - [`notebooks/audit_your_log.ipynb`](notebooks/audit_your_log.ipynb) and [`notebooks/cme_quickstart.ipynb`](notebooks/cme_quickstart.ipynb)
 - [`pace/examples/openai_quickstart.py`](pace/examples/openai_quickstart.py), [`pace/examples/langgraph_integration.py`](pace/examples/langgraph_integration.py), and [`pace/examples/crewai_integration.py`](pace/examples/crewai_integration.py)
 - [`.github/workflows/pace_audit_action.yml`](.github/workflows/pace_audit_action.yml)
-- [`docs/index.html`](docs/index.html), [`docs/COMMUNITY_AND_PR_PLAYBOOK.md`](docs/COMMUNITY_AND_PR_PLAYBOOK.md), and [`.github/ISSUE_TEMPLATE/add_study_contrast.yml`](.github/ISSUE_TEMPLATE/add_study_contrast.yml)
+- [`docs/index.html`](docs/index.html), [`docs/EVALUATION_PATTERNS.md`](docs/EVALUATION_PATTERNS.md), [`docs/COMMUNITY_AND_PR_PLAYBOOK.md`](docs/COMMUNITY_AND_PR_PLAYBOOK.md), and [`.github/ISSUE_TEMPLATE/add_study_contrast.yml`](.github/ISSUE_TEMPLATE/add_study_contrast.yml)
 - Visual assets: [`docs/assets/pace_explainer.gif`](docs/assets/pace_explainer.gif), [`docs/assets/pace_cheatsheet.png`](docs/assets/pace_cheatsheet.png), and [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf)
 
 Legacy imports (`from cme ...` and `from mae_eval ...`) remain supported alongside `pace`.
