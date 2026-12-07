@@ -73,15 +73,24 @@ enforces directional resource feasibility, and measures the frontier gap relativ
 
 ---
 
-## Quickstart: the `pace` CLI & PACE Studio
+## Quickstart: Python API, `pace` CLI, and PACE Studio
 
-Install `pace-eval` from PyPI or from the repository root (`pyproject.toml`):
+Install `pace-eval` from PyPI:
 
 ```bash
-pip install pace-eval            # or: pip install -e .
+pip install pace-eval
 ```
 
-Core auditing, reporting, log import (including Inspect AI via `--format inspect`), and local GUI commands:
+Size a token-equated single-agent baseline in three lines of Python (`PACE`, Sajjadi Mohammadabadi, 2026):
+
+```python
+import pace
+
+plan = pace.plan_baseline(agents=3, rounds=2, prompt_tokens=400, msg_tokens=100)
+print(plan.k_tok, plan.pool_credit, plan.pool_refute)  # 7.2, 8, 7
+```
+
+Run an offline CSV/DataFrame comparison using [`examples/compare_existing_csv.py`](examples/compare_existing_csv.py), or use the CLI:
 
 ```bash
 pace studio                    # launches the zero-dependency browser UI (PACE Studio)
