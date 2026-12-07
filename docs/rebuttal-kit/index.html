@@ -75,7 +75,15 @@ Directional feasibility verdict &amp; \multicolumn{2}{l}{[Ahead / Not ahead / Un
   <button class="copy-btn" onclick="copyBlock('latex-prose', this)">Copy LaTeX Prose</button>
   <pre id="latex-prose"><code>To separate inter-agent communication from extra independent sampling and expanded inference compute, we follow Parity-Aware Compute Evaluation (PACE) \citep{sajjadi2026more}. We report a resource vector with six dimensions (thinking tokens, total tokens, monetary cost, execution latency, independent sample count, and external tool or verifier calls) and compare our multi-agent system against a noncommunicating baseline on the four-category baseline ladder (Category~A: single greedy pass; Category~B: sampled baseline; Category~C: budget-matched baseline; Category~D: compute-cost Pareto frontier). Under previous-round message passing, the token-equated independent sample pool is $k_{\mathrm{tok}} = KT + (T - 1)K(K - 1)r$ with completion share $r = \ell / (c_p + \ell)$; we round up to $\lceil k_{\mathrm{tok}} \rceil$ samples when testing for a positive coordination gain and round down to $\lfloor k_{\mathrm{tok}} \rfloor$ when testing whether a lower-budget noncommunicating baseline matches or exceeds the multi-agent arm.</code></pre>
 
-  <h2>5. BibTeX Entry</h2>
+  <h2>5. Neutral Reviewer Checklist (4 Questions)</h2>
+  <p>Paste-ready methodological questions for evaluating multi-agent LLM claims:</p>
+  <button class="copy-btn" onclick="copyBlock('reviewer-checklist', this)">Copy Checklist</button>
+  <pre id="reviewer-checklist"><code>1. Is the single-agent baseline sampled or budget-matched (PACE Category B/C), or a single greedy pass?
+2. Is the matched independent-sampling pool at least k_tok = KT + (T - 1)K(K - 1)r (rounding up to credit a gain, down to rule one out)?
+3. Do both the multi-agent system and the single-agent baseline receive the same external tools, retrieval budget, and verifiers?
+4. For claims about inter-agent communication, is there a control (such as a length-matched placebo) separating message content from context and compute expansion?</code></pre>
+
+  <h2>6. BibTeX Entry</h2>
   <button class="copy-btn" onclick="copyBlock('bibtex', this)">Copy BibTeX</button>
   <pre id="bibtex"><code>@article{sajjadi2026more,
   title         = {PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs},

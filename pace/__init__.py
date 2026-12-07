@@ -7,6 +7,26 @@ from .frontier import Pool, frontier_at, frontier_curve, frontier_gap, pav_incre
 from .report import build_report, to_latex
 from .client import wrap, track, log_result
 from .sdk import Session
+from .api import BaselinePlan, plan_baseline, plan_from_df, run_baseline, compare
+from .integrations.litellm_logger import trace
 
 __version__ = "0.2.2"
-__all__ = ["Pool", "frontier_at", "frontier_curve", "frontier_gap", "pav_increasing", "build_report", "to_latex", "wrap", "track", "log_result", "Session"]
+__all__ = [
+    "Pool",
+    "frontier_at",
+    "frontier_curve",
+    "frontier_gap",
+    "pav_increasing",
+    "build_report",
+    "to_latex",
+    "wrap",
+    "track",
+    "log_result",
+    "Session",
+    "BaselinePlan",
+    "plan_baseline",
+    "plan_from_df",
+    "run_baseline",
+    "compare",
+    "trace",
+]
