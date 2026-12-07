@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A worked PACE example using public MMLU-Pro self-consistency and debate logs from Wunderlich et al.">
+  <title>PACE case study on public MMLU-Pro runs</title>
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/blog/wunderlich-case-study.html">
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #1f2937; margin: 2.5rem auto; max-width: 52rem; padding: 0 1.25rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; }
+    a { color: #1d4ed8; }
+    pre { padding: 1rem; border-radius: .375rem; background: #111827; color: #f9fafb; overflow-x: auto; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    caption { text-align: left; padding-bottom: .5rem; }
+    th, td { border-bottom: 1px solid #d1d5db; padding: .45rem .6rem; text-align: right; }
+    th:first-child { text-align: left; }
+  </style>
+</head>
+<body>
+  <nav><a href="./">PACE blog</a></nav>
+  <main>
+    <h1>PACE case study on public MMLU-Pro runs</h1>
+    <p>This example applies PACE to two public MMLU-Pro runs using Llama 3.1 70B Instruct (GPTQ INT4). One run uses five self-consistency samples. The other uses two debate agents and two rounds. Both summaries cover 1,000 tasks. The runs come from the repository accompanying <cite>Multi-Agent Reasoning Improves Compute Efficiency: Pareto-Optimal Test-Time Scaling</cite> by Florian Valentin Wunderlich, Lars Benedikt Kaesberg, Jan Philip Wahle, Terry Ruas, and Bela Gipp. <a href="https://aclanthology.org/2026.acl-srw.1/">Paper</a> · <a href="https://github.com/Multi-Agent-LLMs/lm-evaluation-harness/tree/ac7fca3c68b197185768da6ec591dd6f87229f03/pipeline_evaluations/full_runs/leaderboard_mmlu_pro">Public logs and summaries</a></p>
+
+    <h2>Run the example</h2>
+    <p>From the PACE repository root, install the package and run the script. It downloads two pinned text logs and their companion JSON summaries, checks the token counters against both files, and writes two JSONL files, two cards, and a pool-size report. <a href="https://github.com/mahmoudsajjadi/pace/blob/main/examples/wunderlich_case_study.py">Example script</a> · <a href="https://pypi.org/project/pace-eval/">PyPI package</a></p>
+    <pre><code>python -m pip install pace-eval
+python examples/wunderlich_case_study.py --out wunderlich-output</code></pre>
+
+    <h2>Read the output</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Values reported in the two source summaries. GPU time is estimated in seconds.</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Self-consistency</th><th scope="col">Debate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Accuracy</th><td>0.669</td><td>0.693</td></tr>
+          <tr><th scope="row">Input tokens</th><td>5,007,023</td><td>6,059,570</td></tr>
+          <tr><th scope="row">Output tokens</th><td>2,356,115</td><td>1,602,706</td></tr>
+          <tr><th scope="row">Total tokens</th><td>7,363,138</td><td>7,662,276</td></tr>
+          <tr><th scope="row">Prefill (s)</th><td>294.37700964630227</td><td>169.93986378205128</td></tr>
+          <tr><th scope="row">Decode (s)</th><td>103.5772018187299</td><td>70.456579079582</td></tr>
+          <tr><th scope="row">Total estimated GPU time (s)</th><td>397.9542114650322</td><td>240.39644286163326</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In this pair, debate used more total tokens and had lower estimated GPU time. The authors estimate prefill and decode time from compute and memory transfer, then sum the two estimates. The converter preserves all three reported time fields in the JSONL. <a href="https://raw.githubusercontent.com/Multi-Agent-LLMs/lm-evaluation-harness/ac7fca3c68b197185768da6ec591dd6f87229f03/pipeline_evaluations/compute_estimation_formulas.md">Runtime estimation formulas</a></p>
+    <p><code>pace card</code> reproduces each total as <code>resource_vector.r_token</code>. Each JSONL row represents a whole run because the source files report costs at that level. The generated card's item and call counts, baseline label, and round fields reflect the aggregate row. The estimated GPU times stay in the JSONL, and the card's measured latency field is empty.</p>
+    <p><code>pace pool-size</code> returns about 4.64 token-equivalent samples and recommends a pool of 8. The script divides each self-consistency token total by the number of configured samples across all tasks and uses those averages as prompt and message length estimates. It models each agent as reading its peers' previous-round messages. This is a token-budget planning calculation. The two archived runs have different budgets on both resource axes, so the reported accuracies do not establish a matched-budget effect. <a href="https://arxiv.org/abs/2611.17610">PACE paper</a></p>
+  </main>
+</body>
+</html>
