@@ -238,7 +238,8 @@ pre{
   <div class="topbar-inner">
     <a class="brand" href="#">PACE · arXiv:2611.17610</a>
     <div class="nav-btns">
-      <a class="btn primary" href="https://huggingface.co/spaces/sajjadi/pace-studio" target="_blank" rel="noopener">Launch PACE Studio</a>
+      <a class="btn primary" href="explore/">Interactive Explorer</a>
+      <a class="btn" href="https://huggingface.co/spaces/sajjadi/pace-studio" target="_blank" rel="noopener">PACE Studio</a>
       <a class="btn" href="metrics/">Metrics</a>
       <a class="btn" href="faq/">FAQ</a>
       <a class="btn" href="cite/">Cite</a>
@@ -259,6 +260,29 @@ pre{
     <a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a> ·
     <a href="https://doi.org/10.5281/zenodo.24286397">Zenodo DOI: 10.5281/zenodo.24286397</a>
   </div>
+
+<!-- PACE-EXPLORER:START -->
+  <section id="pace-home-explorer" aria-labelledby="pace-home-demo-title" style="margin:20px 0 26px;padding:20px;border:1px solid #c7dedb;border-radius:12px;background:#f4faf9;color:#142b35">
+    <p style="font-weight:750;color:#066b61;font-size:.8rem;letter-spacing:.08em;margin:0 0 8px">INTERACTIVE TEACHING DEMO · SYNTHETIC DATA</p>
+    <h2 id="pace-home-demo-title" style="margin:0 0 8px">Same agent. Different baseline.</h2>
+    <p>Target: <strong>80% accuracy · 200 tokens/item.</strong> Choose a reference policy to see how the conclusion changes.</p>
+    <div role="group" aria-label="Reference policy" style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0">
+      <button class="btn" type="button" data-pace-case="greedy" aria-pressed="false">Greedy</button>
+      <button class="btn" type="button" data-pace-case="matched" aria-pressed="true">Token-matched</button>
+      <button class="btn" type="button" data-pace-case="strong" aria-pressed="false">Stronger reference</button>
+    </div>
+    <div aria-live="polite" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:14px;border:1px solid #d6e3e4;border-radius:9px;background:#fff">
+      <div style="min-width:130px"><span style="font-size:.8rem;color:#4c626d">Reference accuracy</span><br><strong data-pace-value="score" style="font-size:1.55rem">70%</strong></div>
+      <div style="min-width:130px"><span style="font-size:.8rem;color:#4c626d">Reference tokens/item</span><br><strong data-pace-value="tokens" style="font-size:1.55rem">200</strong></div>
+      <div style="min-width:130px"><span style="font-size:.8rem;color:#4c626d">Pairwise difference</span><br><strong data-pace-value="delta" style="font-size:1.55rem">+10 pp</strong></div>
+      <div style="flex:1 1 240px"><strong data-pace-value="verdict">Token-matched by construction</strong><p data-pace-value="explanation" style="font-size:.9rem;margin:4px 0">The target scores 10 percentage points higher than this specified reference at equal synthetic token totals. This is not evidence of a frontier or causal coordination gain.</p></div>
+    </div>
+    <p style="font-size:.82rem;color:#4c626d">Fabricated teaching values only. No inference was performed. Other resource dimensions and uncertainty are not established.</p>
+    <p><a class="btn primary" href="explore/">Open full interactive explorer</a> <a class="btn" href="preflight/">Check your own logs</a></p>
+  </section>
+  <style>#pace-home-explorer [data-pace-case][aria-pressed="true"]{background:#066b61;color:#fff;border-color:#066b61}#pace-home-explorer button:focus-visible{outline:3px solid #d9a13d;outline-offset:2px}</style>
+  <script src="explore/explore.js" defer></script>
+<!-- PACE-EXPLORER:END -->
 
   <div class="kpi-row">
     <div class="kpi">

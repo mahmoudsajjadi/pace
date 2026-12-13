@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const test=require('node:test');const {comparison,plan,fixtures}=require('../docs/explore/explore.js');
+test('three scenarios',()=>{assert.deepEqual(['greedy','matched','strong'].map(k=>comparison(k).delta),[20,10,-5]);assert.throws(()=>comparison('invalid'));});
+test('budget arithmetic',()=>{assert.deepEqual(plan(8,1000,2000,1500),{total:10000,samples:6,remainder:1000});});
+test('invalid budgets rejected',()=>{for(const v of [0,-1,Infinity,NaN,1.1])assert.throws(()=>plan(1,1,0,v));});
+test('fixture accuracy and resource parity',()=>{const {target,reference}=fixtures();assert.equal(target.length,40);assert.equal(reference.length,80);assert.equal(target.filter(x=>x.correct).length,32);assert.equal(reference.filter(x=>x.answer===x.gold).length,56);for(const t of target){const rs=reference.filter(r=>r.item_id===t.item_id);assert.equal(rs.length,2);assert.equal(rs.reduce((n,r)=>n+r.prompt_tokens+r.completion_tokens,0),t.prompt_tokens+t.completion_tokens);}});

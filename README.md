@@ -6,6 +6,14 @@ PACE is an open-source Python toolkit (`pace-eval`) and proposed evaluation prot
 
 [Try in Browser (PACE Studio)](https://huggingface.co/spaces/sajjadi/pace-studio) · [Documentation](https://mahmoudsajjadi.github.io/pace/) · [Paper (arXiv:2611.17610)](https://arxiv.org/abs/2611.17610) · [PyPI (`pace-eval`)](https://pypi.org/project/pace-eval/) · [ICML / ICLR Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/)
 
+<!-- PACE-EXPLORER:START -->
+[![Interactive PACE explorer: compare the same synthetic agent against greedy, token-matched and stronger references](docs/assets/pace-readme-banner.png)](https://mahmoudsajjadi.github.io/pace/explore/)
+
+**[Try the interactive demo](https://mahmoudsajjadi.github.io/pace/explore/)** · [Check your logs](https://mahmoudsajjadi.github.io/pace/preflight/) · [Plan an experiment](https://mahmoudsajjadi.github.io/pace/explore/#planner) · [Prepare a paper](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/)
+
+Explore a synthetic comparison in your browser with no installation, inference, or API key needed. The demonstration is educational, not an empirical benchmark or a scientific certification.
+<!-- PACE-EXPLORER:END -->
+
 ## Quickstart (Offline, Python 3.10+, No API Key Required)
 
 Install `pace-eval` from PyPI (`v0.3.1` includes `pace demo`, `pace compare-logs`, `pace input-templates`, and `pace check-disclosure`):
@@ -129,7 +137,7 @@ enforces directional resource feasibility, and measures the frontier gap relativ
 
 ---
 
-## Quickstart: Python API, `pace` CLI, and PACE Studio
+## CLI & Python API Reference
 
 Install `pace-eval` from PyPI:
 
