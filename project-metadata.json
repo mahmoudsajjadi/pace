@@ -12,16 +12,18 @@
   "short_description": "PACE (Parity-Aware Compute Evaluation) is an open-source methodology and toolkit for comparing AI agent architectures under declared computational resource budgets.",
   "long_description": "PACE helps researchers distinguish benefits of inter-agent coordination from improvements attributable to independent sampling, additional reasoning, and increased inference resources. It provides a baseline taxonomy with four categories, a resource vector with six dimensions, frontier-based comparisons, reproducibility tools, and standardized evaluation cards.",
   "paper": {
-    "title": "More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
-    "short_title": "More Agents, More Samples, or More Thinking?",
+    "title": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+    "short_title": "PACE: More Agents, More Samples, or More Thinking?",
     "arxiv_id": "2611.17610",
     "arxiv_version": "v2",
+    "submitted_date": "2026-11-13",
+    "revised_date": "2026-11-22",
     "arxiv_url": "https://arxiv.org/abs/2611.17610",
     "arxiv_html_url": "https://arxiv.org/html/2611.17610v2",
     "arxiv_pdf_url": "https://arxiv.org/pdf/2611.17610",
     "doi": "10.48550/arXiv.2611.17610",
     "doi_url": "https://doi.org/10.48550/arXiv.2611.17610",
-    "publication_date": "2026-11",
+    "publication_date": "2026-11-13",
     "bibtex_key": "sajjadi2026more"
   },
   "author": {

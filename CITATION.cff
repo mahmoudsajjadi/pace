@@ -37,7 +37,7 @@ keywords:
   - "evaluation"
 preferred-citation:
   type: unpublished
-  title: "More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs"
+  title: "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs"
   authors:
     - family-names: "Sajjadi Mohammadabadi"
       given-names: "Seyed Mahmoud"

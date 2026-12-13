@@ -1,6 +1,6 @@
 # PACE: Parity-Aware Compute Evaluation
 
-**More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs**
+**PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs**
 
 **Author:** Seyed Mahmoud Sajjadi Mohammadabadi  
 **Affiliation:** Department of Computer Science and Engineering, University of Nevada, Reno  
@@ -189,7 +189,7 @@ python -m pace workbench --serve --no-browser
 
 ```bibtex
 @article{sajjadi2026more,
-  title   = {More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs},
+  title   = {PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs},
   author  = {Sajjadi Mohammadabadi, Seyed Mahmoud},
   journal = {arXiv preprint arXiv:2611.17610},
   year    = {2026},
