@@ -1,0 +1,40 @@
+# Merge with existing workflows; put in .github/workflows only after review.
+name: PACE discovery checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_seo.py
+      - run: python scripts/pace_discovery.py --out artifacts/discovery.json audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: discovery-report
+          path: artifacts/discovery.json
+          if-no-files-found: ignore
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/pace_discovery.py --out artifacts/live-discovery.json live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-discovery-report
+          path: artifacts/live-discovery.json
+          if-no-files-found: ignore

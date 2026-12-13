@@ -48,13 +48,13 @@
       "name": "sajjadi/pace-contrasts",
       "url": "https://huggingface.co/datasets/sajjadi/pace-contrasts",
       "license": "CC-BY-4.0",
-      "description": "834 baseline-specific contrast records across 9 primary multi-agent LLM studies (516 unique configurations)."
+      "description": "834 baseline-specific contrast records across 9 primary multi-agent LLM studies (516 unique configurations; 832 Category A/B/C rows in baseline_tier_contrasts.csv plus 2 Category D Pareto sweeps)."
     },
     {
       "name": "sajjadi/hidden-profile-control",
       "url": "https://huggingface.co/datasets/sajjadi/hidden-profile-control",
       "license": "CC-BY-4.0",
-      "description": "Synthetic Hidden Profile positive control task of 200 items with partitioned evidence for testing inter-agent information sharing."
+      "description": "Synthetic Hidden Profile split-evidence control dataset (500 released items; n=200 experimental sample evaluated in arXiv:2611.17610 v2)."
     }
   ],
   "disambiguation": [

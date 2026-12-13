@@ -34,7 +34,7 @@
 <meta name="DC.date" content="2026-11">
 <meta name="DC.type" content="Text">
 <meta name="DC.identifier" content="arXiv:2611.17610">
-<meta name="DC.identifier" content="doi:10.5281/zenodo.24286397">
+<meta name="DC.identifier" content="doi:10.48550/arXiv.2611.17610">
 <meta name="DC.language" content="en">
 <meta name="DC.rights" content="Apache-2.0 / CC-BY-4.0">
 
@@ -57,44 +57,13 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ScholarlyArticle",
-      "@id": "https://arxiv.org/abs/2611.17610",
-      "headline": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
-      "name": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
-      "author": {
-        "@type": "Person",
-        "name": "Seyed Mahmoud Sajjadi Mohammadabadi",
-        "affiliation": {
-          "@type": "Organization",
-          "name": "Department of Computer Science and Engineering, University of Nevada, Reno"
-        },
-        "email": "mahmoud.sajjadi@unr.edu"
-      },
-      "datePublished": "2026-11",
-      "inLanguage": "en",
-      "isAccessibleForFree": true,
-      "url": "https://arxiv.org/abs/2611.17610",
-      "sameAs": [
-        "https://arxiv.org/abs/2611.17610",
-        "https://arxiv.org/html/2611.17610v2",
-        "https://arxiv.org/pdf/2611.17610",
-        "https://doi.org/10.5281/zenodo.24286397",
-        "https://huggingface.co/papers/2611.17610",
-        "https://www.alphaxiv.org/abs/2611.17610",
-        "https://mahmoudsajjadi.github.io/pace/",
-        "https://github.com/mahmoudsajjadi/pace"
-      ],
-      "keywords": [
-        "multi-agent systems",
-        "test-time compute",
-        "test-time scaling",
-        "self-consistency",
-        "parity-aware compute evaluation",
-        "reasoning tokens",
-        "large language models",
-        "evaluation"
-      ],
-      "abstract": "Multi-agent language model evaluations often compare communicating systems against a single greedy pass, confounding inter-agent coordination with independent sampling and expanded test-time compute. We introduce Parity-Aware Compute Evaluation (PACE), classifying baselines on a four-category ladder (A greedy, B sampled, C resource-matched, D Pareto frontier), auditing a six-dimension resource vector, and evaluating 9 primary studies (516 unique configurations, 834 contrasts) alongside controlled MMLU-Pro and Hidden Profile experiments."
+      "@type": "Person",
+      "@id": "https://mahmoudsajjadi.github.io/pace/#author",
+      "name": "Seyed Mahmoud Sajjadi Mohammadabadi",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Department of Computer Science and Engineering, University of Nevada, Reno"
+      }
     },
     {
       "@type": "WebSite",
@@ -105,49 +74,77 @@
       "description": "PACE (Parity-Aware Compute Evaluation) is an open-source methodology and toolkit for comparing AI agent architectures under declared computational resource budgets."
     },
     {
+      "@type": "WebPage",
+      "@id": "https://mahmoudsajjadi.github.io/pace/#webpage",
+      "url": "https://mahmoudsajjadi.github.io/pace/",
+      "name": "PACE (Parity-Aware Compute Evaluation)",
+      "isPartOf": { "@id": "https://mahmoudsajjadi.github.io/pace/#website" },
+      "about": [
+        { "@id": "https://arxiv.org/abs/2611.17610" },
+        { "@id": "https://mahmoudsajjadi.github.io/pace/#software" }
+      ]
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://arxiv.org/abs/2611.17610",
+      "headline": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+      "name": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+      "author": { "@id": "https://mahmoudsajjadi.github.io/pace/#author" },
+      "datePublished": "2026-11-13",
+      "dateModified": "2026-11-22",
+      "identifier": "10.48550/arXiv.2611.17610",
+      "url": "https://arxiv.org/abs/2611.17610",
+      "sameAs": [
+        "https://doi.org/10.48550/arXiv.2611.17610",
+        "https://huggingface.co/papers/2611.17610",
+        "https://www.alphaxiv.org/abs/2611.17610"
+      ],
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    },
+    {
       "@type": "SoftwareSourceCode",
+      "@id": "https://mahmoudsajjadi.github.io/pace/#software",
       "name": "PACE (pace-eval)",
       "alternateName": "PACE-Eval",
       "version": "0.3.0",
       "codeRepository": "https://github.com/mahmoudsajjadi/pace",
+      "url": "https://pypi.org/project/pace-eval/",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.10+",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
-      "url": "https://mahmoudsajjadi.github.io/pace/",
-      "sameAs": "https://pypi.org/project/pace-eval/",
-      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" },
-      "author": {
-        "@type": "Person",
-        "name": "Seyed Mahmoud Sajjadi Mohammadabadi"
-      }
+      "author": { "@id": "https://mahmoudsajjadi.github.io/pace/#author" },
+      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" }
     },
     {
       "@type": "WebApplication",
+      "@id": "https://mahmoudsajjadi.github.io/pace/#studio",
       "name": "PACE Studio",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Any (Browser)",
       "url": "https://huggingface.co/spaces/sajjadi/pace-studio",
-      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" },
-      "author": {
-        "@type": "Person",
-        "name": "Seyed Mahmoud Sajjadi Mohammadabadi"
-      }
+      "author": { "@id": "https://mahmoudsajjadi.github.io/pace/#author" },
+      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" }
     },
     {
       "@type": "Dataset",
-      "name": "PACE Extracted Contrast Ledger & Hidden Profile Control",
-      "description": "834 baseline-specific contrast records across 9 multi-agent LLM studies (516 configurations) and 200-item Hidden Profile split-view control benchmark.",
+      "@id": "https://huggingface.co/datasets/sajjadi/pace-contrasts",
+      "name": "sajjadi/pace-contrasts",
+      "description": "834 baseline-specific contrast records across 9 primary multi-agent LLM studies (516 unique configurations; 832 Category A/B/C rows in baseline_tier_contrasts.csv plus 2 Category D Pareto sweeps).",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://huggingface.co/datasets/sajjadi/pace-contrasts",
-      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" },
-      "creator": {
-        "@type": "Person",
-        "name": "Seyed Mahmoud Sajjadi Mohammadabadi"
-      },
-      "sameAs": [
-        "https://huggingface.co/datasets/sajjadi/hidden-profile-control",
-        "https://doi.org/10.5281/zenodo.24286397"
-      ]
+      "creator": { "@id": "https://mahmoudsajjadi.github.io/pace/#author" },
+      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://huggingface.co/datasets/sajjadi/hidden-profile-control",
+      "name": "sajjadi/hidden-profile-control",
+      "description": "Synthetic Hidden Profile split-evidence control dataset (500 released items; n=200 experimental sample evaluated in arXiv:2611.17610 v2).",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://huggingface.co/datasets/sajjadi/hidden-profile-control",
+      "creator": { "@id": "https://mahmoudsajjadi.github.io/pace/#author" },
+      "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" }
     }
   ]
 }
@@ -254,7 +251,7 @@ pre{
 </nav>
 
 <div class="container">
-  <span class="eyebrow">Parity-Aware Compute Evaluation · Open-Source Standard</span>
+  <span class="eyebrow">Parity-Aware Compute Evaluation · Proposed Evaluation Protocol</span>
   <h1>More Agents, More Samples, or More Thinking?</h1>
   <p class="subtitle">Untangling inter-agent coordination, independent ensembling, and test-time compute in multi-agent LLMs across 9 primary studies, 516 unique configurations, and 834 baseline contrasts.</p>
   <div class="author-bar">
@@ -270,7 +267,7 @@ pre{
     </div>
     <div class="kpi">
       <div class="kpi-num">74%</div>
-      <div class="kpi-label">Of Category B/C contrasts (<strong>352 / 474</strong>) where multi-agent systems fail to beat sampled or budget-matched single-agent baselines.</div>
+      <div class="kpi-label">Of audited Category B (sampled) and Category C (budget-matched) contrasts (<strong>352 / 474</strong>) where multi-agent systems are nonpositive; not all Category B contrasts matched total tokens.</div>
     </div>
     <div class="kpi">
       <div class="kpi-num">&minus;0.036</div>
