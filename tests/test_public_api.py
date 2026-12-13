@@ -408,7 +408,7 @@ def test_public_names_and_version():
     for name in ("audit", "compare", "plan_baseline", "plan_from_df", "run_baseline", "AuditResult", "ComparisonResult", "BaselinePlan", "trace",
                  "PaceLogger"):
         assert hasattr(pace, name), name
-    assert pace.__version__ == "0.3.0"
+    assert pace.__version__ == "0.3.1"
     assert isinstance(pace.audit(debate_rows(3, 2)), AuditResult)
 
 
