@@ -95,7 +95,22 @@
   url       = {https://huggingface.co/datasets/sajjadi/pace-contrasts}
 }</code></pre>
 
-    <h2>4. Machine-Readable Citation Files</h2>
+    <h2>4. Using PACE in Your Research Paper (Methods Templates)</h2>
+    <p>Adapt these templates to reflect the exact PACE workflow, baseline category, and resource measurements used in your study.</p>
+
+    <p><strong>Resource accounting:</strong></p>
+    <button class="copy-btn" onclick="copyBlock('tplAcct', this)">Copy Resource Accounting Text</button>
+    <pre id="tplAcct"><code>We used the Parity-Aware Compute Evaluation (PACE) methodology \citep{sajjadi2026more} to document inference resources and distinguish measured resource dimensions from unavailable measurements. Comparison conditions and resource-accounting procedures are reported in the supplementary materials.</code></pre>
+
+    <p><strong>Resource-matched pairwise comparison (Category C):</strong></p>
+    <button class="copy-btn" onclick="copyBlock('tplPair', this)">Copy Pairwise Comparison Text</button>
+    <pre id="tplPair"><code>Following the PACE evaluation framework \citep{sajjadi2026more}, we compared the target architecture with a specified noncommunicating reference policy under declared resource-matching conditions. The reported accuracy difference is interpreted relative to this reference rather than as evidence of superiority over all noncommunicating policies.</code></pre>
+
+    <p><strong>Measured reference frontier (Category D):</strong></p>
+    <button class="copy-btn" onclick="copyBlock('tplFront', this)">Copy Frontier Comparison Text</button>
+    <pre id="tplFront"><code>We evaluated the target architecture against an experimentally measured single-agent reference frontier using declared resource dimensions and policy families \citep{sajjadi2026more}. We report the estimated frontier gap, paired uncertainty interval, reference support, and limitations following PACE.</code></pre>
+
+    <h2>5. Machine-Readable Citation Files</h2>
     <ul>
       <li>Repository CFF: <a href="https://github.com/mahmoudsajjadi/pace/blob/main/CITATION.cff">CITATION.cff</a></li>
       <li>Central project metadata: <a href="https://github.com/mahmoudsajjadi/pace/blob/main/project-metadata.json">project-metadata.json</a></li>
