@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "source_paper": {
+    "title": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+    "arxiv_id": "2611.17610",
+    "version": "v2",
+    "revised_date": "2026-11-22",
+    "doi": "10.48550/arXiv.2611.17610",
+    "status": "preprint"
+  },
+  "claims": [
+    {
+      "id": "C01_corpus_size",
+      "claim": "Audited literature corpus size",
+      "value": {"studies": 9, "unique_configurations": 516, "raw_rows": 531, "total_contrasts": 834, "baseline_tier_csv_rows": 832, "category_d_sweeps": 2},
+      "population": "Published multi-agent LLM evaluations screened across two stages",
+      "limitation": "Nonsystematic purposive audit with unequal study representation."
+    },
+    {
+      "id": "C02_sampling_gap",
+      "claim": "Mean Sampling Gap (Delta_gap) across deduplicated dual-baseline cells",
+      "value": -0.036,
+      "unit": "accuracy_difference",
+      "population": "72 deduplicated baseline cells across 5 dual-baseline studies (64 of 72 negative), weighted equally by study",
+      "limitation": "Descriptive summary across heterogeneous benchmarks and models."
+    },
+    {
+      "id": "C03_greedy_reversals",
+      "claim": "Paired contrasts beating greedy decoding that become nonpositive against sampled baselines",
+      "value": {"reversals": 53, "total_greedy_wins": 123, "rate": 0.431},
+      "population": "Paired Category A/B contrasts in dual-baseline studies",
+      "limitation": "Audited comparisons rather than a random sample of all multi-agent research; statistical significance is assessed separately."
+    },
+    {
+      "id": "C04_bc_mean_and_nonpositive",
+      "claim": "Mean accuracy difference and nonpositive rate against Category B/C baselines",
+      "value": {"mean_difference": -0.042, "nonpositive_count": 352, "total_bc_contrasts": 474, "nonpositive_rate": 0.74, "directionally_feasible_nonpositive": 171, "directionally_feasible_rate": 0.36},
+      "population": "474 combined Category B (sampled) and Category C (budget-matched) contrasts across 8 studies",
+      "limitation": "Not all Category B contrasts matched total tokens; all 8 Category B/C study means are negative while the 1 Category D study (Wunderlich et al.) is positive (+0.020 on Pareto fronts, per-item compute not matched)."
+    },
+    {
+      "id": "C05_mmlu_pro_debate",
+      "claim": "Controlled open-weight MMLU-Pro debate frontier gap",
+      "value": {"primary_16_sample_gap": -0.015, "post_hoc_24_sample_gap": -0.026, "moa_gap": -0.072, "n_items": 250},
+      "model": "llama3.1:8b",
+      "limitation": "Single 8B open-weight model; primary 16-sample reference pool did not cover the debate token budget, whereas the expanded post hoc 24-sample pool covered the budget."
+    },
+    {
+      "id": "C06_hidden_profile_control",
+      "claim": "Controlled open-weight Hidden Profile split-view debate comparison",
+      "value": {"split_view_debate": 0.182, "split_view_voting": 0.109, "gap": 0.073, "holm_p": 0.007, "placebo_debate": 0.248, "four_choice_chance": 0.250, "experimental_n": 200, "released_dataset_items": 500},
+      "model": "llama3.1:8b",
+      "limitation": "Split-view debate exceeded a lower-budget split-view voting pool while trailing content-mismatched placebo debate and four-choice chance."
+    }
+  ]
+}

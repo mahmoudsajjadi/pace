@@ -56,6 +56,9 @@
     <h1>PACE Definitions and Metrics</h1>
     <p class="lead">Authoritative definitions for <strong>PACE (Parity-Aware Compute Evaluation)</strong>, as specified in <em>More Agents, More Samples, or More Thinking?</em> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2). Each definition links directly to a stable anchor for paper appendices, reviews, and software documentation.</p>
 
+    <h2 id="compute-matched-baseline">What Is a Compute-Matched Baseline?</h2>
+    <p>A compute-matched baseline is a noncommunicating reference policy evaluated under comparable, explicitly declared computational resource conditions. PACE distinguishes independent sampling (Category B), resource-matched comparisons (Category C), and measured performance-resource frontiers (Category D) when comparing AI agent architectures. Matching total tokens alone does not establish parity in latency, monetary cost, hidden reasoning tokens, or external tool resources.</p>
+
     <h2 id="compute-parity">1. Compute Parity and Directional Resource Feasibility</h2>
     <p><strong>Plain definition:</strong> Comparing a multi-agent system against a single-agent baseline without confounding coordination with extra inference resources requires checking the direction of the resource inequality on each declared axis.</p>
     <p><strong>Directional rule:</strong> Let <code>R(MAS)</code> and <code>R(SAS)</code> denote the measured resource vectors of the multi-agent system and the single-agent baseline.</p>
