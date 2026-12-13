@@ -1222,6 +1222,9 @@ def build_parser() -> argparse.ArgumentParser:
     t.add_argument("--export-latex", default=None)
     t.add_argument("--export-markdown", default=None)
     t.set_defaults(func=_rebuttal)
+    from pace_adoption.cli import register as _register_adoption
+
+    _register_adoption(sub)
     return p
 
 

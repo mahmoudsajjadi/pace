@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PACE Local Input Preflight | Parity-Aware Compute Evaluation</title>
+  <meta name="description" content="Inspect canonical PACE JSONL evaluation logs locally in your browser without uploading data: check syntax, item pairing, and resource coverage before running pace compare-logs.">
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/preflight/">
+  <meta property="og:site_name" content="PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:title" content="PACE Local Input Preflight | Parity-Aware Compute Evaluation">
+  <meta property="og:description" content="Inspect canonical PACE JSONL evaluation logs locally in your browser without uploading data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/preflight/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PACE Local Input Preflight",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Browser)",
+    "description": "Local browser preflight inspector for PACE JSONL evaluation logs: checks syntax, item pairing, and resource coverage without uploading data.",
+    "url": "https://mahmoudsajjadi.github.io/pace/preflight/",
+    "isBasedOn": "https://arxiv.org/abs/2611.17610"
+  }
+  </script>
+  <link rel="stylesheet" href="preflight.css">
+</head>
+<body>
+  <main>
+    <p><a href="../">PACE Home</a> &middot; <a href="../metrics/">Metrics</a> &middot; <a href="../faq/">FAQ</a> &middot; <a href="../cite/">Cite</a> &middot; <a href="../workbench.html">Workbench</a></p>
+    <h1>PACE Local Input Preflight</h1>
+    <p>Inspect canonical JSONL files locally with zero uploads or API calls. This preview checks syntax, item IDs, and resource coverage; run the Python CLI for validated comparison inputs and scientific results.</p>
+    <section>
+      <h2>1. Choose your workflow</h2>
+      <button id="demo" type="button">Try synthetic example</button>
+      <p>Or select canonical JSONL files. CSV inputs are supported directly by the Python CLI (<code>pace compare-logs</code>).</p>
+      <label>Target complete trials <input id="target" type="file" accept=".jsonl"></label>
+      <label>Reference complete samples <input id="reference" type="file" accept=".jsonl"></label>
+      <label>Reference reducer <select id="reducer"><option value="vote">Vote over answers</option><option value="mean">Mean sample scores</option></select></label>
+      <button id="check" type="button">Check local inputs</button>
+    </section>
+    <section>
+      <h2>2. Review input coverage</h2>
+      <pre id="result" aria-live="polite">Select both files or try the synthetic example.</pre>
+      <button id="download" type="button" disabled>Download preview JSON</button>
+    </section>
+    <section>
+      <h2>3. Run the comparison in Python</h2>
+      <p>Install <code>pace-eval</code> and run a dry-run preflight or full comparison:</p>
+      <pre>pace compare-logs --target target.jsonl --reference reference.jsonl --category C --axis tokens --reducer vote --reasoning included --tol 0.0 --dry-run</pre>
+      <p>Replace options with your prespecified resource policy. Do not assume token parity from row counts. This page does not compute a PACE result, confidence interval, or frontier.</p>
+      <h2>Design a new experiment</h2>
+      <p>Document target and reference policies, score, item IDs, resource axes, aggregation, matching tolerance, and uncertainty before running experiments. Use <code>pace pool-size</code> or <code>pace.plan_baseline()</code> for budget estimates.</p>
+    </section>
+  </main>
+  <script src="preflight.js" defer></script>
+</body>
+</html>

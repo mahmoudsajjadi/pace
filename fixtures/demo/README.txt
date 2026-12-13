@@ -1,0 +1,1 @@
+Synthetic data, not measurements. Target rows represent complete trials. Reference rows are independent samples by construction. Run compare-logs with category C, axis tokens, reducer vote, reasoning included, tol 0.0.

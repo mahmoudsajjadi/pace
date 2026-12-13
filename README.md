@@ -1,13 +1,67 @@
 # PACE: Parity-Aware Compute Evaluation
 
+**Are your AI agents better, or just using more compute?**
+
+PACE is an open-source Python toolkit (`pace-eval`) and proposed evaluation protocol for comparing multi-agent and reasoning architectures against resource-aware single-agent baselines. Audit existing logs, check token parity, and export reproducible LaTeX evaluation cards without running new inference.
+
+[Try in Browser (PACE Studio)](https://huggingface.co/spaces/sajjadi/pace-studio) · [Documentation](https://mahmoudsajjadi.github.io/pace/) · [Paper (arXiv:2611.17610)](https://arxiv.org/abs/2611.17610) · [PyPI (`pace-eval`)](https://pypi.org/project/pace-eval/) · [ICML / ICLR Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/)
+
+## Quickstart (Offline, Python 3.10+, No API Key Required)
+
+Install from PyPI (or from source `pip install -e .` to include the latest `pace demo` and `pace compare-logs` commands):
+
+```bash
+pip install pace-eval
+```
+
+Run an offline synthetic comparison and export a LaTeX Evaluation Card + JSON report:
+
+```bash
+pace demo --out pace-demo
+```
+
+Or compare two existing evaluation logs in Python:
+
+```python
+import pace
+
+result = pace.compare(
+    "target.csv",
+    "reference.csv",
+    baseline_category="C",
+    matched_resource="tokens",
+    on_unmatched="raise",
+    strict_category=True,
+)
+print(result.summary())
+result.to_latex("pace_card.tex")
+```
+
+Category C requires measured resources and a declared matching tolerance. Missing resources are preserved as unreported rather than zero. This call produces a pairwise comparison; use `pace frontier` for measured self-consistency frontier gaps.
+
+## Choose Your Workflow
+
+| Goal | Start here |
+|---|---|
+| Explore without installing | [PACE Studio (Browser)](https://huggingface.co/spaces/sajjadi/pace-studio) or [Local Input Preflight](https://mahmoudsajjadi.github.io/pace/preflight/) |
+| Compare existing CSV / JSONL logs | `pace compare-logs --dry-run` or [`examples/compare_existing_csv.py`](examples/compare_existing_csv.py) |
+| Import Inspect AI or LiteLLM logs | [`examples/inspect_parity/`](examples/inspect_parity/) and `pace.integrations.PaceLogger` |
+| Size a token-equated baseline | `pace pool-size --agents 4 --rounds 3 --prompt-tokens 400 --msg-tokens 100` |
+| Prepare a paper appendix or rebuttal | [Appendix & Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/) and [`docs/reporting/REPORTING_ADDENDUM.md`](docs/reporting/REPORTING_ADDENDUM.md) |
+| Review definitions, limitations, or FAQ | [Definitions & Metrics](https://mahmoudsajjadi.github.io/pace/metrics/) · [FAQ & Limitations](https://mahmoudsajjadi.github.io/pace/faq/) |
+| Reproduce the published paper | [`REPRODUCIBILITY_COOKBOOK.md`](REPRODUCIBILITY_COOKBOOK.md) |
+
+---
+
+## Research Paper & Provenance
+
 **PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs**
 
 **Author:** Seyed Mahmoud Sajjadi Mohammadabadi  
 **Affiliation:** Department of Computer Science and Engineering, University of Nevada, Reno  
 **Correspondence:** `mahmoud.sajjadi@unr.edu`  
-**Repository:** [https://github.com/mahmoudsajjadi/pace](https://github.com/mahmoudsajjadi/pace)  
-**arXiv Preprint:** [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) ([HTML version](https://arxiv.org/html/2611.17610v2))  
-**Paper & Studio:** Preprint: [arXiv:2611.17610](https://arxiv.org/abs/2611.17610) | Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Interactive Studio: [PACE Studio (HF Space)](https://huggingface.co/spaces/sajjadi/pace-studio) ([Local Workbench](docs/workbench.html)) | [ICML / ICLR Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/)
+**Status:** Preprint under peer review ([arXiv:2611.17610](https://arxiv.org/abs/2611.17610), v2 revised November 22, 2026; [HTML version](https://arxiv.org/html/2611.17610v2)). No conference endorsement or certification is claimed.  
+**Assets:** Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Local Workbench: [`docs/workbench.html`](docs/workbench.html) | Citation Guide: [How to Cite PACE](https://mahmoudsajjadi.github.io/pace/cite/)
 
 [![arXiv:2611.17610](https://img.shields.io/badge/arXiv-2611.17610-b31b1b.svg)](https://arxiv.org/abs/2611.17610)
 [![Upvote on Hugging Face](https://img.shields.io/badge/🤗_Upvote_Paper-Hugging_Face_Daily_Papers-ffd21e.svg)](https://huggingface.co/papers/2611.17610)

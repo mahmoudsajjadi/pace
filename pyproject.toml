@@ -60,7 +60,7 @@ include-package-data = true
 # The release root holds the packages directly (pace/, pace_lab/, cme/, mae_eval/), so there is no package-dir.
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["pace*", "pace_lab*", "cme*", "mae_eval*"]
+include = ["pace*", "pace_adoption*", "pace_lab*", "cme*", "mae_eval*"]
 
 [tool.setuptools.package-data]
 pace = ["*.html", "*.css", "*.js", "examples/*.jsonl", "examples/*.json", "examples/*.csv"]

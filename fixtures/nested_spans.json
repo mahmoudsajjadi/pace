@@ -1,0 +1,5 @@
+[
+ {"run_id":"synthetic","physical_call_id":"call-A","item_id":"task-1","trial_id":"0","identity_verified":true,"prompt_tokens":600,"completion_tokens":400,"cost_usd":0.01},
+ {"run_id":"synthetic","physical_call_id":"call-A","item_id":"task-1","trial_id":"0","identity_verified":true,"prompt_tokens":600,"completion_tokens":400,"cost_usd":0.01},
+ {"run_id":"synthetic","physical_call_id":"call-B-retry","item_id":"task-1","trial_id":"0","identity_verified":true,"prompt_tokens":600,"completion_tokens":400,"cost_usd":0.01}
+]

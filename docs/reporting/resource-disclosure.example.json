@@ -1,0 +1,52 @@
+{
+  "applicability": "applicable",
+  "rationale": "Synthetic worked example; not research evidence",
+  "claim": "Illustrative pairwise difference only",
+  "task": "40 synthetic items",
+  "target_policy": "Synthetic complete two-call outcome",
+  "reference_policy": "Synthetic two-draw plurality",
+  "model_versions": "No model executed",
+  "score_definition": "Fraction correct",
+  "budget_policy": "200 total tokens/item each, synthetic",
+  "pairing": "All 40 synthetic IDs paired",
+  "uncertainty": "Native interval not validated for confirmatory use",
+  "limitations": "No actual inference or generalization",
+  "resources": {
+    "reasoning_tokens": {
+      "status": "not_recorded",
+      "target": null,
+      "reference": null,
+      "method_or_reason": "Synthetic example; no observed usage"
+    },
+    "total_tokens": {
+      "status": "estimated",
+      "target": 200,
+      "reference": 200,
+      "method_or_reason": "Constructed demonstration values, not measured"
+    },
+    "cost_usd": {
+      "status": "not_recorded",
+      "target": null,
+      "reference": null,
+      "method_or_reason": "Synthetic example; no observed usage"
+    },
+    "latency_s": {
+      "status": "not_recorded",
+      "target": null,
+      "reference": null,
+      "method_or_reason": "Synthetic example; no observed usage"
+    },
+    "independent_samples": {
+      "status": "not_recorded",
+      "target": null,
+      "reference": null,
+      "method_or_reason": "Synthetic example; no observed usage"
+    },
+    "external_resources": {
+      "status": "not_recorded",
+      "target": null,
+      "reference": null,
+      "method_or_reason": "Synthetic example; no observed usage"
+    }
+  }
+}

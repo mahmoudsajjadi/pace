@@ -1,0 +1,22 @@
+{
+  "trials": [
+    {
+      "run_id": "synthetic",
+      "item_id": "task-1",
+      "trial_id": "0",
+      "calls": 2,
+      "independent_samples": null,
+      "latency_s": null,
+      "prompt_tokens": 1200,
+      "completion_tokens": 800,
+      "reasoning_tokens": null,
+      "cached_prompt_tokens": null,
+      "cost_usd": 0.02,
+      "tool_calls": null,
+      "verifier_calls": null
+    }
+  ],
+  "events": 3,
+  "unique_calls": 2,
+  "scope": "Accounting only; completeness, trajectory identity, end-to-end latency and correct scores must be supplied independently. Tool calls must not be duplicated across physical calls."
+}

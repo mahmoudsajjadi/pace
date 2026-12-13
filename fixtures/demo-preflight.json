@@ -1,0 +1,47 @@
+{
+  "target": {
+    "rows": 40,
+    "items": 40,
+    "coverage": {
+      "prompt_tokens": 40,
+      "completion_tokens": 40,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 0,
+      "total_tokens": 40,
+      "calls": 40,
+      "independent_samples": 0,
+      "cost_usd": 0,
+      "latency_s": 0,
+      "tool_calls": 0,
+      "verifier_calls": 0
+    },
+    "min_rows_per_trial": 1,
+    "max_rows_per_trial": 1
+  },
+  "reference": {
+    "rows": 80,
+    "items": 40,
+    "coverage": {
+      "prompt_tokens": 80,
+      "completion_tokens": 80,
+      "reasoning_tokens": 0,
+      "cached_prompt_tokens": 0,
+      "total_tokens": 80,
+      "calls": 80,
+      "independent_samples": 0,
+      "cost_usd": 0,
+      "latency_s": 0,
+      "tool_calls": 0,
+      "verifier_calls": 0
+    },
+    "min_rows_per_trial": 2,
+    "max_rows_per_trial": 2
+  },
+  "shared_items": 40,
+  "errors": [],
+  "notes": [
+    "Preflight checks syntax and coverage only. Independence, policy comparability, accounting completeness and scientific validity require evidence.",
+    "Reference mean scores are not voting/ensemble accuracy. Category C native matching checks mean resource usage, not per-item hard ceilings."
+  ],
+  "status": "ready_for_native_comparison"
+}

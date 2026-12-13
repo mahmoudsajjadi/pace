@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "notes": [
+    "reasoning_tokens: not_recorded; not evidence of parity",
+    "total_tokens: estimated, not measured parity",
+    "cost_usd: not_recorded; not evidence of parity",
+    "latency_s: not_recorded; not evidence of parity",
+    "independent_samples: not_recorded; not evidence of parity",
+    "external_resources: not_recorded; not evidence of parity"
+  ],
+  "scientific_validity": "not_assessed"
+}
