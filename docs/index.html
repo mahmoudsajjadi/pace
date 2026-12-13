@@ -97,13 +97,24 @@
       "abstract": "Multi-agent language model evaluations often compare communicating systems against a single greedy pass, confounding inter-agent coordination with independent sampling and expanded test-time compute. We introduce Parity-Aware Compute Evaluation (PACE), classifying baselines on a four-category ladder (A greedy, B sampled, C resource-matched, D Pareto frontier), auditing a six-dimension resource vector, and evaluating 9 primary studies (516 unique configurations, 834 contrasts) alongside controlled MMLU-Pro and Hidden Profile experiments."
     },
     {
+      "@type": "WebSite",
+      "@id": "https://mahmoudsajjadi.github.io/pace/#website",
+      "name": "PACE (Parity-Aware Compute Evaluation)",
+      "alternateName": "PACE-Eval",
+      "url": "https://mahmoudsajjadi.github.io/pace/",
+      "description": "PACE (Parity-Aware Compute Evaluation) is an open-source methodology and toolkit for comparing AI agent architectures under declared computational resource budgets."
+    },
+    {
       "@type": "SoftwareSourceCode",
       "name": "PACE (pace-eval)",
+      "alternateName": "PACE-Eval",
+      "version": "0.3.0",
       "codeRepository": "https://github.com/mahmoudsajjadi/pace",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.10+",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://mahmoudsajjadi.github.io/pace/",
+      "sameAs": "https://pypi.org/project/pace-eval/",
       "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" },
       "author": {
         "@type": "Person",
@@ -231,11 +242,12 @@ pre{
     <a class="brand" href="#">PACE · arXiv:2611.17610</a>
     <div class="nav-btns">
       <a class="btn primary" href="https://huggingface.co/spaces/sajjadi/pace-studio" target="_blank" rel="noopener">Launch PACE Studio</a>
-      <a class="btn" href="https://colab.research.google.com/github/mahmoudsajjadi/pace/blob/main/notebooks/audit_your_log.ipynb" target="_blank" rel="noopener">1-Cell Colab</a>
+      <a class="btn" href="metrics/">Metrics</a>
+      <a class="btn" href="faq/">FAQ</a>
+      <a class="btn" href="cite/">Cite</a>
+      <a class="btn" href="rebuttal-kit/">Rebuttal Kit</a>
       <a class="btn" href="https://github.com/mahmoudsajjadi/pace" target="_blank" rel="noopener">GitHub Repo</a>
-      <a class="btn" href="assets/pace_cheatsheet.pdf" target="_blank" rel="noopener">1-Page Cheat Sheet (PDF)</a>
       <button class="btn accent" id="topBibBtn" type="button">Copy BibTeX</button>
-      <button class="btn accent" id="topRevBtn" type="button" title="Copies the short PACE OpenReview reviewer block">Copy Reviewer Block</button>
       <span id="topToast" class="toast"></span>
     </div>
   </div>
@@ -357,9 +369,14 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       <a class="btn" href="https://arxiv.org/abs/2611.17610" target="_blank" rel="noopener">arXiv Abstract (2611.17610)</a>
       <a class="btn" href="https://arxiv.org/html/2611.17610v2" target="_blank" rel="noopener">arXiv HTML5 Full Text</a>
+      <a class="btn" href="metrics/">Definitions &amp; Metrics</a>
+      <a class="btn" href="faq/">FAQ &amp; Limitations</a>
+      <a class="btn" href="cite/">How to Cite PACE</a>
       <a class="btn" href="blog/">Practical Guide (Blog)</a>
       <a class="btn" href="rebuttal-kit/">ICML / ICLR Rebuttal Kit</a>
       <a class="btn" href="workbench.html">Local Workbench</a>
+      <a class="btn" href="assets/pace_cheatsheet.pdf" target="_blank" rel="noopener">1-Page Cheat Sheet (PDF)</a>
+      <a class="btn" href="https://colab.research.google.com/github/mahmoudsajjadi/pace/blob/main/notebooks/audit_your_log.ipynb" target="_blank" rel="noopener">1-Cell Colab</a>
       <a class="btn" href="https://arxiv.org/pdf/2611.17610" target="_blank" rel="noopener">arXiv PDF</a>
       <a class="btn" href="https://www.alphaxiv.org/abs/2611.17610" target="_blank" rel="noopener">alphaXiv Discussion</a>
       <a class="btn" href="https://huggingface.co/papers/2611.17610" target="_blank" rel="noopener">Hugging Face Paper</a>
@@ -370,6 +387,9 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
       <a class="btn" href="https://github.com/mahmoudsajjadi/pace" target="_blank" rel="noopener">GitHub: mahmoudsajjadi/pace</a>
       <a class="btn" href="llms.txt" target="_blank" rel="noopener">llms.txt</a>
     </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:16px;margin-bottom:0">
+      <strong>Disambiguation:</strong> PACE (Parity-Aware Compute Evaluation, <code>pace-eval</code>, arXiv:2611.17610) is an open-source research methodology and Python toolkit for compute-matched evaluation of multi-agent LLMs. It is distinct from <em>PACE: A Proxy for Agentic Capability Evaluation</em> (arXiv:2607.02032), AMD PACE inference software, and the unrelated <code>pace-agents</code> PyPI package. Status: preprint under peer review (code Apache-2.0, data CC-BY-4.0).
+    </p>
   </footer>
 </div>
 
@@ -379,7 +399,7 @@ const RUNG_DATA = {
     title: "Category A · Greedy Single Pass (k = 1)",
     stats: "358 contrasts (5 studies) · Contrast mean Δ = −0.032 (−0.005 without Zhang et al.) · Win rate: 0.37",
     whenNeg: "When Δ ≤ 0: Multi-agent system is dominated even before equalizing sampling or compute budget.",
-    whenPos: "When Δ > 0: Underdetermined — apparent gain may reflect unspent compute or variance reduction from ensembling (median 8.1× higher cost in Jwalapuram et al.).",
+    whenPos: "When Δ > 0: Underdetermined; apparent gain may reflect unspent compute or variance reduction from ensembling (median 8.1× higher cost in Jwalapuram et al.).",
     cmd: "pace classify --config sas_greedy.json"
   },
   B: {
@@ -450,11 +470,14 @@ document.getElementById('topBibBtn').onclick = () => {
   document.getElementById('topToast').textContent = 'BibTeX copied!';
   setTimeout(() => document.getElementById('topToast').textContent = '', 2200);
 };
-document.getElementById('topRevBtn').onclick = () => {
-  navigator.clipboard.writeText(document.getElementById('revBlock').textContent);
-  document.getElementById('topToast').textContent = 'Reviewer block copied!';
-  setTimeout(() => document.getElementById('topToast').textContent = '', 2200);
-};
+const topRevBtn = document.getElementById('topRevBtn');
+if (topRevBtn) {
+  topRevBtn.onclick = () => {
+    navigator.clipboard.writeText(document.getElementById('revBlock').textContent);
+    document.getElementById('topToast').textContent = 'Reviewer block copied!';
+    setTimeout(() => document.getElementById('topToast').textContent = '', 2200);
+  };
+}
 document.getElementById('copyCliBtn').onclick = () => {
   navigator.clipboard.writeText(document.getElementById('cliBlock').textContent);
   document.getElementById('cliToast').textContent = 'Copied!';

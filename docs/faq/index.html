@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ, Limitations, and Related Research | PACE (Parity-Aware Compute Evaluation)</title>
+  <meta name="description" content="Common questions about PACE (Parity-Aware Compute Evaluation): peer-review status, scientific limitations, when multi-agent coordination helps, integrations, related work, and disambiguation.">
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/faq/">
+  <meta property="og:site_name" content="PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:title" content="FAQ, Limitations, and Related Research | PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:description" content="Common questions about PACE (Parity-Aware Compute Evaluation): peer-review status, scientific limitations, when multi-agent coordination helps, integrations, related work, and disambiguation.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/faq/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "FAQ, Limitations, and Related Research | PACE (Parity-Aware Compute Evaluation)",
+    "description": "Common questions about PACE (Parity-Aware Compute Evaluation): peer-review status, scientific limitations, when multi-agent coordination helps, integrations, related work, and disambiguation.",
+    "url": "https://mahmoudsajjadi.github.io/pace/faq/",
+    "isPartOf": { "@id": "https://mahmoudsajjadi.github.io/pace/#website" },
+    "about": { "@id": "https://arxiv.org/abs/2611.17610" }
+  }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; color: #1f2937; max-width: 860px; margin: 2.5rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.95rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.35rem; margin-top: 2.2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    h3 { font-size: 1.05rem; margin-top: 1.35rem; color: #111827; }
+    .nav { margin-bottom: 1.5rem; font-size: 0.9rem; }
+    a { color: #176b68; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .lead { color: #4b5563; font-size: 1rem; margin-bottom: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; font-weight: 700; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.88rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="../">PACE Home</a> &middot;
+    <a href="../metrics/">Metrics</a> &middot;
+    <a href="../faq/">FAQ</a> &middot;
+    <a href="../cite/">Cite</a> &middot;
+    <a href="../rebuttal-kit/">Rebuttal Kit</a> &middot;
+    <a href="../blog/">Guides</a> &middot;
+    <a href="../workbench.html">Workbench</a>
+  </nav>
+
+  <main>
+    <h1>Common Questions (FAQ)</h1>
+    <p class="lead">Direct answers on the scope, scientific limitations, software status, and related literature for <strong>PACE (Parity-Aware Compute Evaluation)</strong> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>).</p>
+
+    <h2>Core Project Questions</h2>
+
+    <h3>What is PACE, and who developed it?</h3>
+    <p><strong>PACE (Parity-Aware Compute Evaluation)</strong> is an open-source evaluation methodology and Python toolkit (<code>pace-eval</code>) for comparing multi-agent LLM architectures against single-agent baselines under declared computational resource budgets. It was developed by Seyed Mahmoud Sajjadi Mohammadabadi in the Department of Computer Science and Engineering at the University of Nevada, Reno. The code is released under the Apache-2.0 license and the extracted datasets under CC-BY-4.0.</p>
+
+    <h3>Is PACE a benchmark, a metric, or a methodology?</h3>
+    <p>PACE is an evaluation methodology accompanied by metrics (such as the <a href="../metrics/#frontier-gap">PACE Frontier Gap</a> and <a href="../metrics/#sampling-gap">Sampling Gap</a>), a baseline taxonomy with four categories, a resource vector with six dimensions, a standardized Evaluation Card with seven fields, and a Python library and browser workbench. It also releases two public datasets (<code>sajjadi/pace-contrasts</code> and <code>sajjadi/hidden-profile-control</code>), though it audits any multi-agent benchmark rather than replacing domain benchmarks.</p>
+
+    <h3>Is the PACE paper peer-reviewed?</h3>
+    <p>As of December 2026, the manuscript (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2) is a preprint under peer review. All code, extracted contrast tables, and controlled experiment scripts are public so readers can inspect and verify every reported estimate directly.</p>
+
+    <h3>Does PACE prove that multi-agent systems never work?</h3>
+    <p>No. PACE does not claim that multi-agent systems never help. The paper shows that when all agents share the same evidence and model, apparent multi-agent gains over a single greedy pass often disappear once independent sampling or total tokens are matched (mean accuracy difference &minus;0.042 across 474 Category B/C contrasts; 352 of 474 nonpositive). However, multi-agent systems can exceed noncommunicating baselines when information is distributed across agents (as shown in the PACE Hidden Profile split-view positive control, +0.073 Frontier Gap, Holm-adjusted <code>p = 0.007</code>) or on specific Pareto regimes such as Wunderlich et al. (+0.020 mean on Pareto fronts on MMLU-Pro with Llama-3.1-70B).</p>
+
+    <h3>How does PACE handle hidden reasoning tokens?</h3>
+    <p>PACE separates reasoning tokens (<code>R_reason</code>) from visible prompt and completion tokens (<code>R_token</code>) in its resource vector. When a provider API exposes reasoning token counts, <code>pace-eval</code> records them explicitly. When a provider hides internal reasoning tokens, PACE marks <code>R_reason</code> as unreported rather than substituting zero so invalid parity claims are avoided.</p>
+
+    <h2 id="integrations">Software and Framework Integrations</h2>
+    <p>Current verified status of <code>pace-eval</code> v0.3.0 integrations:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Integration / Interface</th>
+          <th>Status in v0.3.0</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Python API (<code>pace.audit</code>, <code>pace.compare</code>, <code>pace.plan_baseline</code>)</td>
+          <td>Implemented and tested</td>
+          <td>Core library on PyPI (<code>pip install pace-eval</code>); 66 unit tests passing.</td>
+        </tr>
+        <tr>
+          <td>Inspect AI log importer (<code>pace import-logs --format inspect</code>)</td>
+          <td>Implemented and tested</td>
+          <td>Reads Inspect AI <code>.json</code> and <code>.eval</code> logs directly; includes worked example in <code>examples/inspect_parity/</code>.</td>
+        </tr>
+        <tr>
+          <td>LiteLLM callback logger (<code>pace.integrations.PaceLogger</code>)</td>
+          <td>Implemented and tested</td>
+          <td>Logs per-call prompt/completion tokens, latency, and cost across providers routed through LiteLLM.</td>
+        </tr>
+        <tr>
+          <td>JSONL / CSV trace auditor and browser Studio</td>
+          <td>Implemented and tested</td>
+          <td>Works with any framework (AutoGen, LangGraph, CrewAI, custom scripts) that exports item-level JSONL or CSV logs.</td>
+        </tr>
+        <tr>
+          <td>Native LangGraph / CrewAI / OpenTelemetry adapters</td>
+          <td>Planned (not yet implemented)</td>
+          <td>Currently supported via LiteLLM callback or JSONL export; native callbacks are on the roadmap.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="limitations">Scientific Limitations</h2>
+    <ul>
+      <li><strong>Nonsystematic corpus:</strong> The audit of nine studies (516 configurations, 834 contrasts) is a structured synthesis of published evaluations rather than an exhaustive systematic review of every multi-agent paper.</li>
+      <li><strong>Unequal study representation and heterogeneity:</strong> Studies contribute different numbers of configurations and span varied benchmarks, models, and prompting topologies. PACE reports both descriptive means and an exploratory multilevel REML model with three levels and cluster-robust (CR2) standard errors, alongside leave-one-study-out checks.</li>
+      <li><strong>Single open-weight model in controlled experiments:</strong> The controlled MMLU-Pro and Hidden Profile experiments in the paper were run on <code>llama3.1:8b</code>. Generalization of exact effect sizes to larger frontier reasoning models remains an open empirical question.</li>
+      <li><strong>Positive counterexamples:</strong> Wunderlich et al. report positive Pareto-front margins (+0.020 mean) for debate and Mixture-of-Agents on MMLU-Pro with Llama-3.1-70B, and the Hidden Profile split-view task shows a positive coordination gain when evidence is partitioned.</li>
+      <li><strong>Token counts versus hardware runtime:</strong> Token parity does not capture KV-cache sharing, batching, or memory-bandwidth bottlenecks; PACE recommends reporting estimated runtime or cost alongside tokens.</li>
+    </ul>
+
+    <h2 id="related-research">Balanced Related Research</h2>
+    <p>PACE builds on a broader literature examining cost-controlled evaluation, test-time compute scaling, and agent benchmarking. PACE did not invent cost-controlled evaluation; its focus is unifying baseline classification, resource accounting across six axes, and standardized reporting for multi-agent comparisons.</p>
+    <ul>
+      <li><strong>Kapoor et al. (2024), <em>AI Agents That Matter</em> and HAL:</strong> Highlighted the need for cost-controlled evaluation and Pareto frontiers in agent benchmarks. PACE complements HAL by formalizing the Category A to D single-agent baseline ladder and the token-equated pool size formula <code>k_tok</code> for multi-agent debate.</li>
+      <li><strong>Wang et al. (2023), <em>Self-Consistency</em>:</strong> Established majority voting over independent chain-of-thought samples, which serves as PACE's primary noncommunicating Category B/D reference frontier.</li>
+      <li><strong>Snell et al. (2024), <em>Scaling LLM Test-Time Compute Optimally</em>:</strong> Analyzed single-model test-time compute allocation; PACE extends compute-matched thinking to multi-agent versus single-agent contrasts.</li>
+      <li><strong>Wunderlich et al. (2025/2026), Pareto-Optimal Test-Time Scaling:</strong> Provides an important positive counterexample in PACE's audit where multi-agent workflows achieve Pareto gains on MMLU-Pro; see our <a href="../blog/wunderlich-case-study.html">worked MMLU-Pro case study</a>.</li>
+      <li><strong>Tran &amp; Kiela (2026) and Kim et al. (2026):</strong> Contributed Category C budget-matched comparisons (thinking-token parity and shared iteration ceilings) included in PACE's contrast ledger.</li>
+      <li><strong>Yagubyan (2026), <em>Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows</em> (arXiv:2612.15580):</strong> Independent study examining cost-accuracy frontiers between independent sampling and multi-agent coordination on small models, closely aligned with PACE's research question.</li>
+    </ul>
+
+    <h2 id="disambiguation">Project Disambiguation</h2>
+    <p>Several unrelated technical projects share the acronym <strong>PACE</strong>. To avoid confusion in citations, package installations, and search:</p>
+    <ul>
+      <li><strong>This project:</strong> <em>PACE (Parity-Aware Compute Evaluation)</em>, package <code>pace-eval</code> on PyPI, repository <code>github.com/mahmoudsajjadi/pace</code>, paper <a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>.</li>
+      <li><strong>Distinct paper:</strong> <em>PACE: A Proxy for Agentic Capability Evaluation</em> (arXiv:2607.02032) is a separate research project.</li>
+      <li><strong>Distinct software:</strong> AMD PACE inference tooling and the <code>pace-agents</code> PyPI package are unrelated projects.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>PACE (Parity-Aware Compute Evaluation, <code>pace-eval</code> v0.3.0) &middot; <a href="../metrics/">Definitions &amp; Metrics</a> &middot; <a href="../cite/">How to Cite</a> &middot; <a href="https://github.com/mahmoudsajjadi/pace">GitHub</a></p>
+  </footer>
+</body>
+</html>

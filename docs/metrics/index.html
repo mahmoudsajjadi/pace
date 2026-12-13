@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACE Definitions and Metrics: Frontier Gap, Sampling Gap, and Resource Vector | PACE</title>
+  <meta name="description" content="Formal definitions for PACE (Parity-Aware Compute Evaluation): baseline categories A to D, resource vector with six dimensions, token-equated pool size k_tok, Frontier Gap, and Sampling Gap.">
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/metrics/">
+  <meta property="og:site_name" content="PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:title" content="PACE Definitions and Metrics: Frontier Gap, Sampling Gap, and Resource Vector">
+  <meta property="og:description" content="Formal definitions for PACE (Parity-Aware Compute Evaluation): baseline categories A to D, resource vector with six dimensions, token-equated pool size k_tok, Frontier Gap, and Sampling Gap.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/metrics/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PACE Definitions and Metrics: Frontier Gap, Sampling Gap, and Resource Vector",
+    "description": "Formal definitions for PACE (Parity-Aware Compute Evaluation): baseline categories A to D, resource vector with six dimensions, token-equated pool size k_tok, Frontier Gap, and Sampling Gap.",
+    "url": "https://mahmoudsajjadi.github.io/pace/metrics/",
+    "author": { "@type": "Person", "name": "Seyed Mahmoud Sajjadi Mohammadabadi" },
+    "datePublished": "2026-12-13",
+    "dateModified": "2026-12-13",
+    "isBasedOn": "https://arxiv.org/abs/2611.17610"
+  }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; color: #1f2937; max-width: 860px; margin: 2.5rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.95rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.35rem; margin-top: 2.2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    h3 { font-size: 1.08rem; margin-top: 1.4rem; }
+    .nav { margin-bottom: 1.5rem; font-size: 0.9rem; }
+    a { color: #176b68; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .lead { color: #4b5563; font-size: 1rem; margin-bottom: 1.5rem; }
+    .formula { background: #f8fafc; border-left: 4px solid #176b68; padding: 0.85rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; overflow-x: auto; margin: 0.9rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.94rem; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; font-weight: 700; }
+    pre { background: #111827; color: #f9fafb; padding: 0.95rem 1.1rem; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.88rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="../">PACE Home</a> &middot;
+    <a href="../metrics/">Metrics</a> &middot;
+    <a href="../faq/">FAQ</a> &middot;
+    <a href="../cite/">Cite</a> &middot;
+    <a href="../rebuttal-kit/">Rebuttal Kit</a> &middot;
+    <a href="../blog/">Guides</a> &middot;
+    <a href="../workbench.html">Workbench</a>
+  </nav>
+
+  <main>
+    <h1>PACE Definitions and Metrics</h1>
+    <p class="lead">Authoritative definitions for <strong>PACE (Parity-Aware Compute Evaluation)</strong>, as specified in <em>More Agents, More Samples, or More Thinking?</em> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2). Each definition links directly to a stable anchor for paper appendices, reviews, and software documentation.</p>
+
+    <h2 id="compute-parity">1. Compute Parity and Directional Resource Feasibility</h2>
+    <p><strong>Plain definition:</strong> Comparing a multi-agent system against a single-agent baseline without confounding coordination with extra inference resources requires checking the direction of the resource inequality on each declared axis.</p>
+    <p><strong>Directional rule:</strong> Let <code>R(MAS)</code> and <code>R(SAS)</code> denote the measured resource vectors of the multi-agent system and the single-agent baseline.</p>
+    <ul>
+      <li><strong>Crediting a positive multi-agent gain:</strong> requires the single-agent baseline to have at least the resource budget of the multi-agent arm (<code>R(SAS) &gt;= R(MAS)</code> within tolerance on the declared primary axis). If the multi-agent arm spent more compute, an apparent accuracy gain is confounded.</li>
+      <li><strong>Ruling out a positive multi-agent gain:</strong> requires the multi-agent arm not to be starved relative to the baseline (<code>R(MAS) &gt;= R(SAS)</code> within tolerance). If a single-agent baseline matches or beats the multi-agent system using the same or fewer resources, the multi-agent arm does not clear the frontier.</li>
+    </ul>
+
+    <h2 id="baseline-categories">2. Four Baseline Categories (A, B, C, D)</h2>
+    <p>PACE classifies single-agent baselines along a ladder with four categories according to how strongly they control for sampling and test-time compute:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Baseline Policy</th>
+          <th>What It Controls</th>
+          <th>Corpus Summary (arXiv:2611.17610)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td id="category-a"><strong>Category A</strong></td>
+          <td>Greedy single pass (<code>k = 1</code>)</td>
+          <td>Baseline model only; does not control for sampling multiplicity or extra tokens.</td>
+          <td>358 contrasts (5 studies); mean difference &minus;0.032 (&minus;0.005 omitting Zhang et al.).</td>
+        </tr>
+        <tr>
+          <td id="category-b"><strong>Category B</strong></td>
+          <td>Sampled voting / self-consistency (<code>k &gt;= 2</code>)</td>
+          <td>Controls for independent sampling variance reduction, though total tokens may still differ.</td>
+          <td>360 contrasts (6 studies); mean difference &minus;0.051 (&minus;0.038 omitting Zhang et al.).</td>
+        </tr>
+        <tr>
+          <td id="category-c"><strong>Category C</strong></td>
+          <td>Resource-matched or shared ceiling</td>
+          <td>Matches declared budget (for example, thinking tokens or iteration ceiling) across arms.</td>
+          <td>114 contrasts (2 studies); mean difference &minus;0.012.</td>
+        </tr>
+        <tr>
+          <td id="category-d"><strong>Category D</strong></td>
+          <td>Compute-accuracy Pareto frontier</td>
+          <td>Evaluates whether the multi-agent arm lies above the single-agent frontier across compute levels.</td>
+          <td>2 corpus sweeps (Wunderlich et al., mean +0.020 on Pareto fronts; per-item compute not matched) plus controlled PACE MMLU-Pro and Hidden Profile experiments.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="resource-vector">3. Resource Vector with Six Dimensions</h2>
+    <p>PACE tracks inference resources across a vector with six dimensions, <code>R = &lt;R_reason, R_token, R_cost, R_lat, R_sample, R_sys&gt;</code>, so unreported axes remain explicit rather than silently assumed equal:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Axis</th>
+          <th>Definition</th>
+          <th>Notes and Caveats</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>R_reason</code></td><td>Reasoning or thinking tokens</td><td>Must be disclosed when reasoning models hide internal chain-of-thought tokens; mark unreported when provider APIs omit it.</td></tr>
+        <tr><td><code>R_token</code></td><td>Total prompt and completion tokens</td><td>Captures prompt growth across debate rounds when peer messages are appended to context.</td></tr>
+        <tr><td><code>R_cost</code></td><td>Monetary API cost or estimated GPU compute cost</td><td>Accounts for asymmetric input/output pricing and prompt caching when applicable.</td></tr>
+        <tr><td><code>R_lat</code></td><td>Execution latency (elapsed time)</td><td>Sequential multi-round coordination adds latency relative to parallel independent sampling.</td></tr>
+        <tr><td><code>R_sample</code></td><td>Sample multiplicity (model calls)</td><td>Number of forward generation calls per item; a debate with four agents and three rounds makes 12 calls before accounting for prompt growth.</td></tr>
+        <tr><td><code>R_sys</code></td><td>External system resources</td><td>Tools, verifiers, code sandboxes, retrieval indices, or external judges; both arms must share identical tool access to isolate coordination.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="ktok">4. Token-Equated Pool Size (<code>k_tok</code>)</h2>
+    <p><strong>Plain definition:</strong> The number of independent single-agent samples that consume the same total tokens as a <code>K</code>-agent, <code>T</code>-round debate when each agent reads the previous round's peer messages.</p>
+    <div class="formula">k_tok = K * T + (T - 1) * K * (K - 1) * r, &nbsp;&nbsp; where r = l / (c_p + l)</div>
+    <p>Here <code>c_p</code> is the base prompt length in tokens and <code>l</code> is the mean message completion length per call. For example, a debate with four agents and three rounds at <code>c_p = 400</code> and <code>l = 100</code> gives <code>r = 0.20</code> and <code>k_tok = 16.8</code> independent samples (8,400 tokens), not 12. Because <code>k_tok</code> is rarely an integer, PACE applies directional rounding: beating <code>ceil(k_tok) = 17</code> samples credits a gain, while matching or losing to <code>floor(k_tok) = 16</code> samples rules out a gain.</p>
+    <pre><code>pip install pace-eval
+pace pool-size --agents 4 --rounds 3 --prompt-tokens 400 --msg-tokens 100</code></pre>
+
+    <h2 id="frontier-gap">5. PACE Frontier Gap (<code>Delta_frontier</code>)</h2>
+    <p><strong>Plain definition:</strong> The accuracy difference between a multi-agent system at its measured compute <code>C_MAS</code> and the noncommunicating single-agent self-consistency frontier evaluated at the same compute budget <code>f_hat_SC(C_MAS)</code>.</p>
+    <div class="formula">Delta_frontier = Acc(MAS at C_MAS) - f_hat_SC(C_MAS)</div>
+    <p><strong>Interpretation:</strong> A positive Frontier Gap with a paired bootstrap confidence interval excluding zero indicates that the multi-agent system outperforms independent single-agent scaling at that compute level. In the PACE controlled experiments on <code>llama3.1:8b</code>, vanilla debate (&minus;0.015) and Mixture-of-Agents (&minus;0.072) had nonpositive Frontier Gaps on shared-evidence MMLU-Pro (<code>n = 250</code>), whereas split-view debate on the complementary Hidden Profile control (<code>n = 200</code>) achieved a positive Frontier Gap of <code>+0.073</code> (Holm-adjusted <code>p = 0.007</code>) over split-view independent voting.</p>
+
+    <h2 id="sampling-gap">6. PACE Sampling Gap (<code>Delta_gap</code>)</h2>
+    <p><strong>Plain definition:</strong> The change in reported multi-agent advantage when the evaluation switches from a greedy single-agent baseline (Category A) to a sampled single-agent baseline (Category B) on the same benchmark and model.</p>
+    <div class="formula">Delta_gap = (Acc(MAS) - Acc(SAS_sampled)) - (Acc(MAS) - Acc(SAS_greedy)) = Acc(SAS_greedy) - Acc(SAS_sampled)</div>
+    <p><strong>Empirical finding:</strong> Across 5 dual-baseline studies in the PACE corpus (318 paired contrasts, 72 unique baseline cells, 64 of 72 negative), replacing a greedy single-agent baseline with a sampled baseline lowered the apparent multi-agent accuracy advantage by <code>&minus;0.038</code> weighted equally by study.</p>
+
+    <h2 id="limitations">7. Scope and Measurement Assumptions</h2>
+    <ul>
+      <li>Token counts are an imperfect proxy for wall-clock cost across heterogeneous hardware, KV-cache reuse, and quantized or mixture-of-experts models; PACE therefore reports <code>R_cost</code> and <code>R_lat</code> alongside <code>R_token</code>.</li>
+      <li>When provider APIs omit hidden reasoning tokens (<code>R_reason</code>), exact parity on reasoning compute cannot be verified and must be marked unreported on the PACE Evaluation Card.</li>
+      <li>The corpus of nine studies is a nonsystematic audit of published multi-agent evaluations; descriptive averages across studies summarize the audited sample rather than a single controlled experiment.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>PACE (Parity-Aware Compute Evaluation, <code>pace-eval</code> v0.3.0) &middot; <a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a> &middot; <a href="../cite/">Citation Guide</a> &middot; <a href="../faq/">FAQ</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "project_name": "PACE (Parity-Aware Compute Evaluation)",
+  "short_name": "PACE",
+  "brand_alias": "PACE-Eval",
+  "package_name": "pace-eval",
+  "version": "0.3.0",
+  "release_date": "2026-12-07",
+  "license": "Apache-2.0",
+  "data_license": "CC-BY-4.0",
+  "research_status": "preprint",
+  "short_description": "PACE (Parity-Aware Compute Evaluation) is an open-source methodology and toolkit for comparing AI agent architectures under declared computational resource budgets.",
+  "long_description": "PACE helps researchers distinguish benefits of inter-agent coordination from improvements attributable to independent sampling, additional reasoning, and increased inference resources. It provides a baseline taxonomy with four categories, a resource vector with six dimensions, frontier-based comparisons, reproducibility tools, and standardized evaluation cards.",
+  "paper": {
+    "title": "More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+    "short_title": "More Agents, More Samples, or More Thinking?",
+    "arxiv_id": "2611.17610",
+    "arxiv_version": "v2",
+    "arxiv_url": "https://arxiv.org/abs/2611.17610",
+    "arxiv_html_url": "https://arxiv.org/html/2611.17610v2",
+    "arxiv_pdf_url": "https://arxiv.org/pdf/2611.17610",
+    "doi": "10.48550/arXiv.2611.17610",
+    "doi_url": "https://doi.org/10.48550/arXiv.2611.17610",
+    "publication_date": "2026-11",
+    "bibtex_key": "sajjadi2026more"
+  },
+  "author": {
+    "name": "Seyed Mahmoud Sajjadi Mohammadabadi",
+    "family_name": "Sajjadi Mohammadabadi",
+    "given_name": "Seyed Mahmoud",
+    "affiliation": "Department of Computer Science and Engineering, University of Nevada, Reno",
+    "email": "mahmoud.sajjadi@unr.edu"
+  },
+  "urls": {
+    "canonical_site": "https://mahmoudsajjadi.github.io/pace/",
+    "repository": "https://github.com/mahmoudsajjadi/pace",
+    "pypi": "https://pypi.org/project/pace-eval/",
+    "hf_paper": "https://huggingface.co/papers/2611.17610",
+    "hf_studio": "https://huggingface.co/spaces/sajjadi/pace-studio",
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.17610",
+    "zenodo_doi": "10.5281/zenodo.24286397",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.24286397"
+  },
+  "datasets": [
+    {
+      "name": "sajjadi/pace-contrasts",
+      "url": "https://huggingface.co/datasets/sajjadi/pace-contrasts",
+      "license": "CC-BY-4.0",
+      "description": "834 baseline-specific contrast records across 9 primary multi-agent LLM studies (516 unique configurations)."
+    },
+    {
+      "name": "sajjadi/hidden-profile-control",
+      "url": "https://huggingface.co/datasets/sajjadi/hidden-profile-control",
+      "license": "CC-BY-4.0",
+      "description": "Synthetic Hidden Profile positive control task of 200 items with partitioned evidence for testing inter-agent information sharing."
+    }
+  ],
+  "disambiguation": [
+    "PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610, PyPI pace-eval) is distinct from 'PACE: A Proxy for Agentic Capability Evaluation' (arXiv:2607.02032).",
+    "PACE (Parity-Aware Compute Evaluation) is unrelated to AMD PACE inference tooling.",
+    "The Python package is pace-eval on PyPI, which is separate from the unrelated pace-agents package."
+  ],
+  "keywords": [
+    "multi-agent systems",
+    "test-time compute",
+    "test-time scaling",
+    "self-consistency",
+    "parity-aware compute evaluation",
+    "reasoning tokens",
+    "large language models",
+    "evaluation"
+  ]
+}
