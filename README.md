@@ -8,7 +8,7 @@ PACE is an open-source Python toolkit (`pace-eval`) and proposed evaluation prot
 
 ## Quickstart (Offline, Python 3.10+, No API Key Required)
 
-Install from PyPI (or from source `pip install -e .` to include the latest `pace demo` and `pace compare-logs` commands):
+Install `pace-eval` from PyPI (`v0.3.1` includes `pace demo`, `pace compare-logs`, `pace input-templates`, and `pace check-disclosure`):
 
 ```bash
 pip install pace-eval

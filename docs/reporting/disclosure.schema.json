@@ -1,0 +1,1185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource-aware comparative disclosure draft v2",
+  "description": "Structural schema only; additional semantic rules in pace_standardization.py. Not an official PACE specification.",
+  "type": "object",
+  "required": [
+    "schema",
+    "synthetic",
+    "applicability",
+    "rationale"
+  ],
+  "properties": {
+    "schema": {
+      "const": "resource-disclosure-draft/v2"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "applicability": {
+      "enum": [
+        "applicable",
+        "not_applicable"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "comparison": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "applicability": {
+            "const": "applicable"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "comparison"
+        ],
+        "properties": {
+          "comparison": {
+            "type": "object",
+            "required": [
+              "claim",
+              "task",
+              "target_policy",
+              "reference_policy",
+              "model_versions",
+              "score_definition",
+              "pairing",
+              "limitations",
+              "reference_selection",
+              "failure_policy",
+              "scope",
+              "baseline_category",
+              "paired_items",
+              "resources",
+              "budget",
+              "scores",
+              "uncertainty"
+            ],
+            "properties": {
+              "claim": {
+                "type": "string",
+                "minLength": 1
+              },
+              "task": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model_versions": {
+                "type": "string",
+                "minLength": 1
+              },
+              "score_definition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pairing": {
+                "type": "string",
+                "minLength": 1
+              },
+              "limitations": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference_selection": {
+                "type": "string",
+                "minLength": 1
+              },
+              "failure_policy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "descriptive_pairwise",
+                  "resource_matched_pairwise",
+                  "measured_frontier",
+                  "causal_coordination"
+                ]
+              },
+              "baseline_category": {
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              },
+              "paired_items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "resources": {
+                "type": "object",
+                "required": [
+                  "reasoning_tokens",
+                  "total_tokens",
+                  "cost_usd",
+                  "latency_s",
+                  "independent_samples",
+                  "external_resources",
+                  "model_calls"
+                ],
+                "properties": {
+                  "reasoning_tokens": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "tokens/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "total_tokens": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "tokens/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "cost_usd": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "USD/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "latency_s": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "seconds/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "independent_samples": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "trajectories/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "external_resources": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "tool calls/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "model_calls": {
+                    "type": "object",
+                    "required": [
+                      "unit",
+                      "target",
+                      "reference"
+                    ],
+                    "properties": {
+                      "unit": {
+                        "const": "calls/item"
+                      },
+                      "target": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "reference": {
+                        "type": "object",
+                        "required": [
+                          "status",
+                          "value",
+                          "method_or_reason"
+                        ],
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "measured",
+                              "estimated",
+                              "not_recorded",
+                              "not_applicable"
+                            ]
+                          },
+                          "value": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "method_or_reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "measured",
+                                    "estimated"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "properties": {
+                                "value": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              }
+                            },
+                            "else": {
+                              "properties": {
+                                "value": {
+                                  "type": "null"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "budget": {
+                "type": "object",
+                "required": [
+                  "matched_axes",
+                  "policy",
+                  "rule",
+                  "verification",
+                  "evidence_location",
+                  "support"
+                ],
+                "properties": {
+                  "matched_axes": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "reasoning_tokens",
+                        "total_tokens",
+                        "cost_usd",
+                        "latency_s",
+                        "independent_samples",
+                        "external_resources",
+                        "model_calls"
+                      ]
+                    }
+                  },
+                  "policy": {
+                    "enum": [
+                      "none",
+                      "per_item_matching",
+                      "shared_ceiling",
+                      "aggregate_matching"
+                    ]
+                  },
+                  "rule": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "verification": {
+                    "type": "string"
+                  },
+                  "evidence_location": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "support": {
+                    "enum": [
+                      "within_measured_support",
+                      "outside_support",
+                      "not_assessed",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              },
+              "scores": {
+                "type": "object",
+                "required": [
+                  "scale",
+                  "target",
+                  "reference",
+                  "difference"
+                ],
+                "properties": {
+                  "scale": {
+                    "enum": [
+                      "proportion",
+                      "higher_is_better",
+                      "lower_is_better"
+                    ]
+                  },
+                  "target": {
+                    "type": "number"
+                  },
+                  "reference": {
+                    "type": "number"
+                  },
+                  "difference": {
+                    "type": "number"
+                  }
+                }
+              },
+              "uncertainty": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "method_or_reason",
+                  "lower",
+                  "upper",
+                  "level"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "reported",
+                      "not_reported",
+                      "exploratory"
+                    ]
+                  },
+                  "method_or_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "lower": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "upper": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "level": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "comparison": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

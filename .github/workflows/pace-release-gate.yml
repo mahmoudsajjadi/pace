@@ -1,0 +1,35 @@
+# Proposed workflow. Copy toolkit and test into tools/standardization/ first.
+# No publishing, no credentials, no mutation of repository source.
+name: PACE release readiness
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  release-readiness:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build
+      - run: python -m unittest discover -s tools/standardization -p test_toolkit.py
+      - run: python -m build --wheel --outdir release-wheel
+      - name: Check and execute the installed wheel outside checkout
+        run: python -c "import pathlib, subprocess, sys; w=list(pathlib.Path('release-wheel').glob('*.whl')); assert len(w)==1; sys.exit(subprocess.call([sys.executable,'tools/standardization/pace_standardization.py','--repo','.','--wheel',str(w[0]),'--smoke','--out','release-readiness']))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readiness-${{ matrix.os }}-${{ matrix.python }}
+          path: release-readiness/
+          if-no-files-found: warn
