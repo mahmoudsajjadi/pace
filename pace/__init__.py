@@ -11,7 +11,7 @@ from .sdk import Session
 from .api import AuditResult, BaselinePlan, ComparisonResult, audit, compare, plan_baseline, plan_from_df, run_baseline
 from .integrations.litellm_logger import PaceLogger, trace
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 __all__ = [
     "Pool",
     "frontier_at",

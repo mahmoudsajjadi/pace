@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use the PACE toolkit (pace-eval; legacy aliases cme, mae-eval), the extracted contrast datasets, or the hidden-profile control task, please cite the manuscript below."
 type: software
 title: "PACE (Parity-Aware Compute Evaluation): More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs"
-version: "0.3.0"
-date-released: "2026-12-07"
+version: "0.3.1"
+date-released: "2026-12-13"
 abstract: "Software, extracted data, and analysis code for comparing multi-agent language-model systems with single-agent baselines of different strength: a resource vector with six dimensions, a baseline ladder with four categories (A single pass, B sampled, C resource-matched, D Pareto frontier), a self-consistency frontier with a paired bootstrap interval, a baseline-rung classifier, a PACE Evaluation Card with seven fields, PACE Studio interactive workbench, controlled MMLU-Pro and Hidden Profile experiments, and a synthetic split-evidence positive control."
 authors:
   - family-names: "Sajjadi Mohammadabadi"

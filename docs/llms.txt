@@ -1,6 +1,6 @@
 # PACE (Parity-Aware Compute Evaluation)
 
-> **Project:** PACE (Parity-Aware Compute Evaluation), package `pace-eval` (v0.3.0, Apache-2.0)
+> **Project:** PACE (Parity-Aware Compute Evaluation), package `pace-eval` (v0.3.1, Apache-2.0)
 > **Paper:** PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs (Preprint, under peer review)
 > **Author:** Seyed Mahmoud Sajjadi Mohammadabadi (Department of Computer Science and Engineering, University of Nevada, Reno)
 > **Canonical Website:** https://mahmoudsajjadi.github.io/pace/
@@ -38,7 +38,7 @@ Multi-agent language model evaluations often compare communicating systems again
 - **Controlled Open-Weight Experiments (`llama3.1:8b`):** Shared-evidence MMLU-Pro (n=250) shows vanilla debate (-0.015 frontier gap) and MoA (-0.072 frontier gap) do not clear the equal-token self-consistency frontier; on Hidden Profile (n=200), split-view debate exceeds a lower-budget split-view voting pool (+0.073 frontier gap, 0.182 vs. 0.109, Holm-adjusted p = 0.007) while trailing content-mismatched placebo debate (0.248) and four-choice chance (0.250).
 - **Limitations:** Nonsystematic audit of nine studies, unequal study representation, controlled experiments limited to one 8B open-weight model, and positive counterexamples under partitioned evidence or specific Pareto regimes.
 
-## Software Quickstart (`pace-eval` v0.3.0)
+## Software Quickstart (`pace-eval` v0.3.1)
 ```bash
 pip install pace-eval
 pace pool-size --agents 4 --rounds 3 --prompt-tokens 400 --msg-tokens 100
