@@ -14,7 +14,7 @@ from inspect_ai.solver import multiple_choice
 # Pinned Hugging Face dataset commit/revision for reproducibility
 DATASET_REPO = "sajjadi/hidden-profile-control"
 DATASET_REVISION = "b1964d84177940488faca2ea0dec7a1ff921c2b5"
-DATASET_SPLIT = "train"
+DATASET_SPLIT = "test"
 
 
 def record_to_sample(record: dict) -> Sample:
