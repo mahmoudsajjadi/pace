@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Are Your AI Agents Actually Better, or Just Using More Compute? — PACE</title>
+  <title>Are Your AI Agents Actually Better, or Just Using More Compute? | PACE</title>
   <meta name="description" content="How to check whether a multi-agent LLM system beats a single model that is given the same token budget.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -32,9 +32,9 @@
   <h2>What changes with a fair baseline</h2>
   <p>In <a href="https://huggingface.co/papers/2611.17610"><strong>PACE: More Agents, More Samples, or More Thinking?</strong></a> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>), I audited <strong>516 unique multi-agent configurations from 9 published empirical studies</strong> and grouped each comparison by the single-agent baseline it used: one greedy pass (Category A), several sampled answers (Category B), or a budget-matched baseline (Category C).</p>
   <ul>
-    <li><strong>Most apparent wins disappear.</strong> In <strong>318 paired contrasts</strong> where a study reported both a greedy baseline and a sampled one, most multi-agent wins over the greedy pass became zero or negative against the sampled baseline.</li>
-    <li><strong>The average difference is negative.</strong> Across <strong>474 Category B and C contrasts</strong>, the mean accuracy difference between the multi-agent system and the baseline was <strong>−4.2 percentage points</strong>. This is a descriptive mean over heterogeneous studies, not one controlled experiment.</li>
-    <li><strong>A controlled test agrees.</strong> In a controlled experiment on MMLU-Pro (llama3.1:8b, 250 items), neither multi-agent debate (−1.5 points) nor mixture-of-agents (−7.2 points) exceeded the self-consistency frontier at equal tokens.</li>
+    <li><strong>Many apparent wins disappear.</strong> Across <strong>72 deduplicated baseline cells</strong> where a study reported both a greedy baseline and a sampled one, switching to the sampled baseline lowered the multi-agent accuracy difference by an average of &minus;0.036 weighted equally by study (negative in 64 of 72 cells), and <strong>53 of 123 paired contrasts</strong> (~43%) that beat a greedy pass became zero or negative against the sampled baseline.</li>
+    <li><strong>The average difference is negative.</strong> Across <strong>474 Category B (sampled) and Category C (budget-matched) contrasts</strong>, the mean accuracy difference between the multi-agent system and the baseline was <strong>&minus;4.2 percentage points</strong>, and 74% (352 of 474) were nonpositive. Not all Category B contrasts matched total tokens, and this is a descriptive mean over heterogeneous studies rather than one controlled experiment.</li>
+    <li><strong>A controlled test agrees.</strong> In a controlled experiment on MMLU-Pro (llama3.1:8b, 250 items), neither multi-agent debate (&minus;1.5 points) nor mixture-of-agents (&minus;7.2 points) exceeded the self-consistency frontier at equal tokens.</li>
   </ul>
   <img src="fig1_bc_mean.png" alt="Bar chart: mean accuracy difference of -4.2 percentage points across 474 sampled or budget-matched contrasts">
   <span class="caption">Mean difference between multi-agent systems and sampled or budget-matched single-agent baselines (474 contrasts, 8 studies). Descriptive mean; see Section 6.1 of the paper for the meta-analytic model.</span>
@@ -61,7 +61,7 @@
     <li><strong>In the browser:</strong> <a href="https://huggingface.co/spaces/sajjadi/pace-studio">PACE Studio</a> sizes the baseline for your own setup and lets you explore the 9-study corpus.</li>
     <li><strong>From the command line:</strong> the open-source toolkit is on <a href="https://github.com/mahmoudsajjadi/pace">GitHub</a>.</li>
   </ul>
-  <pre><code>pip install git+https://github.com/mahmoudsajjadi/pace.git
+  <pre><code>pip install pace-eval
 pace pool-size --agents 3 --rounds 2 --prompt-tokens 400 --msg-tokens 100
 # k_tok 7.200 (r=0.2000), recommended pool size 8</code></pre>
 

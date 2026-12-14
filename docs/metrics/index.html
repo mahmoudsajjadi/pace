@@ -46,6 +46,7 @@
     <a href="../">PACE Home</a> &middot;
     <a href="../metrics/">Metrics</a> &middot;
     <a href="../faq/">FAQ</a> &middot;
+    <a href="../related-methodologies/">Comparisons</a> &middot;
     <a href="../cite/">Cite</a> &middot;
     <a href="../rebuttal-kit/">Rebuttal Kit</a> &middot;
     <a href="../blog/">Guides</a> &middot;
@@ -54,7 +55,7 @@
 
   <main>
     <h1>PACE Definitions and Metrics</h1>
-    <p class="lead">Authoritative definitions for <strong>PACE (Parity-Aware Compute Evaluation)</strong>, as specified in <em>More Agents, More Samples, or More Thinking?</em> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2). Each definition links directly to a stable anchor for paper appendices, reviews, and software documentation.</p>
+    <p class="lead">Authoritative definitions for <strong>PACE (Parity-Aware Compute Evaluation)</strong>, as specified in <em>PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs</em> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2). Each definition links directly to a stable anchor for paper appendices, reviews, and software documentation.</p>
 
     <h2 id="compute-matched-baseline">What Is a Compute-Matched Baseline?</h2>
     <p>A compute-matched baseline is a noncommunicating reference policy evaluated under comparable, explicitly declared computational resource conditions. PACE distinguishes independent sampling (Category B), resource-matched comparisons (Category C), and measured performance-resource frontiers (Category D) when comparing AI agent architectures. Matching total tokens alone does not establish parity in latency, monetary cost, hidden reasoning tokens, or external tool resources.</p>
@@ -145,7 +146,7 @@ pace pool-size --agents 4 --rounds 3 --prompt-tokens 400 --msg-tokens 100</code>
 
     <h2 id="limitations">7. Scope and Measurement Assumptions</h2>
     <ul>
-      <li>Token counts are an imperfect proxy for wall-clock cost across heterogeneous hardware, KV-cache reuse, and quantized or mixture-of-experts models; PACE therefore reports <code>R_cost</code> and <code>R_lat</code> alongside <code>R_token</code>.</li>
+      <li>Token counts are an imperfect proxy for elapsed runtime or monetary cost across heterogeneous hardware, KV-cache reuse, and quantized or mixture-of-experts models; PACE therefore reports <code>R_cost</code> and <code>R_lat</code> alongside <code>R_token</code>.</li>
       <li>When provider APIs omit hidden reasoning tokens (<code>R_reason</code>), exact parity on reasoning compute cannot be verified and must be marked unreported on the PACE Evaluation Card.</li>
       <li>The corpus of nine studies is a nonsystematic audit of published multi-agent evaluations; descriptive averages across studies summarize the audited sample rather than a single controlled experiment.</li>
     </ul>

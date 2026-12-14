@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A descriptive PACE resource accounting case study of public GSM8K Qwen-3B logs from Sampling or Coordination? (Yagubyan, 2026), comparing DEBATE_N3_R1 against SC_k8 across 400 paired items.">
+  <title>PACE case study on public GSM8K logs from Sampling or Coordination?</title>
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/blog/soc-case-study.html">
+  <meta property="og:site_name" content="PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:title" content="PACE case study on public GSM8K logs from Sampling or Coordination?">
+  <meta property="og:description" content="A descriptive PACE resource accounting case study of public GSM8K Qwen-3B logs from Sampling or Coordination? (Yagubyan, 2026), comparing DEBATE_N3_R1 against SC_k8 across 400 paired items.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/blog/soc-case-study.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PACE case study on public GSM8K logs from Sampling or Coordination?",
+    "description": "A descriptive PACE resource accounting case study of public GSM8K Qwen-3B logs from Sampling or Coordination? (Yagubyan, 2026), comparing DEBATE_N3_R1 against SC_k8 across 400 paired items.",
+    "url": "https://mahmoudsajjadi.github.io/pace/blog/soc-case-study.html",
+    "author": { "@type": "Person", "name": "Seyed Mahmoud Sajjadi Mohammadabadi" },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "isBasedOn": "https://arxiv.org/abs/2611.17610"
+  }
+  </script>
+  <style>
+    body { font: 1rem/1.6 system-ui, sans-serif; color: #1f2937; margin: 2.5rem auto; max-width: 52rem; padding: 0 1.25rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; }
+    a { color: #176b68; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre { padding: 1rem; border-radius: .375rem; background: #111827; color: #f9fafb; overflow-x: auto; font-size: 0.88rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 1rem 0; }
+    caption { text-align: left; padding-bottom: .5rem; color: #4b5563; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #d1d5db; padding: .45rem .6rem; text-align: right; }
+    th:first-child { text-align: left; }
+    .notice { background: #f8fafc; border-left: 4px solid #176b68; padding: 0.85rem 1rem; margin: 1.1rem 0; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="./">PACE blog</a> &middot; <a href="../related-methodologies/">Related methodologies</a> &middot; <a href="../">PACE home</a></nav>
+  <main>
+    <h1>PACE case study on public GSM8K logs from <em>Sampling or Coordination?</em></h1>
+    <p>This worked example applies PACE resource accounting to a public, pinned stratum of JSONL execution logs released alongside <cite>Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows</cite> by Yagubyan (2026, arXiv:2612.15580). We inspect one predeclared stratum: <strong>GSM8K with Qwen-3B, seed 1</strong> (400 paired items across both shards), comparing three-agent, one-revision debate (<code>DEBATE_N3_R1</code>) against eight-sample self-consistency (<code>SC_k8</code>). <a href="https://github.com/Abelo9996/sampling-or-coordination/tree/ad950369b1626582d677ec900ce3da41b9a7b05b">Pinned upstream repository</a></p>
+    <p>This descriptive audit illustrates why PACE separates raw model call counts from total token consumption. Nothing here is endorsed by the upstream author, and this single-stratum descriptive check does not replace the full multi-seed analysis reported in Yagubyan (2026).</p>
+
+    <div class="notice">
+      <strong>Audit status: <code>descriptive_only</code>.</strong> Numbers below are item-weighted descriptive means over 400 exact item-seed pairs from a single task/model/seed stratum. No confidence interval, causal claim, or automatic PACE baseline certification is implied.
+    </div>
+
+    <h2>Provenance and pinned inputs</h2>
+    <p>The audit requires exact item-seed pairing with no silently dropped records and checks that <code>in_tokens + out_tokens == total_tokens</code> on every row before aggregating.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Pinned source artifacts from <code>Abelo9996/sampling-or-coordination</code> (commit <code>ad950369b1626582d677ec900ce3da41b9a7b05b</code>).</caption>
+        <thead><tr><th scope="col">Artifact</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Stratum</th><td>GSM8K, Qwen-3B, seed 1 (<code>sh0of2</code> + <code>sh1of2</code>)</td></tr>
+          <tr><th scope="row">Paired items / records</th><td>400 items (400 item-seed records; 1 seed per item)</td></tr>
+          <tr><th scope="row"><code>gsm8k_qwen3b_s1_sh0of2.jsonl</code> SHA-256</th><td><code>dfa1c04fcc4b1028aa31ebb8e48237aa39aa86b4cb79bce7fa1f121f20759e44</code></td></tr>
+          <tr><th scope="row"><code>gsm8k_qwen3b_s1_sh1of2.jsonl</code> SHA-256</th><td><code>2d9347b5ceb0b1435aaaa29be260b71b70dcbaba199fa26be25dfe4b29102d77</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Descriptive paired comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>Mean per-item accuracy and observable token/call resources across 400 paired GSM8K items (Qwen-3B, seed 1).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col"><code>DEBATE_N3_R1</code> (Target)</th>
+            <th scope="col"><code>SC_k8</code> (Reference)</th>
+            <th scope="col">Target vs. Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Accuracy</th><td>0.805 (80.5%)</td><td>0.870 (87.0%)</td><td>&minus;6.50 pp</td></tr>
+          <tr><th scope="row">Input tokens / item</th><td>2,675.56</td><td>1,022.36</td><td>2.62x</td></tr>
+          <tr><th scope="row">Output tokens / item</th><td>1,759.12</td><td>1,902.84</td><td>0.92x</td></tr>
+          <tr><th scope="row">Total tokens / item</th><td>4,434.68</td><td>2,925.20</td><td>+1,509.47 (1.516x)</td></tr>
+          <tr><th scope="row">Model calls / item (<code>n_calls</code>)</th><td>6</td><td>8</td><td>0.75x</td></tr>
+          <tr><th scope="row">Within 5% mean token tolerance?</th><td colspan="3">No (<code>mean_token_similarity = false</code>; <code>all_pair_token_similarity = false</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Why call counts mislead without PACE token accounting</h2>
+    <p>Looking at <code>n_calls</code> alone suggests that <code>DEBATE_N3_R1</code> (6 calls per item) is cheaper than <code>SC_k8</code> (8 calls per item). PACE resource accounting reveals the opposite on <code>R_token</code>: because revision rounds re-read peer messages, input tokens per item are 2.62 times higher for debate (2,675.56 vs. 1,022.36), pushing total tokens to 4,434.68 vs. 2,925.20 (a ratio of 1.516, or +1,509.47 extra tokens per item).</p>
+    <p>Under PACE directional reasoning, the reference policy (<code>SC_k8</code>) used fewer total tokens than the multi-agent arm while achieving 6.50 percentage points higher accuracy (87.0% vs. 80.5%) on this stratum. Even though the two arms are not token-matched within a 5% tolerance, the lower-token noncommunicating baseline still outperforms the higher-token debate configuration on this single-seed GSM8K stratum.</p>
+
+    <h2>What this audit does and does not establish</h2>
+    <ul>
+      <li><strong>Supported:</strong> exact descriptive means over 400 paired GSM8K items (Qwen-3B, seed 1) verified against pinned SHA-256 file hashes, showing higher total token consumption (+51.6%) and lower accuracy (&minus;6.50 percentage points) for <code>DEBATE_N3_R1</code> relative to <code>SC_k8</code> despite fewer model calls (6 vs. 8).</li>
+      <li><strong>Not supported:</strong> confidence intervals, multi-seed statistical inference, or causal claims across tasks and models; automatic PACE baseline category, feasibility, or frontier certification; and claims about monetary cost, latency, or GPU energy, because total tokens are not equivalent to cost, energy, or elapsed runtime, and independent sample count cannot be inferred from <code>n_calls</code> alone.</li>
+      <li><strong>How to extend to full PACE inference:</strong> run paired bootstrap intervals across all seeds and tasks, log all six PACE resource axes (<code>R_reason</code>, <code>R_token</code>, <code>R_cost</code>, <code>R_lat</code>, <code>R_sample</code>, <code>R_sys</code>), and consult the <a href="../related-methodologies/">related methodologies comparison</a> for how PACE and Yagubyan (2026) complement each other.</li>
+    </ul>
+
+    <p><a href="./">Back to PACE blog</a> &middot; <a href="../related-methodologies/">Related methodologies</a> &middot; <a href="https://arxiv.org/abs/2611.17610">PACE paper (arXiv:2611.17610)</a></p>
+  </main>
+</body>
+</html>

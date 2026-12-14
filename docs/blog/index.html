@@ -23,7 +23,7 @@
       "name": "Seyed Mahmoud Sajjadi Mohammadabadi"
     },
     "datePublished": "2026-11-25",
-    "dateModified": "2026-12-13",
+    "dateModified": "2026-12-14",
     "isBasedOn": "https://arxiv.org/abs/2611.17610"
   }
   </script>
@@ -45,8 +45,8 @@
 <body>
   <h1>Are Your AI Agents Actually Better, or Just Using More Compute?</h1>
   <p><em>How to check whether a multi-agent LLM system beats a single model that is given the same token budget.</em></p>
-  <p><a href="wunderlich-case-study.html">Worked case study using public MMLU-Pro runs from Wunderlich et al.</a></p>
-  <p><a href="mast-case-study.html">Resource accounting of the public MAST AG2 failure traces</a> · <a href="mast-interventions-case-study.html">What the MAST AG2 intervention runs support, and what they cost</a></p>
+  <p><a href="wunderlich-case-study.html">Worked case study using public MMLU-Pro runs from Wunderlich et al.</a> · <a href="soc-case-study.html">Descriptive audit of public GSM8K logs from Yagubyan (2026)</a></p>
+  <p><a href="mast-case-study.html">Resource accounting of the public MAST AG2 failure traces</a> · <a href="mast-interventions-case-study.html">What the MAST AG2 intervention runs support, and what they cost</a> · <a href="../related-methodologies/">Related methodologies</a></p>
   <hr>
   <p>A debate between five agents over three rounds makes fifteen model calls, and in every round after the first each agent also reads what its peers wrote. Many evaluations compare that system against <strong>one greedy call</strong> from a single model. When the multi-agent system wins, three things are tangled together: communication between agents, the extra independent samples, and the extra test-time compute.</p>
   <p>The fix is to compare against a single model that gets to spend the same tokens, for example by sampling several answers and taking a majority vote (self-consistency). I wrote PACE to make that comparison routine.</p>
@@ -56,9 +56,9 @@
   <h2>What changes with a fair baseline</h2>
   <p>In <a href="https://huggingface.co/papers/2611.17610"><strong>PACE: More Agents, More Samples, or More Thinking?</strong></a> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>), I audited <strong>516 unique multi-agent configurations from 9 published empirical studies</strong> and grouped each comparison by the single-agent baseline it used: one greedy pass (Category A), several sampled answers (Category B), or a budget-matched baseline (Category C).</p>
   <ul>
-    <li><strong>Most apparent wins disappear.</strong> In <strong>318 paired contrasts</strong> where a study reported both a greedy baseline and a sampled one, most multi-agent wins over the greedy pass became zero or negative against the sampled baseline.</li>
-    <li><strong>The average difference is negative.</strong> Across <strong>474 Category B and C contrasts</strong>, the mean accuracy difference between the multi-agent system and the baseline was <strong>−4.2 percentage points</strong>. This is a descriptive mean over heterogeneous studies, not one controlled experiment.</li>
-    <li><strong>A controlled test agrees.</strong> In a controlled experiment on MMLU-Pro (llama3.1:8b, 250 items), neither multi-agent debate (−1.5 points) nor mixture-of-agents (−7.2 points) exceeded the self-consistency frontier at equal tokens.</li>
+    <li><strong>Many apparent wins disappear.</strong> Across <strong>72 deduplicated baseline cells</strong> where a study reported both a greedy baseline and a sampled one, switching to the sampled baseline lowered the multi-agent accuracy difference by an average of &minus;0.036 weighted equally by study (negative in 64 of 72 cells), and <strong>53 of 123 paired contrasts</strong> (~43%) that beat a greedy pass became zero or negative against the sampled baseline.</li>
+    <li><strong>The average difference is negative.</strong> Across <strong>474 Category B (sampled) and Category C (budget-matched) contrasts</strong>, the mean accuracy difference between the multi-agent system and the baseline was <strong>&minus;4.2 percentage points</strong>, and 74% (352 of 474) were nonpositive. Not all Category B contrasts matched total tokens, and this is a descriptive mean over heterogeneous studies rather than one controlled experiment.</li>
+    <li><strong>A controlled test agrees.</strong> In a controlled experiment on MMLU-Pro (llama3.1:8b, 250 items), neither multi-agent debate (&minus;1.5 points) nor mixture-of-agents (&minus;7.2 points) exceeded the self-consistency frontier at equal tokens.</li>
   </ul>
   <img src="fig1_bc_mean.png" alt="Bar chart: mean accuracy difference of -4.2 percentage points across 474 sampled or budget-matched contrasts">
   <span class="caption">Mean difference between multi-agent systems and sampled or budget-matched single-agent baselines (474 contrasts, 8 studies). Descriptive mean; see Section 6.1 of the paper for the meta-analytic model.</span>

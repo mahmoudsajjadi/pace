@@ -42,28 +42,28 @@
 
 ## 3. AI Newsletter & Research Curator Pitches
 
-* **Pitch A (Empirical reversal — Import AI / Ahead of AI):**
-  > Across five studies that report both greedy and sampled single-agent baselines, replacing the greedy comparator with a sampled baseline shifts the multi-agent accuracy difference by −0.038 on average (318 paired contrasts across 72 unique cells). In Choi et al.'s 14 model-benchmark configurations, greedy accuracy is 0.670, five-sample majority voting reaches 0.747, and five-agent debate reaches 0.715: the apparent +0.045 gain over greedy becomes −0.031 against voting. Paper: https://arxiv.org/abs/2611.17610 | Interactive Studio: https://huggingface.co/spaces/sajjadi/pace-studio
-* **Pitch B (Practitioner engineering — Latent Space / The Batch):**
-  > PACE defines a protocol-specific token-equivalent sample-pool size, $k_{\mathrm{tok}}=KT+(T-1)K(K-1)r$, and documents Expert MAS on SMFR at 96.51% accuracy ($555) versus 57.0% for five-sample CoT-SC and 20.2%–63.0% for automated multi-agent topologies—attributing the gain to domain workflow engineering and verification affordances rather than unverified peer conversation alone (`arXiv:2611.17610`, `github.com/mahmoudsajjadi/pace`).
+* **Pitch A (Empirical reversal: Import AI / Ahead of AI):**
+  > Across five studies that report both greedy and sampled single-agent baselines, replacing the greedy comparator with a sampled baseline shifts the multi-agent accuracy difference by -0.036 weighted equally by study across 72 deduplicated cells (negative in 64 cells), and 53 of 123 greedy-beating contrasts (~43%) turn nonpositive against the sampled baseline. In Choi et al.'s 14 model-benchmark configurations, greedy accuracy is 0.670, five-sample majority voting reaches 0.747, and five-agent debate reaches 0.715: the apparent +0.045 gain over greedy becomes -0.031 against voting. Paper: https://arxiv.org/abs/2611.17610 | Interactive Studio: https://huggingface.co/spaces/sajjadi/pace-studio
+* **Pitch B (Practitioner engineering: Latent Space / The Batch):**
+  > PACE defines a protocol-specific token-equivalent sample-pool size, $k_{\mathrm{tok}}=KT+(T-1)K(K-1)r$, and documents Expert MAS on SMFR at 96.51% accuracy ($555) versus 57.0% for five-sample CoT-SC and 20.2%--63.0% for automated multi-agent topologies, attributing the gain to domain workflow engineering and verification affordances rather than unverified peer conversation alone (`arXiv:2611.17610`, `github.com/mahmoudsajjadi/pace`).
 * **Pitch C (Reproducibility / methodology):**
-  > PACE separates four baseline rungs (greedy, sampled, budget-matched, Pareto frontier) and audits six resources (thinking tokens, total tokens, cost, latency, sample count, external tool/verifier calls), paired with a 7-field Evaluation Card and 6-item reviewer checklist (`arXiv:2611.17610`).
+  > PACE separates four baseline rungs (greedy, sampled, budget-matched, Pareto frontier) and audits six resources (thinking tokens, total tokens, cost, latency, sample count, external tool/verifier calls), paired with a PACE Evaluation Card and reviewer checklist with six items (`arXiv:2611.17610`).
 
 ---
 
 ## 4. Five-Slide Journal-Club Deck Blueprint
 
-1. **Slide 1 — A single-pass baseline does not isolate coordination** (*Figure 1: The Baseline Ladder*)
-2. **Slide 2 — Baseline choice changes the measured gap** (*Figure 5 & Table 2*)
-3. **Slide 3 — The pooled result is negative, but not universal** (*Table 3: Exploratory REML Model*)
-4. **Slide 4 — Controlled experiment: frontier gains and placebo checks** (*Figure 6, Table 5, Table 6*)
-5. **Slide 5 — Conditions that can justify coordination are structural** (*Figure 7: Failure Channels and Escape Routes*)
+1. **Slide 1: A single-pass baseline does not isolate coordination** (*Figure 1: The Baseline Ladder*)
+2. **Slide 2: Baseline choice changes the measured gap** (*Figure 5 & Table 2*)
+3. **Slide 3: The pooled result is negative, but not universal** (*Table 3: Exploratory REML Model*)
+4. **Slide 4: Controlled experiment: frontier gains and placebo checks** (*Figure 6, Table 5, Table 6*)
+5. **Slide 5: Conditions that can justify coordination are structural** (*Figure 7: Failure Channels and Escape Routes*)
 
 ---
 
 ## 5. Open Challenges Post (GitHub Discussions / alphaXiv)
 
-1. **Challenge 1 — Heterogeneous cross-model debate** (must beat a noncommunicating mixed-model ensemble of the exact same model pool).
-2. **Challenge 2 — Sandboxed tool-use agents and external verification** (must give identical filesystem, test runner, and verifier permissions to single-agent baselines).
-3. **Challenge 3 — Larger and frontier reasoning models** (replicate shared vs. partitioned evidence above 8B, logging reasoning tokens separately).
-4. **Challenge 4 — Adaptive early stopping and compute allocation** (report per-item token distributions and tail latency against adaptive noncommunicating sampling).
+1. **Challenge 1: Heterogeneous cross-model debate** (must beat a noncommunicating mixed-model ensemble of the exact same model pool).
+2. **Challenge 2: Sandboxed tool-use agents and external verification** (must give identical filesystem, test runner, and verifier permissions to single-agent baselines).
+3. **Challenge 3: Larger and frontier reasoning models** (replicate shared vs. partitioned evidence above 8B, logging reasoning tokens separately).
+4. **Challenge 4: Adaptive early stopping and compute allocation** (report per-item token distributions and tail latency against adaptive noncommunicating sampling).

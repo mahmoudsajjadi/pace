@@ -42,6 +42,7 @@
     <a href="../">PACE Home</a> &middot;
     <a href="../metrics/">Metrics</a> &middot;
     <a href="../faq/">FAQ</a> &middot;
+    <a href="../related-methodologies/">Comparisons</a> &middot;
     <a href="../cite/">Cite</a> &middot;
     <a href="../rebuttal-kit/">Rebuttal Kit</a> &middot;
     <a href="../blog/">Guides</a> &middot;
@@ -68,6 +69,23 @@
 
     <h3>How does PACE handle hidden reasoning tokens?</h3>
     <p>PACE separates reasoning tokens (<code>R_reason</code>) from visible prompt and completion tokens (<code>R_token</code>) in its resource vector. When a provider API exposes reasoning token counts, <code>pace-eval</code> records them explicitly. When a provider hides internal reasoning tokens, PACE marks <code>R_reason</code> as unreported rather than substituting zero so invalid parity claims are avoided.</p>
+
+    <h3 id="pace-vs-yagubyan">How does PACE differ from <em>Sampling or Coordination?</em> (Yagubyan, 2026)?</h3>
+    <p><em>Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows</em> (Yagubyan, 2026, arXiv:2612.15580) is an independent empirical benchmark study evaluating homogeneous small models on token and measured energy frontiers. PACE (arXiv:2611.17610, submitted November 2026) is an evaluation protocol, meta-analytic synthesis, and installable audit toolkit (<code>pace-eval</code>) with five distinct components: (1) a formal baseline taxonomy with four categories (A to D), a resource vector with six dimensions (separating hidden reasoning tokens, total tokens, cost, latency, independent samples, and external tool calls), and a directional feasibility rule; (2) an analytic token-equated pool size formula (<code>k_tok</code>) accounting for debate prompt growth; (3) a cross-study synthesis of 9 published papers (516 configurations, 834 contrasts, 474 Category B/C contrasts) spanning both open-weight and frontier models; (4) partitioned-evidence and length-matched placebo controls via the public <code>hidden-profile-control</code> dataset; and (5) reusable software (<code>pace-eval</code>) with Inspect AI log import and LaTeX Evaluation Card generation. See the <a href="../related-methodologies/">related methodologies comparison</a> and our <a href="../blog/soc-case-study.html">worked PACE audit of public GSM8K logs from Yagubyan (2026)</a>.</p>
+
+    <h2 id="research-questions">Research Questions on Multi-Agent Compute Parity</h2>
+
+    <h3>How do you compare a multi-agent LLM system against a single-agent baseline fairly?</h3>
+    <p>A fair comparison declares the resource axes up front (thinking tokens, total tokens, monetary cost, execution latency, independent sample count, and external tool or verifier calls) and checks the direction of the resource inequality. To credit a positive multi-agent gain, the noncommunicating single-agent baseline must use at least as much of the declared resource budget; to rule out a gain, the single-agent baseline must match or exceed the multi-agent system using no more of the declared resource. Comparing a multi-round team against a single greedy pass (Category A) confounds inter-agent communication with independent sampling and expanded test-time compute.</p>
+
+    <h3>How many single-agent samples equal a multi-agent debate in total tokens?</h3>
+    <p>Because each debate round appends peer messages to the prompt, total tokens exceed the raw model call count. Under previous-round peer message passing, a debate with <code>K</code> agents and <code>T</code> rounds consumes the same total tokens as <code>k_tok = K * T + (T - 1) * K * (K - 1) * r</code> independent single-agent samples, where <code>r = l / (c_p + l)</code> is the completion share of a single call. For example, 4 agents over 3 rounds with <code>c_p = 400</code> and <code>l = 100</code> requires <code>k_tok = 16.8</code> samples (not 12 calls). To credit a positive gain, test against <code>ceil(k_tok) = 17</code> samples; to rule out a gain, check whether <code>floor(k_tok) = 16</code> samples match or exceed the debate.</p>
+
+    <h3>When does multi-agent communication outperform equal-compute single-agent sampling?</h3>
+    <p>When all agents share the same prompt, model, and tools, exchanging messages adds no external information that independent samples lack. Multi-agent coordination is most plausible as a net gain in three regimes: (1) partitioned evidence, where agents hold distinct information that no single agent sees; (2) external verification, where a code runner or formal checker filters candidate solutions cheaply (provided the single-agent baseline has identical verifier access); and (3) heterogeneous model ensembles whose error patterns are less correlated than repeated draws from one model. Empirical exceptions such as Wunderlich et al. (+0.020 mean on MMLU-Pro Pareto fronts with Llama-3.1-70B) show that specific workflow and hardware regimes can also yield positive frontiers.</p>
+
+    <h3>What is a placebo control in multi-agent LLM evaluation?</h3>
+    <p>A placebo control replaces actual peer messages in a multi-agent workflow with length-matched text drawn from another problem or a non-informative template. If accuracy does not drop when peer content is replaced by a length-matched placebo, the observed score reflects extra context length, formatting, or compute rather than semantic inter-agent coordination. In the PACE Hidden Profile experiment (<code>n = 200</code> on <code>llama3.1:8b</code>), split-view debate scored 0.182 against 0.109 for a lower-budget split-view voting pool, but content-mismatched placebo debate scored 0.248 (near four-choice chance at 0.250), illustrating why placebo controls are needed before claiming coordination gains.</p>
 
     <h2 id="integrations">Software and Framework Integrations</h2>
     <p>Current verified status of <code>pace-eval</code> v0.3.1 integrations:</p>
@@ -113,7 +131,7 @@
       <li><strong>Nonsystematic corpus:</strong> The audit of nine studies (516 configurations, 834 contrasts) is a structured synthesis of published evaluations rather than an exhaustive systematic review of every multi-agent paper.</li>
       <li><strong>Unequal study representation and heterogeneity:</strong> Studies contribute different numbers of configurations and span varied benchmarks, models, and prompting topologies. PACE reports both descriptive means and an exploratory multilevel REML model with three levels and cluster-robust (CR2) standard errors, alongside leave-one-study-out checks.</li>
       <li><strong>Single open-weight model in controlled experiments:</strong> The controlled MMLU-Pro and Hidden Profile experiments in the paper were run on <code>llama3.1:8b</code>. Generalization of exact effect sizes to larger frontier reasoning models remains an open empirical question.</li>
-      <li><strong>Positive counterexamples:</strong> Wunderlich et al. report positive Pareto-front margins (+0.020 mean) for debate and Mixture-of-Agents on MMLU-Pro with Llama-3.1-70B, and the Hidden Profile split-view task shows a positive coordination gain when evidence is partitioned.</li>
+      <li><strong>Positive counterexamples:</strong> Wunderlich et al. report positive Pareto-front margins (+0.020 mean) for debate and Mixture-of-Agents on MMLU-Pro with Llama-3.1-70B. On the Hidden Profile split-view control (<code>n = 200</code>), split-view debate exceeded a lower-budget split-view voting pool (+0.073, Holm-adjusted <code>p = 0.007</code>) while still trailing content-mismatched placebo debate (0.248) and four-choice chance (0.250).</li>
       <li><strong>Token counts versus hardware runtime:</strong> Token parity does not capture KV-cache sharing, batching, or memory-bandwidth bottlenecks; PACE recommends reporting estimated runtime or cost alongside tokens.</li>
     </ul>
 
@@ -125,7 +143,7 @@
       <li><strong>Snell et al. (2024), <em>Scaling LLM Test-Time Compute Optimally</em>:</strong> Analyzed single-model test-time compute allocation; PACE extends compute-matched thinking to multi-agent versus single-agent contrasts.</li>
       <li><strong>Wunderlich et al. (2025/2026), Pareto-Optimal Test-Time Scaling:</strong> Provides an important positive counterexample in PACE's audit where multi-agent workflows achieve Pareto gains on MMLU-Pro; see our <a href="../blog/wunderlich-case-study.html">worked MMLU-Pro case study</a>.</li>
       <li><strong>Tran &amp; Kiela (2026) and Kim et al. (2026):</strong> Contributed Category C budget-matched comparisons (thinking-token parity and shared iteration ceilings) included in PACE's contrast ledger.</li>
-      <li><strong>Yagubyan (2026), <em>Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows</em> (arXiv:2612.15580):</strong> An independent empirical study comparing cost-accuracy frontiers (tokens and measured energy) on homogeneous small models. PACE (arXiv:2611.17610) differs in scope and tooling: it defines a general six-dimensional resource vector, four baseline categories, and a directional comparison rule; synthesizes 474 contrasts across nine published studies spanning small and frontier models; tests partitioned-evidence controls via the <code>hidden-profile-control</code> dataset; and provides an installable Python toolkit (<code>pace-eval</code>) with Inspect AI support and LaTeX Evaluation Card export for auditing existing logs.</li>
+      <li><strong>Yagubyan (2026), <em>Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows</em> (arXiv:2612.15580):</strong> An independent empirical study benchmarking token and measured energy frontiers for homogeneous small-model workflows. While Yagubyan (2026) evaluates specific small-model benchmarks empirically, PACE (arXiv:2611.17610) provides a general evaluation protocol (six resource dimensions, four baseline categories, directional feasibility, and analytic <code>k_tok</code> pool sizing), a nine-study meta-analytic synthesis (516 configurations, 834 contrasts across small and frontier models), partitioned-evidence and placebo controls, and the reusable <code>pace-eval</code> audit toolkit. See our <a href="../related-methodologies/">structured comparison table</a> and <a href="../blog/soc-case-study.html">worked audit of public GSM8K logs from Yagubyan (2026)</a>.</li>
     </ul>
 
     <h2 id="disambiguation">Project Disambiguation</h2>
@@ -138,7 +156,7 @@
   </main>
 
   <footer>
-    <p>PACE (Parity-Aware Compute Evaluation, <code>pace-eval</code> v0.3.1) &middot; <a href="../metrics/">Definitions &amp; Metrics</a> &middot; <a href="../cite/">How to Cite</a> &middot; <a href="https://github.com/mahmoudsajjadi/pace">GitHub</a></p>
+    <p>PACE (Parity-Aware Compute Evaluation, <code>pace-eval</code> v0.3.1) &middot; <a href="../metrics/">Definitions &amp; Metrics</a> &middot; <a href="../related-methodologies/">Related Methodologies</a> &middot; <a href="../cite/">How to Cite</a> &middot; <a href="https://github.com/mahmoudsajjadi/pace">GitHub</a></p>
   </footer>
 </body>
 </html>

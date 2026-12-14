@@ -1,0 +1,18 @@
+TY  - UNPB
+AU  - Sajjadi Mohammadabadi, Seyed Mahmoud
+TI  - PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs
+PY  - 2026
+DA  - 2026/11/13
+JO  - arXiv preprint arXiv:2611.17610
+DO  - 10.48550/arXiv.2611.17610
+UR  - https://arxiv.org/abs/2611.17610
+KW  - multi-agent systems
+KW  - test-time compute
+KW  - test-time scaling
+KW  - self-consistency
+KW  - parity-aware compute evaluation
+KW  - reasoning tokens
+KW  - large language models
+KW  - evaluation
+N1  - arXiv:2611.17610 (Parity-Aware Compute Evaluation, PACE). Software and datasets archived at https://doi.org/10.5281/zenodo.24286397
+ER  -

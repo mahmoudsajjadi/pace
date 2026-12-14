@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Related Methodologies and Comparisons | PACE (Parity-Aware Compute Evaluation)</title>
+  <meta name="description" content="Structured comparison of PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610) with Sampling or Coordination? (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.">
+  <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/related-methodologies/">
+  <meta property="og:site_name" content="PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:title" content="Related Methodologies and Comparisons | PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:description" content="Structured comparison of PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610) with Sampling or Coordination? (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/related-methodologies/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Related Methodologies and Comparisons | PACE (Parity-Aware Compute Evaluation)",
+    "description": "Structured comparison of PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610) with Sampling or Coordination? (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.",
+    "url": "https://mahmoudsajjadi.github.io/pace/related-methodologies/",
+    "author": {
+      "@type": "Person",
+      "name": "Seyed Mahmoud Sajjadi Mohammadabadi"
+    },
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "isPartOf": { "@id": "https://mahmoudsajjadi.github.io/pace/#website" },
+    "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" }
+  }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; color: #1f2937; max-width: 920px; margin: 2.5rem auto; padding: 0 1.25rem; }
+    h1 { font-size: 1.95rem; line-height: 1.25; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.35rem; margin-top: 2.2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.3rem; }
+    h3 { font-size: 1.05rem; margin-top: 1.35rem; color: #111827; }
+    .nav { margin-bottom: 1.5rem; font-size: 0.9rem; }
+    a { color: #176b68; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .lead { color: #4b5563; font-size: 1rem; margin-bottom: 1.5rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; font-weight: 700; }
+    footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.88rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="../">PACE Home</a> &middot;
+    <a href="../metrics/">Metrics</a> &middot;
+    <a href="../faq/">FAQ</a> &middot;
+    <a href="../related-methodologies/">Comparisons</a> &middot;
+    <a href="../cite/">Cite</a> &middot;
+    <a href="../rebuttal-kit/">Rebuttal Kit</a> &middot;
+    <a href="../blog/">Guides</a> &middot;
+    <a href="../workbench.html">Workbench</a>
+  </nav>
+
+  <main>
+    <h1>Related Methodologies and Comparisons</h1>
+    <p class="lead">How <strong>PACE (Parity-Aware Compute Evaluation)</strong> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2) relates to and differs from concurrent empirical benchmarks, cost-controlled agent harnesses, and failure-analysis frameworks.</p>
+
+    <h2>Side-by-Side Comparison Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Work / Framework</th>
+            <th>Core Focus</th>
+            <th>Resource Accounting</th>
+            <th>Baseline Taxonomy &amp; Pool Sizing</th>
+            <th>Controls &amp; Synthesis</th>
+            <th>Reusable Audit Tooling</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PACE</strong><br>(Sajjadi Mohammadabadi, 2026; arXiv:2611.17610)</td>
+            <td>General evaluation protocol, cross-study synthesis, and log-auditing toolkit for multi-agent vs. single-agent LLMs.</td>
+            <td>Resource vector with six dimensions (<code>R_reason</code>, <code>R_token</code>, <code>R_cost</code>, <code>R_lat</code>, <code>R_sample</code>, <code>R_sys</code>); directional feasibility rule; missing axes kept explicit.</td>
+            <td>Baseline ladder with four categories (A greedy, B sampled, C budget-matched, D Pareto frontier) plus analytic <code>k_tok</code> formula.</td>
+            <td>9 published studies (516 configurations, 834 contrasts; 474 Category B/C); controlled MMLU-Pro and Hidden Profile split-view + placebo controls.</td>
+            <td><code>pace-eval</code> PyPI library, CLI, Inspect AI importer, LiteLLM logger, browser Workbench, PACE Studio, LaTeX Evaluation Card.</td>
+          </tr>
+          <tr>
+            <td><strong>Sampling or Coordination?</strong><br>(Yagubyan, 2026; arXiv:2612.15580)</td>
+            <td>Empirical cost-accuracy frontier study for homogeneous small-model LLM agent workflows.</td>
+            <td>Total tokens, input/output tokens, model call counts, and measured hardware energy on local GPUs.</td>
+            <td>Empirical sweeps of self-consistency (<code>SC_k</code>) and debate / coordination workflows; no general four-category taxonomy or <code>k_tok</code> formula.</td>
+            <td>Empirical multi-seed small-model benchmark study; no cross-study meta-analysis or partitioned-evidence / placebo control dataset.</td>
+            <td>Benchmark runner and public JSONL logs (auditable with PACE; see <a href="../blog/soc-case-study.html">worked GSM8K case study</a>).</td>
+          </tr>
+          <tr>
+            <td><strong>AI Agents That Matter / HAL</strong><br>(Kapoor et al., 2024)</td>
+            <td>Cost-controlled agent evaluation principles and Holistic Agent Leaderboard harness.</td>
+            <td>Monetary API cost and Pareto accuracy-cost curves across benchmarks.</td>
+            <td>Advocates cost-controlled evaluation and Pareto frontiers; does not define Category A to D multi-agent ladder or debate <code>k_tok</code>.</td>
+            <td>Benchmark-level leaderboard audits across agentic tasks.</td>
+            <td>HAL evaluation harness for running standardized agent benchmarks.</td>
+          </tr>
+          <tr>
+            <td><strong>Pareto-Optimal Test-Time Scaling</strong><br>(Wunderlich et al., 2025/2026)</td>
+            <td>Empirical Pareto comparison of self-consistency, debate, and Mixture-of-Agents on MMLU-Pro.</td>
+            <td>Tokens plus analytical GPU prefill and decode runtime estimates.</td>
+            <td>Category D Pareto sweeps; provides a positive counterexample (+0.020 mean on Pareto fronts with Llama-3.1-70B).</td>
+            <td>Empirical benchmark runs; included in PACE corpus and <a href="../blog/wunderlich-case-study.html">worked MMLU-Pro audit</a>.</td>
+            <td>Public <code>lm-evaluation-harness</code> extensions and run logs.</td>
+          </tr>
+          <tr>
+            <td><strong>MAST</strong><br>(Cemri et al., 2025; arXiv:2503.13657)</td>
+            <td>Taxonomy of 14 failure modes in multi-agent LLM execution traces and prompt/topology interventions.</td>
+            <td>Annotated conversation transcripts (no token or cost fields recorded in public traces).</td>
+            <td>Diagnoses qualitative failure modes across multi-agent architectures rather than single-agent compute parity.</td>
+            <td>Failure taxonomy and AG2 intervention runs; see <a href="../blog/mast-case-study.html">MAST trace accounting</a> and <a href="../blog/mast-interventions-case-study.html">interventions audit</a>.</td>
+            <td>Annotated trace dataset and LLM-as-a-judge failure classifier.</td>
+          </tr>
+          <tr>
+            <td><strong>Self-Consistency &amp; Test-Time Compute Scaling</strong><br>(Wang et al., 2023; Snell et al., 2024)</td>
+            <td>Single-model test-time scaling via independent sampling, majority voting, and verifier-guided search.</td>
+            <td>Sample count (<code>k</code>) and single-model test-time compute budgets.</td>
+            <td>Establishes the noncommunicating single-agent reference policies (Category B/D) used as PACE comparators.</td>
+            <td>Single-model reasoning benchmarks; no multi-agent coordination attribution protocol.</td>
+            <td>Algorithmic sampling and verifier-search methods.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>PACE vs. <em>Sampling or Coordination?</em> (Yagubyan, 2026)</h2>
+    <p>Because both PACE (arXiv:2611.17610, November 2026) and <em>Sampling or Coordination?</em> (Yagubyan, 2026, arXiv:2612.15580, December 2026) examine whether multi-agent coordination beats independent single-model sampling at matched compute, readers often ask how the two works relate. They are complementary rather than interchangeable:</p>
+    <ul>
+      <li><strong>Protocol and audit infrastructure vs. single-paper empirical benchmark:</strong> PACE defines a reusable evaluation specification (the four-category baseline ladder, the resource vector with six dimensions, directional resource feasibility, and the PACE Evaluation Card with seven fields) backed by an installable Python library (<code>pace-eval</code>) that audits logs from any framework or study. Yagubyan (2026) contributes new empirical benchmark runs and measured GPU energy frontiers for homogeneous small models.</li>
+      <li><strong>Cross-study evidence base:</strong> PACE synthesizes 9 published empirical studies (516 unique configurations, 834 total contrasts, 474 Category B/C contrasts) spanning small open-weight models and frontier reasoning models, showing a mean Sampling Gap of &minus;0.036 across 72 deduplicated dual-baseline cells (negative in 64 cells; 53 of 123 greedy-beating contrasts turn nonpositive) and a Category B/C mean of &minus;0.042 (74% nonpositive).</li>
+      <li><strong>Analytic pool sizing and causal controls:</strong> PACE derives the closed-form token-equated pool size <code>k_tok = K * T + (T - 1) * K * (K - 1) * r</code> for multi-round debate prompt growth and introduces partitioned-evidence and length-matched placebo controls via the public <code>hidden-profile-control</code> dataset.</li>
+      <li><strong>Direct interoperability:</strong> Public JSONL logs from Yagubyan (2026) can be audited directly with PACE accounting rules. In our <a href="../blog/soc-case-study.html">worked GSM8K case study (Qwen-3B, seed 1, 400 paired items)</a>, <code>DEBATE_N3_R1</code> used 1.52x more total tokens than <code>SC_k8</code> (4,434.68 vs. 2,925.20 tokens/item) while scoring 6.5 percentage points lower (80.5% vs. 87.0%), illustrating how prompt growth makes a 6-call debate more expensive in tokens than an 8-call self-consistency baseline.</li>
+    </ul>
+
+    <h2>When to Use Each Methodology Together</h2>
+    <ul>
+      <li>Use <strong>PACE</strong> to size single-agent reference pools (<code>k_tok</code>), classify baseline strength (Category A to D), log all six resource dimensions, check directional feasibility, and publish a reproducible PACE Evaluation Card.</li>
+      <li>Use <strong>HAL</strong> or domain-specific harnesses when standardized benchmark execution and public leaderboard aggregation are required.</li>
+      <li>Use <strong>MAST</strong> when diagnosing qualitative failure modes inside multi-agent transcripts after resource parity has been established.</li>
+      <li>Use <strong>hardware energy and latency benchmarks</strong> (such as Wunderlich et al. or Yagubyan, 2026) alongside PACE token accounting when deployment cost depends on KV-cache sharing, batching, or GPU energy rather than API token billing.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>PACE (Parity-Aware Compute Evaluation, <code>pace-eval</code> v0.3.1) &middot; <a href="../">PACE Home</a> &middot; <a href="../metrics/">Definitions &amp; Metrics</a> &middot; <a href="../faq/">FAQ</a> &middot; <a href="../cite/">How to Cite</a></p>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # PACE Indexing & Visibility Execution Playbook
 
-**Paper:** *More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs*  
+**Paper:** *PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs*  
 **Identifiers:** `arXiv:2611.17610` · `Zenodo DOI: 10.5281/zenodo.24286397` · `github.com/mahmoudsajjadi/pace` · `huggingface.co/spaces/sajjadi/pace-studio`
 
 ---
@@ -13,7 +13,7 @@
    - GitHub Repo -> **Settings** -> **Pages** -> **Source**: select **GitHub Actions**.
    - Verify live URL: `https://mahmoudsajjadi.github.io/pace/` and `https://mahmoudsajjadi.github.io/pace/sitemap.xml`.
 3. **Set GitHub Repository Metadata (About sidebar -> gear icon):**
-   - **Description:** `PACE: Parity-Aware Compute Evaluation for Multi-Agent LLMs (arXiv:2611.17610) — 4-rung baseline ladder, 6D resource vector, 834-contrast ledger, CLI & Studio`
+   - **Description:** `PACE: Parity-Aware Compute Evaluation for Multi-Agent LLMs (arXiv:2611.17610) | 4-rung baseline ladder, 6D resource vector, 834-contrast ledger, CLI & Studio`
    - **Website:** `https://mahmoudsajjadi.github.io/pace/`
    - **Topics (add all):** `multi-agent-llm`, `test-time-compute`, `test-time-scaling`, `self-consistency`, `llm-evaluation`, `llm-debate`, `benchmarking`, `arxiv-2611-17610`, `parity-aware-compute-evaluation`
 4. **Create a GitHub Release (`v0.2.2`):**
@@ -76,15 +76,15 @@ See [`COMMUNITY_AND_PR_PLAYBOOK.md`](COMMUNITY_AND_PR_PLAYBOOK.md) for ready-to-
 
 ### Ready-to-Post Community Summary (Hacker News / Reddit `r/MachineLearning` / `r/LocalLLaMA` / LinkedIn)
 
-> **Title:** More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs (arXiv:2611.17610)
+> **Title:** PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs (arXiv:2611.17610)
 >
 > Many multi-agent LLM papers compare a communicating multi-agent system against a single greedy pass ($k=1$), confounding inter-agent communication with independent sampling and expanded test-time compute.
 >
 > We introduce **Parity-Aware Compute Evaluation (PACE)**:
-> - A **4-rung baseline ladder** (A: greedy, B: sampled voting, C: budget-matched, D: Pareto frontier)
-> - A **6-dimensional resource vector** (thinking tokens, total tokens, cost, latency, sample count, external tool/verifier calls)
-> - A **9-study synthesis** (`516` unique multi-agent configurations, `834` contrasts): across `474` Category B/C contrasts (`8` studies), multi-agent systems fail to lead in **`74%`** (mean $\Delta = -0.042$, REML $\hat{\beta} = -0.195$). Switching from greedy to sampled baselines lowers accuracy differences by `-0.038` across 5 dual-baseline studies (`318` pairs, `72` unique cells).
-> - **Controlled `llama3.1:8b` experiments:** Shared-evidence MMLU-Pro (`n=250`) debate (`-0.015`) and MoA (`-0.072`) do not clear the equal-token self-consistency frontier, whereas a complementary Hidden Profile split-view control (`n=200`) shows `+0.073` frontier gain (`p = 0.007`).
+> - A **baseline ladder with four categories** (A: greedy, B: sampled voting, C: budget-matched, D: Pareto frontier)
+> - A **resource vector with six dimensions** (thinking tokens, total tokens, cost, latency, sample count, external tool/verifier calls)
+> - A **9-study synthesis** (`516` unique multi-agent configurations, `834` contrasts): across `474` Category B (sampled) and Category C (budget-matched) contrasts (`8` studies; not all Category B contrasts matched total tokens), multi-agent systems are nonpositive in **`74%`** (352 of 474; mean $\Delta = -0.042$, REML $\hat{\beta} = -0.195$). Across `72` deduplicated dual-baseline cells (`5` studies), switching from greedy to sampled baselines lowers accuracy differences by `-0.036` weighted equally by study (negative in `64` cells; `53` of `123` greedy-beating contrasts become nonpositive).
+> - **Controlled `llama3.1:8b` experiments:** Shared-evidence MMLU-Pro (`n=250`) debate (`-0.015`) and MoA (`-0.072`) do not clear the equal-token self-consistency frontier; on the Hidden Profile split-view control (`n=200`), split-view debate exceeds a lower-budget independent voting pool (`+0.073`, Holm-adjusted `p = 0.007`) while still trailing content-mismatched placebo debate (`0.248`) and four-choice chance (`0.250`).
 >
 > - Paper: https://arxiv.org/abs/2611.17610
 > - Project Page: https://mahmoudsajjadi.github.io/pace/

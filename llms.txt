@@ -17,10 +17,11 @@ PACE (Parity-Aware Compute Evaluation, `pace-eval`, arXiv:2611.17610) is an open
 ## Key Documentation Pages
 - [Project Home](https://mahmoudsajjadi.github.io/pace/): Visual overview, interactive baseline ladder, and token-equated pool calculator.
 - [Definitions & Metrics](https://mahmoudsajjadi.github.io/pace/metrics/): Formal definitions of baseline categories A to D, resource vector with six dimensions, `k_tok`, PACE Frontier Gap, and Sampling Gap.
-- [FAQ, Limitations & Related Research](https://mahmoudsajjadi.github.io/pace/faq/): Scope, peer-review status, limitations, integration matrix, and related work.
-- [How to Cite PACE](https://mahmoudsajjadi.github.io/pace/cite/): Plain-text and BibTeX citations for the paper, `pace-eval` software, and datasets.
+- [FAQ, Limitations & Related Research](https://mahmoudsajjadi.github.io/pace/faq/): Scope, peer-review status, limitations, integration matrix, PACE vs. Yagubyan (2026), and research Q&A.
+- [Related Methodologies & Comparisons](https://mahmoudsajjadi.github.io/pace/related-methodologies/): Structured comparison of PACE with *Sampling or Coordination?* (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.
+- [How to Cite PACE](https://mahmoudsajjadi.github.io/pace/cite/): Plain-text, BibTeX, downloadable `pace.bib` and `pace.ris` files for the paper, `pace-eval` software, and datasets.
 - [Appendix & Rebuttal Kit](https://mahmoudsajjadi.github.io/pace/rebuttal-kit/): LaTeX PACE Evaluation Card and methodology template.
-- [Practical Guide & Case Studies](https://mahmoudsajjadi.github.io/pace/blog/): Walkthrough plus worked audits of Wunderlich et al. MMLU-Pro runs and MAST AG2 traces.
+- [Practical Guide & Case Studies](https://mahmoudsajjadi.github.io/pace/blog/): Walkthrough plus worked audits of Wunderlich et al. MMLU-Pro runs, MAST AG2 traces, and [Yagubyan (2026) GSM8K logs](https://mahmoudsajjadi.github.io/pace/blog/soc-case-study.html).
 - [Local Browser Workbench](https://mahmoudsajjadi.github.io/pace/workbench.html): Local browser trace auditor and two-trace comparator.
 
 ## Methodology Summary
