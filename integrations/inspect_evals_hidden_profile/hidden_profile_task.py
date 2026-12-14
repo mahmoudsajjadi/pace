@@ -13,6 +13,7 @@ from inspect_ai.solver import multiple_choice
 
 # Pinned Hugging Face dataset commit/revision for reproducibility
 DATASET_REPO = "sajjadi/hidden-profile-control"
+DATASET_REVISION = "b1964d84177940488faca2ea0dec7a1ff921c2b5"
 DATASET_SPLIT = "train"
 
 
@@ -49,6 +50,7 @@ def pace_hidden_profile_control(limit: int | None = None) -> Task:
     """Evaluate single-agent or multi-agent solvers on PACE Hidden Profile Control."""
     dataset = hf_dataset(
         path=DATASET_REPO,
+        revision=DATASET_REVISION,
         split=DATASET_SPLIT,
         sample_fields=record_to_sample,
         limit=limit,
