@@ -1,0 +1,93 @@
+{
+  "project": "PACE (Parity-Aware Compute Evaluation)",
+  "author": "Seyed Mahmoud Sajjadi Mohammadabadi",
+  "paper_title": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+  "paper_version": "v2",
+  "publication_status": "preprint",
+  "arxiv": "2611.17610",
+  "doi": "10.48550/arXiv.2611.17610",
+  "paper_url": "https://arxiv.org/abs/2611.17610",
+  "review_date": "2026-12-15",
+  "claims": [
+    {
+      "id": "P01",
+      "topic": "Methodology",
+      "claim": "PACE is a resource-aware evaluation protocol for multi-agent LLM comparisons. It separates independent sampling, resource use and coordination through four comparator categories and six resource axes.",
+      "limitations": "It is not a universal benchmark or evidence that any architecture is always better.",
+      "source_location": "Section 3",
+      "source_url": "https://arxiv.org/html/2611.17610v2"
+    },
+    {
+      "id": "P02",
+      "topic": "Directional feasibility",
+      "claim": "For a positive target gain, use a reference with at least as much of the declared resource; to show the target does not clear a reference, the matching or better reference must use no more.",
+      "limitations": "Assess the relevant declared axes, tolerance, comparable task and information conditions. This is not by itself causal identification.",
+      "source_location": "Section 3; definitions",
+      "source_url": "https://mahmoudsajjadi.github.io/pace/metrics/"
+    },
+    {
+      "id": "P03",
+      "topic": "Evidence corpus",
+      "claim": "The v2 audit covers 9 studies, 516 configurations and 834 contrasts.",
+      "limitations": "Structured, nonsystematic corpus; correlated contrasts and unequal study representation limit generalization.",
+      "source_location": "Section 4",
+      "source_url": "https://arxiv.org/html/2611.17610v2"
+    },
+    {
+      "id": "P04",
+      "topic": "Changing the comparator",
+      "claim": "53 of 123 paired contrasts positive against greedy become nonpositive against a sampled baseline. Across 72 deduplicated cells the study-equally-weighted sampling gap is −0.036.",
+      "limitations": "The 53/123 statistic is not the same denominator as the Category B/C result; sampling does not establish token matching.",
+      "source_location": "Section 4",
+      "source_url": "https://arxiv.org/html/2611.17610v2"
+    },
+    {
+      "id": "P05",
+      "topic": "Sampled or budget-matched comparisons",
+      "claim": "352 of 474 Category B/C contrasts are nonpositive; the mean difference is −0.042.",
+      "limitations": "Not all contrasts use equal measured total tokens. These are descriptive corpus results, not universal probabilities.",
+      "source_location": "Section 4",
+      "source_url": "https://arxiv.org/html/2611.17610v2"
+    },
+    {
+      "id": "P06",
+      "topic": "Controlled shared-evidence experiment",
+      "claim": "In the controlled Llama 3.1 8B MMLU-Pro experiment, debate and mixture-of-agents trail the equal-token self-consistency frontier (−0.015 and −0.072).",
+      "limitations": "Specific model, task and experimental settings; no claim about all frontier models.",
+      "source_location": "Section 5",
+      "source_url": "https://arxiv.org/html/2611.17610v2"
+    },
+    {
+      "id": "P07",
+      "topic": "Distributed-information control",
+      "claim": "Hidden Profile split-view debate scores 0.182, versus lower-budget voting 0.109, content-mismatched placebo 0.248 and chance 0.250.",
+      "limitations": "This does not establish a successful semantic coordination gain or equal-token advantage.",
+      "source_location": "Section 5",
+      "source_url": "https://arxiv.org/html/2611.17610v2"
+    },
+    {
+      "id": "P08",
+      "topic": "Fewer calls can cost more tokens",
+      "claim": "A public-log audit compares 6-call debate with 8-sample self-consistency on 400 paired GSM8K items and finds approximately 1.516 times the total tokens for debate.",
+      "limitations": "Single model-task-seed stratum, descriptive only; not a result of the original v2 paper or an upstream endorsement.",
+      "source_location": "Public GSM8K audit",
+      "source_url": "https://mahmoudsajjadi.github.io/pace/blog/soc-case-study.html"
+    },
+    {
+      "id": "P09",
+      "topic": "Positive trade-offs",
+      "claim": "In two public Llama 3.1 70B MMLU-Pro run summaries, debate accuracy is 0.693 versus 0.669 for self-consistency, with higher total tokens and lower estimated GPU time.",
+      "limitations": "Different resource budgets; no matched-budget or causal claim; GPU time is estimated.",
+      "source_location": "Public MMLU-Pro audit",
+      "source_url": "https://mahmoudsajjadi.github.io/pace/blog/wunderlich-case-study.html"
+    },
+    {
+      "id": "P10",
+      "topic": "Software and reporting",
+      "claim": "The official pace-eval package and Evaluation Card support planning and auditing comparisons.",
+      "limitations": "Report the installed version; do not claim native integration or actual execution without checking.",
+      "source_location": "Official software and citation guide",
+      "source_url": "https://mahmoudsajjadi.github.io/pace/cite/"
+    }
+  ]
+}

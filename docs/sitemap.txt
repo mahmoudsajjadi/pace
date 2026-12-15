@@ -17,3 +17,4 @@ https://mahmoudsajjadi.github.io/pace/datasets/contrasts/
 https://mahmoudsajjadi.github.io/pace/datasets/hidden-profile/
 https://mahmoudsajjadi.github.io/pace/case-studies/
 https://mahmoudsajjadi.github.io/pace/assets/pace_cheatsheet.pdf
+https://mahmoudsajjadi.github.io/pace/research-assistants/
