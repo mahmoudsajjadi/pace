@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="Cl3X1d-kVxI3nT_xrQ4BqNhvyC5vt05OmrZqF3nkvBo" />
-<title>PACE: Multi-Agent LLM Evaluation and Compute Parity</title>
+<title>PACE: Machine Learning Evaluation for Multi-Agent LLMs</title>
 <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/">
 <link rel="alternate" type="text/plain" title="LLM-friendly summary" href="https://mahmoudsajjadi.github.io/pace/llms.txt">
 <meta name="author" content="Seyed Mahmoud Sajjadi Mohammadabadi">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="keywords" content="More Agents More Samples or More Thinking, PACE, Parity-Aware Compute Evaluation, multi-agent LLMs, test-time compute, test-time scaling, self-consistency, LLM debate, evaluation standard, arXiv:2611.17610">
-<meta name="description" content="Compare AI agent architectures against resource-aware baselines. Evaluate tokens, cost, latency, and accuracy using the open-source PACE evaluation toolkit.">
+<meta name="description" content="PACE (Parity-Aware Compute Evaluation) is an open-source machine learning methodology and Python toolkit for resource-aware multi-agent LLM evaluation.">
 
 <!-- Google Scholar / Highwire Press Meta Tags -->
 <meta name="citation_title" content="PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs">
@@ -40,15 +40,15 @@
 
 <!-- Open Graph / Twitter -->
 <meta property="og:site_name" content="PACE · Parity-Aware Compute Evaluation">
-<meta property="og:title" content="PACE: More Agents, More Samples, or More Thinking? (arXiv:2611.17610)">
-<meta property="og:description" content="Across 474 sampled/budget-matched contrasts in 8 studies, multi-agent LLMs fail to lead in 74% (mean Δ = -0.042). Audit your logs with PACE.">
+<meta property="og:title" content="PACE: Machine Learning Evaluation for Multi-Agent LLMs">
+<meta property="og:description" content="PACE (Parity-Aware Compute Evaluation) is an open-source machine learning methodology and Python toolkit for resource-aware multi-agent LLM evaluation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/">
 <meta property="og:image" content="https://raw.githubusercontent.com/mahmoudsajjadi/pace/main/docs/assets/pace_cheatsheet.png">
 <meta property="og:image:alt" content="PACE Parity-Aware Compute Evaluation visual summary card">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PACE: More Agents, More Samples, or More Thinking? (arXiv:2611.17610)">
-<meta name="twitter:description" content="Untangling coordination, ensembling, and test-time compute in multi-agent LLMs. 9 studies, 516 configs, 834 contrasts, and open-source audit toolkit.">
+<meta name="twitter:title" content="PACE: Machine Learning Evaluation for Multi-Agent LLMs">
+<meta name="twitter:description" content="PACE (Parity-Aware Compute Evaluation) is an open-source machine learning methodology and Python toolkit for resource-aware multi-agent LLM evaluation.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/mahmoudsajjadi/pace/main/docs/assets/pace_cheatsheet.png">
 <meta name="twitter:image:alt" content="PACE Parity-Aware Compute Evaluation visual summary card">
 
@@ -255,6 +255,12 @@ pre{
 <div class="container">
   <span class="eyebrow">Parity-Aware Compute Evaluation · Proposed Evaluation Protocol</span>
   <h1>PACE: Parity-Aware Compute Evaluation for Multi-Agent LLMs</h1>
+<!-- pace-identity-intro:start -->
+<p id="pace-machine-learning" style="max-width:76ch;line-height:1.65">
+  <strong>PACE (Parity-Aware Compute Evaluation)</strong> is an open-source machine learning research methodology and Python toolkit for resource-aware evaluation of multi-agent large language models (LLMs). Developed by Seyed Mahmoud Sajjadi Mohammadabadi at the University of Nevada, Reno, it helps researchers distinguish coordination gains from independent sampling and additional test-time compute. The research is cross-listed in Machine Learning (cs.LG) on arXiv. Start with the <a href="https://arxiv.org/abs/2611.17610">PACE research paper</a>, <a href="https://pypi.org/project/pace-eval/">pace-eval Python package</a>, or <a href="https://mahmoudsajjadi.github.io/pace/faq/#pace-in-machine-learning">PACE in machine learning FAQ</a>.
+</p>
+<!-- pace-identity-intro:end -->
+
   <p class="subtitle">Compare multi-agent language model architectures against compute-matched single-agent baselines. Companion site for <em>PACE: More Agents, More Samples, or More Thinking?</em> (arXiv:2611.17610), untangling inter-agent coordination, independent ensembling, and test-time compute across 9 primary studies, 516 unique configurations, and 834 baseline contrasts.</p>
   <div class="author-bar">
     <strong>Seyed Mahmoud Sajjadi Mohammadabadi</strong> · Department of Computer Science and Engineering, University of Nevada, Reno ·
@@ -384,6 +390,18 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
       </div>
     </div>
   </div>
+
+  <section id="pace-research-resources" class="section card" aria-labelledby="pace-research-resources-heading" style="margin-top:32px">
+    <h2 id="pace-research-resources-heading" style="margin-top:0">Research datasets and reproducible case studies</h2>
+    <p>Use PACE to study how baseline choice, inference resources and information access affect multi-agent LLM evaluation.</p>
+    <ul>
+      <li><a href="https://mahmoudsajjadi.github.io/pace/datasets/">Open research datasets</a>: literature-derived comparisons and a synthetic distributed-evidence benchmark.</li>
+      <li><a href="https://mahmoudsajjadi.github.io/pace/datasets/contrasts/">PACE Contrast Ledger</a>: the evidence corpus underlying the nine-study v2 audit.</li>
+      <li><a href="https://mahmoudsajjadi.github.io/pace/datasets/hidden-profile/">Hidden Profile Control</a>: 500 synthetic items for evaluating information aggregation.</li>
+      <li><a href="https://mahmoudsajjadi.github.io/pace/case-studies/">Worked public-log case studies</a>: debate versus self-consistency, resource trade-offs and missing measurements.</li>
+    </ul>
+    <p style="margin-bottom:0"><a href="https://mahmoudsajjadi.github.io/pace/preflight/">Check your own logs</a> · <a href="https://mahmoudsajjadi.github.io/pace/cite/">How to cite PACE</a> · <a href="https://arxiv.org/abs/2611.17610v2">Read the research paper</a></p>
+  </section>
 
   <footer class="section card" style="margin-top:32px">
     <h2 style="margin-top:0">Official Paper, Code &amp; Dataset Mirrors</h2>
