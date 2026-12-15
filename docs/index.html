@@ -225,9 +225,10 @@ h1{
 .rung-sub{font-size:13px;color:var(--muted);display:block;margin-top:2px}
 .rung-delta{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--accent)}
 .rung-delta.pos{color:var(--accent2)}
-.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .calc-grid label{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;color:var(--muted);gap:4px}
-.calc-grid input,.calc-grid select{padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink)}
+.calc-grid label.full-span{grid-column:1/-1}
+.calc-grid input,.calc-grid select{padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--ink);width:100%;box-sizing:border-box}
 pre{
   background:#1b242b;color:#f5ede3;padding:14px 16px;border-radius:8px;
   overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0 0;
@@ -403,11 +404,11 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
       <h2 style="margin-top:0">Token-Equated Pool Sizer (k<sub>tok</sub> formula, Section 3)</h2>
       <p class="lead">Compute the single-agent sample count <strong>k<sub>tok</sub></strong> matching a K-agent, T-round debate run before claiming coordination gains.</p>
       <div class="calc-grid">
-        <label>Agents (K)<input id="inK" type="number" value="5" min="1"></label>
-        <label>Rounds (T)<input id="inT" type="number" value="3" min="1"></label>
-        <label>Prompt Tokens (c<sub>p</sub>)<input id="inCp" type="number" value="400" min="1"></label>
-        <label>Completion Tokens (l)<input id="inL" type="number" value="120" min="1"></label>
-        <label>History Topology
+        <label><span>Agents (K)</span><input id="inK" type="number" value="5" min="1"></label>
+        <label><span>Rounds (T)</span><input id="inT" type="number" value="3" min="1"></label>
+        <label><span>Prompt Tokens (c<sub>p</sub>)</span><input id="inCp" type="number" value="400" min="1"></label>
+        <label><span>Completion Tokens (l)</span><input id="inL" type="number" value="120" min="1"></label>
+        <label class="full-span"><span>History Topology</span>
           <select id="inTopo">
             <option value="peers">Previous-round peers (k_tok)</option>
             <option value="full">Full-history echo (k_tok, full history)</option>
