@@ -1,0 +1,15 @@
+﻿study_id,workflow,outcome_value,outcome_unit,mean_tokens,mean_seconds,source_url,scope
+scheduling,Direct LLM,14.8,percent,12000,142,https://arxiv.org/abs/2610.10184,Approximate aggregate tokens and latency; source Section 4.3.2. Five incomplete team token records excluded. No per-item matched comparison.
+scheduling,Single agent + MCP,33.3,percent,440000,258,https://arxiv.org/abs/2610.10184,Approximate aggregate tokens and latency; source Section 4.3.2. Five incomplete team token records excluded. No per-item matched comparison.
+scheduling,Multi-agent + MCP,59.3,percent,730000,370,https://arxiv.org/abs/2610.10184,Approximate aggregate tokens and latency; source Section 4.3.2. Five incomplete team token records excluded. No per-item matched comparison.
+sop,Function-calling baseline,67.4,percent,24900,24.0,https://arxiv.org/html/2611.12953v1,"Selected arms from Table 3; 13 SOPs, macro success, not pooled independent task observations."
+sop,Orchestration v1,58.2,percent,35800,62.4,https://arxiv.org/html/2611.12953v1,"Selected arms from Table 3; 13 SOPs, macro success, not pooled independent task observations."
+sop,High-quality skills,73.1,percent,74000,66.1,https://arxiv.org/html/2611.12953v1,"Selected arms from Table 3; 13 SOPs, macro success, not pooled independent task observations."
+sop,Orchestration v2,75.6,percent,117300,73.5,https://arxiv.org/html/2611.12953v1,"Selected arms from Table 3; 13 SOPs, macro success, not pooled independent task observations."
+learning-design,SAS,9.55,teacher rubric points,3376,25,https://arxiv.org/abs/2508.16659,"Table 3 and Section 4.1. Rubric scores are teacher ratings, not measured student learning."
+learning-design,MAS-Roles,9.05,teacher rubric points,22497,77,https://arxiv.org/abs/2508.16659,"Table 3 and Section 4.1. Rubric scores are teacher ratings, not measured student learning."
+learning-design,MAS-CMD,10.05,teacher rubric points,71638,272,https://arxiv.org/abs/2508.16659,"Table 3 and Section 4.1. Rubric scores are teacher ratings, not measured student learning."
+rover,GPT-4o single,81.0,percent,458,2.32,https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1877762/full,Section 4.5; rounded means. Decision-accuracy differences did not remain significant after adjustment.
+rover,GPT-4o team,73.4,percent,2273,11.83,https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1877762/full,Section 4.5; rounded means. Decision-accuracy differences did not remain significant after adjustment.
+rover,GPT-5.5 single,97.4,percent,548,6.06,https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1877762/full,Section 4.5; rounded means. Decision-accuracy differences did not remain significant after adjustment.
+rover,GPT-5.5 team,93.4,percent,3160,35.59,https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1877762/full,Section 4.5; rounded means. Decision-accuracy differences did not remain significant after adjustment.
