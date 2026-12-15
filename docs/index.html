@@ -206,6 +206,9 @@ h1{
 .section h2{font-family:Georgia,serif;font-size:1.65rem;margin:0 0 8px}
 .section p.lead{color:var(--muted);margin:0 0 18px}
 .two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.two-col>*{min-width:0}
+.two-col-even{grid-template-columns:1fr 1fr;align-items:stretch}
+#revBlock{white-space:pre-wrap;overflow-wrap:anywhere}
 .card{
   background:var(--panel);border:1px solid var(--line);
   border-radius:var(--radius);padding:22px;box-shadow:0 6px 20px rgba(23,33,43,.04);
@@ -395,7 +398,7 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
     </div>
   </div>
 
-  <div class="section two-col">
+  <div class="section two-col two-col-even">
     <div class="card">
       <h2 style="margin-top:0">Token-Equated Pool Sizer (k<sub>tok</sub> formula, Section 3)</h2>
       <p class="lead">Compute the single-agent sample count <strong>k<sub>tok</sub></strong> matching a K-agent, T-round debate run before claiming coordination gains.</p>
@@ -421,10 +424,24 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
 2. Resource vector R: Verify [R_reason, R_token, R_cost, R_lat, R_sample, R_sys] on both arms.
 3. Feasibility direction: A positive claim requires baseline resource &gt;= MAS; a null requires &lt;=.
 4. Frontier gap &amp; controls: Require the frontier-gap 95% CI and the Route I/II/III controls.</pre>
-      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="btn" id="copyRevBtn" type="button">Copy Reviewer Block</button>
         <a class="btn" href="assets/pace_cheatsheet.png" download>Download 300 DPI PNG Card</a>
         <span id="revToast" class="toast"></span>
+      </div>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <h3 style="margin:0 0 8px;font-size:15px">Before you submit your next multi-agent paper</h3>
+        <ul style="margin:0 0 12px;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--muted)">
+          <li>Does your system outperform independent sampling at equal tokens?</li>
+          <li>Have you accounted for tokens consumed by inter-agent messages?</li>
+          <li>Are reasoning, cost, latency, and tool budgets reported (not zero-imputed)?</li>
+          <li>Does the baseline receive equivalent information and tool access?</li>
+          <li>Do conclusions reflect uncertainty intervals and resource limits?</li>
+        </ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="./rebuttal-kit/">Get the LaTeX Rebuttal Kit</a>
+          <a class="btn" href="./metrics/">Read the Protocol</a>
+        </div>
       </div>
     </div>
   </div>
@@ -441,6 +458,8 @@ pace dynamics debate_log.jsonl --null null.jsonl</pre>
     <p style="margin-bottom:0"><a href="https://mahmoudsajjadi.github.io/pace/preflight/">Check your own logs</a> · <a href="https://mahmoudsajjadi.github.io/pace/cite/">How to cite PACE</a> · <a href="https://arxiv.org/abs/2611.17610v2">Read the research paper</a></p>
     <p style="margin-top:10px"><a href="./research-assistants/">Resource-aware LLM evaluation for researchers and research assistants</a> (portable skill and JSON evidence library).</p>
 </section>
+
+  <section class="section card" style="margin-top:32px" id="pace-cross-disciplinary-applications" aria-labelledby="pace-applications-heading"><h2 id="pace-applications-heading">Evaluating multi-agent AI in your field?</h2><p>Apply resource-aware evaluation to education, biomedical research, healthcare, software engineering, scientific discovery, finance, law and other disciplines. Explore proposed study designs, reporting controls and editable worksheets.</p><p><a href="https://mahmoudsajjadi.github.io/pace/applications/">Research applications and study plans</a> · <a href="https://mahmoudsajjadi.github.io/pace/media/">Research and media resources</a> · <a href="https://mahmoudsajjadi.github.io/pace/cite/">Cite PACE</a></p></section>
 
   <footer class="section card" style="margin-top:32px">
     <h2 style="margin-top:0">Official Paper, Code &amp; Dataset Mirrors</h2>
