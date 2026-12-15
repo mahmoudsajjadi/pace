@@ -232,6 +232,29 @@ pre{
 .toast{font-size:12.5px;color:var(--ok);font-weight:700;margin-left:8px}
 @media(max-width:820px){.two-col{grid-template-columns:1fr}}
 </style>
+<style id="pace-focus-styles">
+/* pace-focus-css:start */
+.pace-focus{--pf-teal:#196864;--pf-ink:#192c34;--pf-rust:#a84428;--pf-border:#cfd8d1;color:var(--pf-ink);max-width:100%;margin:0 0 1.25rem;line-height:1.45}
+.pace-focus .pace-focus-lead{font-size:clamp(1.04rem,1.4vw,1.2rem);line-height:1.52;max-width:76ch;margin:.8rem 0 1.15rem;color:var(--pf-ink)}
+.pace-focus .pace-focus-evidence{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem;padding:1.05rem 1.25rem .8rem;border:1px solid var(--pf-border);background:#fffdf8;border-radius:14px;max-width:100%}
+.pace-focus .pace-focus-evidence>div{display:flex;flex-direction:column;gap:.14rem;min-width:0}
+.pace-focus .pace-focus-number{color:var(--pf-teal);font-size:clamp(2.2rem,4vw,3.3rem);line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pace-focus .pace-focus-rust{color:var(--pf-rust)}
+.pace-focus .pace-focus-evidence span{font-size:1rem;font-weight:650;max-width:42ch}
+.pace-focus small,.pace-focus .pace-focus-note{font-size:.82rem;color:#485b5f}
+.pace-focus .pace-focus-note{grid-column:1/-1;margin:0;border-top:1px solid #e5e2d9;padding-top:.65rem;max-width:none}
+.pace-focus .pace-focus-note a,.pace-focus .pace-focus-text{color:#145b57;text-decoration:underline;text-underline-offset:3px}
+.pace-focus .pace-focus-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:1rem 0}
+.pace-focus .pace-focus-primary,.pace-focus .pace-focus-secondary{display:inline-block;padding:.78rem 1rem;border-radius:9px;font-weight:750;text-decoration:none;line-height:1.3;border:1px solid var(--pf-teal)}
+.pace-focus .pace-focus-primary{background:var(--pf-teal);color:white}.pace-focus .pace-focus-secondary{background:#fffdf8;color:var(--pf-teal)}
+.pace-focus .pace-focus-text{padding:.6rem .4rem;font-weight:650}
+.pace-focus .pace-focus-workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;padding-top:.75rem;border-top:1px solid #d6d5cc}
+.pace-focus .pace-focus-workflow a{display:flex;flex-direction:column;gap:.2rem;color:var(--pf-ink);text-decoration:none;font-size:.9rem;min-width:0}
+.pace-focus .pace-focus-workflow strong{color:var(--pf-teal);font-size:.95rem}.pace-focus .pace-focus-workflow a:hover strong{text-decoration:underline}
+.pace-focus a:focus-visible{outline:3px solid #a84428;outline-offset:4px}
+@media(max-width:560px){.pace-focus .pace-focus-evidence{grid-template-columns:1fr;gap:.85rem;padding:1rem}.pace-focus .pace-focus-workflow{grid-template-columns:1fr;gap:.65rem}.pace-focus .pace-focus-actions{align-items:stretch}.pace-focus .pace-focus-primary,.pace-focus .pace-focus-secondary{text-align:center;flex:1 1 100%}}
+/* pace-focus-css:end */
+</style>
 </head>
 <body>
 <nav class="topbar">
@@ -254,14 +277,29 @@ pre{
 
 <div class="container">
   <span class="eyebrow">Parity-Aware Compute Evaluation · Proposed Evaluation Protocol</span>
-  <h1>PACE: Parity-Aware Compute Evaluation for Multi-Agent LLMs</h1>
-<!-- pace-identity-intro:start -->
-<p id="pace-machine-learning" style="max-width:76ch;line-height:1.65">
-  <strong>PACE (Parity-Aware Compute Evaluation)</strong> is an open-source machine learning research methodology and Python toolkit for resource-aware evaluation of multi-agent large language models (LLMs). Developed by Seyed Mahmoud Sajjadi Mohammadabadi at the University of Nevada, Reno, it helps researchers distinguish coordination gains from independent sampling and additional test-time compute. The research is cross-listed in Machine Learning (cs.LG) on arXiv. Start with the <a href="https://arxiv.org/abs/2611.17610">PACE research paper</a>, <a href="https://pypi.org/project/pace-eval/">pace-eval Python package</a>, or <a href="https://mahmoudsajjadi.github.io/pace/faq/#pace-in-machine-learning">PACE in machine learning FAQ</a>.
-</p>
-<!-- pace-identity-intro:end -->
+  <h1>Better agents, or just more compute?</h1>
+<!-- pace-focus:start -->
+<div class="pace-focus" aria-label="PACE research overview">
+  <p id="pace-machine-learning" class="pace-focus-lead"><strong>PACE (Parity-Aware Compute Evaluation)</strong> is an open-source machine learning research protocol and Python toolkit for multi-agent LLM evaluation (cross-listed in arXiv cs.LG). Before claiming an architectural improvement, test whether it survives a suitable resource-matched baseline.</p>
+  <div class="pace-focus-evidence">
+    <div><strong class="pace-focus-number pace-focus-rust">43%</strong><span>of greedy-baseline wins became ties or losses against sampled baselines.</span><small>53 of 123 paired wins</small></div>
+    <div><strong class="pace-focus-number">834</strong><span>baseline contrasts across nine studies.</span><small>516 unique configurations</small></div>
+    <p class="pace-focus-note"> <a href="https://arxiv.org/html/2611.17610v2#S4">Source: PACE v2, Section 4</a>. Descriptive, non-systematic corpus; sampled baselines are not necessarily token-matched.</p>
+  </div>
+  <div class="pace-focus-actions">
+    <a class="pace-focus-primary" href="./explore/">Check your experiment <span aria-hidden="true">→</span></a>
+    <a class="pace-focus-secondary" href="./rebuttal-kit/">Prepare your paper</a>
+    <a class="pace-focus-text" href="./cite/">Cite PACE</a>
+    <a class="pace-focus-text" href="https://arxiv.org/abs/2611.17610">Read the preprint <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="pace-focus-workflow">
+    <a href="./explore/"><strong>01 · Design</strong><span>Choose a meaningful baseline.</span></a>
+    <a href="./preflight/"><strong>02 · Evaluate</strong><span>Audit your existing logs.</span></a>
+    <a href="./rebuttal-kit/"><strong>03 · Publish</strong><span>Report resources and uncertainty.</span></a>
+  </div>
+</div>
+<!-- pace-focus:end -->
 
-  <p class="subtitle">Compare multi-agent language model architectures against compute-matched single-agent baselines. Companion site for <em>PACE: More Agents, More Samples, or More Thinking?</em> (arXiv:2611.17610), untangling inter-agent coordination, independent ensembling, and test-time compute across 9 primary studies, 516 unique configurations, and 834 baseline contrasts.</p>
   <div class="author-bar">
     <strong>Seyed Mahmoud Sajjadi Mohammadabadi</strong> · Department of Computer Science and Engineering, University of Nevada, Reno ·
     <a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a> ·
