@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Related Methodologies and Comparisons | PACE (Parity-Aware Compute Evaluation)</title>
+  <title>Multi-Agent AI Frameworks, Benchmarks &amp; Evaluation Methods Compared | PACE</title>
   <meta name="description" content="Structured comparison of PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610) with Sampling or Coordination? (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.">
   <link rel="canonical" href="https://mahmoudsajjadi.github.io/pace/related-methodologies/">
   <meta property="og:site_name" content="PACE (Parity-Aware Compute Evaluation)">
-  <meta property="og:title" content="Related Methodologies and Comparisons | PACE (Parity-Aware Compute Evaluation)">
+  <meta property="og:title" content="Multi-Agent AI Frameworks, Benchmarks &amp; Evaluation Methods Compared | PACE">
   <meta property="og:description" content="Structured comparison of PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610) with Sampling or Coordination? (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://mahmoudsajjadi.github.io/pace/related-methodologies/">
@@ -15,7 +15,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "Related Methodologies and Comparisons | PACE (Parity-Aware Compute Evaluation)",
+    "headline": "Multi-Agent AI Frameworks, Benchmarks and Evaluation Methods Compared | PACE",
     "description": "Structured comparison of PACE (Parity-Aware Compute Evaluation, arXiv:2611.17610) with Sampling or Coordination? (Yagubyan, 2026), HAL, Self-Consistency, MAST, and Pareto test-time scaling.",
     "url": "https://mahmoudsajjadi.github.io/pace/related-methodologies/",
     "author": {
@@ -23,7 +23,7 @@
       "name": "Seyed Mahmoud Sajjadi Mohammadabadi"
     },
     "datePublished": "2026-12-14",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-15",
     "isPartOf": { "@id": "https://mahmoudsajjadi.github.io/pace/#website" },
     "isBasedOn": { "@id": "https://arxiv.org/abs/2611.17610" }
   }
@@ -57,7 +57,7 @@
   </nav>
 
   <main>
-    <h1>Related Methodologies and Comparisons</h1>
+    <h1>Multi-Agent LLM Research: Frameworks, Benchmarks and Evaluation Methodologies</h1>
     <p class="lead">How <strong>PACE (Parity-Aware Compute Evaluation)</strong> (<a href="https://arxiv.org/abs/2611.17610">arXiv:2611.17610</a>, v2) relates to and differs from concurrent empirical benchmarks, cost-controlled agent harnesses, and failure-analysis frameworks.</p>
 
     <h2>Side-by-Side Comparison Matrix</h2>
@@ -142,6 +142,78 @@
       <li>Use <strong>MAST</strong> when diagnosing qualitative failure modes inside multi-agent transcripts after resource parity has been established.</li>
       <li>Use <strong>hardware energy and latency benchmarks</strong> (such as Wunderlich et al. or Yagubyan, 2026) alongside PACE token accounting when deployment cost depends on KV-cache sharing, batching, or GPU energy rather than API token billing.</li>
     </ul>
+  
+<section id="expanded-research-landscape">
+<h2 id="expanded-research-landscape-how-to-choose-a-methodology">Expanded research landscape: how to choose a methodology</h2>
+<p>PACE (Parity-Aware Compute Evaluation) is a proposed open-source protocol and Python toolkit for evaluating comparative performance claims about multi-agent LLM systems under declared resource constraints. Agent orchestration frameworks specify <strong>how systems run</strong>; benchmarks specify <strong>what tasks and outcomes to measure</strong>; resource-aware evaluation addresses <strong>what a comparative result supports</strong>. These functions are complementary.</p>
+<p>The following independently published research and project documentation provide entry points for different research audiences. The final column distinguishes a documented intellectual connection from a proposed application. Unless explicitly marked as a verified extension, inclusion does not imply that the authors use, endorse, or cite PACE, that an integration exists, or that PACE has been validated in the domain. These are source-linked summaries and design suggestions, not a full audit of every paper.</p>
+<h2 id="coordination-ensembling-and-inference-time-scaling">Coordination, ensembling and inference-time scaling</h2>
+<div class="pace-comparison-table" style="overflow-x:auto"><table><thead><tr><th scope="col">Work / framework</th><th scope="col">What it contributes</th><th scope="col">How PACE could complement it</th><th scope="col">Relationship</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems / Capable language models can outgrow the benefits of collaboration</a></td><td>Controlled architecture scaling across agent systems. The journal version is linked separately below.</td><td>Compare architectures on measured resource axes and record task-dependent scaling behavior.</td><td>Direct</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2402.05120">More Agents Is All You Need (Agent Forest)</a></td><td>Sampling and voting over multiple LLM instances.</td><td>Treat noncommunicating sampling as a reference policy rather than attributing all gains to communication.</td><td>Direct</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2305.14325">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a></td><td>Iterative exchange and revision of model responses.</td><td>Compare debate with independent sampling and private revision, accounting for reread messages.</td><td>Direct</td></tr>
+<tr><td><a href="https://proceedings.mlr.press/v235/smit24a.html">Should We Be Going MAD?</a></td><td>Comparative study of debate and alternative prompting strategies.</td><td>Use its baseline comparisons as context for designing a declared-resource evaluation.</td><td>Direct</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2502.08788">If Multi-Agent Debate Is the Answer, What Is the Question?</a></td><td>Empirical comparison of debate, single-agent alternatives and heterogeneous models.</td><td>Report model access and composition alongside budget-matched comparators.</td><td>Direct</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2406.04692">Mixture-of-Agents Enhances Large Language Model Capabilities</a></td><td>Layered aggregation of outputs from multiple LLMs.</td><td>Compare layered aggregation with an appropriately resourced noncommunicating ensemble; account for aggregation calls.</td><td>Direct</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.04570">Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error</a></td><td>Independent preprint by Yongsheng Lian that explicitly refines the PACE accounting identity.</td><td>Combine resource reporting with private-revision controls, dependence analysis and validated answer scoring.</td><td>Verified extension</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2606.05670">Do More Agents Help? (BenchAgent)</a></td><td>Shared evaluation framework for accuracy and cost comparisons of LLM workflows.</td><td>Record comparator category and measured feasibility in standardized workflow comparisons.</td><td>Direct</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2602.03128">MAFBench: Understanding Multi-Agent LLM Frameworks</a></td><td>Architectural taxonomy and unified evaluation pipeline for frameworks.</td><td>Use the same tasks and scoring rules; compare resource measurements as well as framework architecture.</td><td>Direct</td></tr>
+</tbody></table></div>
+<p>For the published version of the agent scaling study, see <a href="https://www.nature.com/articles/s42256-026-01268-y">Capable language models can outgrow the benefits of collaboration</a>. Treat the arXiv and journal versions as the same research lineage, and verify the exact version before quoting any configuration count. For the independent Lian extension, see Section 3 and the introduction of the <a href="https://arxiv.org/abs/2612.04570">December 2, 2026 preprint</a>, which explicitly credits PACE. This is not evidence of software adoption or peer review.</p>
+<h2 id="agent-development-and-orchestration-frameworks">Agent development and orchestration frameworks</h2>
+<div class="pace-comparison-table" style="overflow-x:auto"><table><thead><tr><th scope="col">Work / framework</th><th scope="col">What it contributes</th><th scope="col">How PACE could complement it</th><th scope="col">Relationship</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2308.08155">AutoGen</a></td><td>Programmable multi-agent conversations.</td><td>For experiments using AutoGen, account for every agent, coordinator and verifier call and compare with a reference policy.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2308.00352">MetaGPT</a></td><td>Role-oriented collaboration for software engineering.</td><td>Compare a role-based team with a single-agent workflow given comparable tools and tests.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://proceedings.neurips.cc/paper/2023/hash/a3621ee907def47c1b952ade25c67698-Abstract-Conference.html">CAMEL</a></td><td>Communicative agent framework for investigating cooperation.</td><td>Separate the influence of role prompts, information sharing and resource consumption.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://www.langchain.com/langgraph">LangGraph</a></td><td>Orchestration for stateful agent workflows.</td><td>Compare graph topologies under common data access and budgets using appropriately normalized logs.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://inspect.aisi.org.uk/">Inspect AI</a></td><td>Evaluation harness for tasks, solvers, scorers and tools.</td><td>Run tasks with Inspect and apply PACE to supported exported log formats; see the PACE repository for current importer details.</td><td>Complementary tooling</td></tr>
+<tr><td><a href="https://agentoptimizer.github.io/agentopt/">AgentOpt</a></td><td>Cost-aware multi-objective model recommendation for agent workflows.</td><td>Distinguish the search or optimization budget from the final evaluation budget; retain comparable reference policies.</td><td>Proposed application</td></tr>
+</tbody></table></div>
+<h2 id="agent-benchmarks-and-task-environments">Agent benchmarks and task environments</h2>
+<div class="pace-comparison-table" style="overflow-x:auto"><table><thead><tr><th scope="col">Work / framework</th><th scope="col">What it contributes</th><th scope="col">How PACE could complement it</th><th scope="col">Relationship</th></tr></thead><tbody>
+<tr><td><a href="https://aclanthology.org/2025.acl-long.421/">MultiAgentBench</a></td><td>Evaluates cooperation and competition across interactive multi-agent scenarios.</td><td>Use appropriate alternative policies with the same role constraints and task rules; a single-agent policy is not valid for every environment.</td><td>Complementary benchmark</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2311.12983">GAIA</a></td><td>General assistant tasks involving reasoning and tools.</td><td>For a team versus single-assistant experiment, match search and tool permissions and report retrieval and verification budgets.</td><td>Complementary benchmark</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2308.03688">AgentBench</a></td><td>Interactive environments for evaluating LLM agents.</td><td>Compare policies on the same tasks and environment settings; include failed runs and relevant execution resources.</td><td>Complementary benchmark</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2310.06770">SWE-bench</a></td><td>Software issue-resolution benchmark using real repositories.</td><td>Compare coding teams and single coding agents with identical repository access and test-execution allowances.</td><td>Complementary benchmark</td></tr>
+</tbody></table></div>
+<h2 id="cross-disciplinary-research-and-evaluation">Cross-disciplinary research and evaluation</h2>
+<div class="pace-comparison-table" style="overflow-x:auto"><table><thead><tr><th scope="col">Work / framework</th><th scope="col">What it contributes</th><th scope="col">How PACE could complement it</th><th scope="col">Relationship</th></tr></thead><tbody>
+<tr><td><a href="https://aclanthology.org/2025.naacl-long.520/">SimClass: Simulating Classroom Education with LLM-Empowered Agents</a></td><td>Classroom simulation and agent interaction.</td><td>When comparing educational interventions, match access to curricular content and inference resources; evaluate actual learning separately from simulated behavior.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://aclanthology.org/2025.findings-emnlp.743/">LLM Agents for Education: Advances and Applications</a></td><td>Survey of educational LLM agents and research tasks.</td><td>Use resource-aware comparisons for tutor and feedback workflows; retain learning-science and human-participant requirements.</td><td>Related survey</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2605.30144">AgentSchool</a></td><td>Multi-agent educational simulation with modeled learning state.</td><td>Check sensitivity to agent count, simulator assumptions and inference budgets; do not equate simulated learning with student outcomes.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/90d1fc07f46e31387978b88e7e057a31-Abstract-Conference.html">MDAgents</a></td><td>Adaptive collaboration for medical question answering and decision-making research.</td><td>Compare adaptive teams against single-agent and other reference policies with equal evidence access; clinical validation remains separate.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/41758153/">MedAgentBench v2</a></td><td>Clinical-agent benchmark and agent design improvements.</td><td>When testing multi-agent variants, account for EHR tool access, memory, retries and task success.</td><td>Complementary benchmark</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2408.06292">The AI Scientist</a></td><td>Automation of scientific research workflows.</td><td>Compare research architectures using common experiment and validation budgets; independently assess scientific validity.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2412.20138">TradingAgents</a></td><td>Multi-agent LLM financial research framework.</td><td>Compare workflows using identical historical information, out-of-sample evaluation and transaction-cost assumptions.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2405.14767">FinRobot</a></td><td>Open financial AI agent platform.</td><td>Control market data, analytical tool access and inference budgets in comparisons.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://proceedings.mlr.press/v356/nguyen26a.html">L-MAD</a></td><td>Systematic evaluation of debate structures in legal reasoning.</td><td>Report resource and retrieval constraints while retaining jurisdiction-specific legal accuracy and citation verification.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://project-roco.github.io/">RoCo</a></td><td>LLM-mediated multi-robot collaboration.</td><td>Compare planning and communication resources while retaining physical execution constraints, safety and task success.</td><td>Proposed application</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2507.19364">Integrating LLM in Agent-Based Social Simulation</a></td><td>Discussion of opportunities and limitations in computational social science.</td><td>For LLM-based simulation comparisons, match observation and inference resources; independently validate population behavior.</td><td>Related position paper</td></tr>
+</tbody></table></div>
+<h2 id="multi-agent-reinforcement-learning-marl-adjacent-not-equivalent">Multi-agent reinforcement learning (MARL): adjacent, not equivalent</h2>
+<div class="pace-comparison-table" style="overflow-x:auto"><table><thead><tr><th scope="col">Work / framework</th><th scope="col">What it contributes</th><th scope="col">How PACE could complement it</th><th scope="col">Relationship</th></tr></thead><tbody>
+<tr><td><a href="https://www.jmlr.org/papers/v25/23-1612.html">BenchMARL</a></td><td>Benchmarking library for multi-agent reinforcement learning.</td><td>For hybrid LLM–MARL research only, use PACE on the LLM inference component; separately report training interactions, environment steps, seeds and returns.</td><td>Adjacent field</td></tr>
+<tr><td><a href="https://proceedings.nips.cc/paper_files/paper/2021/hash/803f7c4c3ff61b71be53a0c803bfb57f-Abstract.html">PettingZoo</a></td><td>Standard interfaces for multi-agent RL environments.</td><td>If LLM policies are evaluated in these environments, add inference-resource reporting without replacing MARL-specific methodology.</td><td>Adjacent field</td></tr>
+</tbody></table></div>
+<h2 id="which-method-should-i-use-for-my-multi-agent-ai-paper">Which method should I use for my multi-agent AI paper?</h2>
+<div class="pace-comparison-table" style="overflow-x:auto"><table><thead><tr><th scope="col">Research goal</th><th scope="col">Start with</th><th scope="col">Add PACE when…</th></tr></thead><tbody>
+<tr><td>Build a multi-agent architecture</td><td>AutoGen, MetaGPT, CAMEL, LangGraph or another appropriate framework</td><td>Comparing its performance against another architecture or noncommunicating policy.</td></tr>
+<tr><td>Benchmark agent capability</td><td>A suitable domain benchmark or Inspect AI / HAL harness</td><td>The comparison depends on resource budgets, model calls, tools or information access.</td></tr>
+<tr><td>Investigate debate or reasoning</td><td>Debate, self-consistency, private revision and verification methods</td><td>Distinguishing coordination from independent samples and additional inference.</td></tr>
+<tr><td>Evaluate applied research</td><td>Domain-specific outcomes and validation</td><td>LLM-based alternatives are compared and relevant resources can be measured.</td></tr>
+<tr><td>Evaluate classical MARL</td><td>MARL protocols and environments</td><td>An LLM inference component creates an additional resource-comparison question.</td></tr>
+</tbody></table></div>
+<h2 id="from-literature-review-to-experimental-design">From literature review to experimental design</h2>
+<p>1. Identify the task, model, architecture and claim you want to test.</p>
+<p>2. Select a domain-appropriate benchmark and reference policies, including stronger noncommunicating alternatives where feasible.</p>
+<p>3. Declare resource axes and information access; report unmeasured quantities as unreported.</p>
+<p>4. Use measured budgets and directional feasibility to interpret outcomes; a shared cap is not proof of equal consumption.</p>
+<p>5. Report uncertainty, scoring limitations, unsuccessful runs and domain-specific validity requirements.</p>
+<p>6. Cite the original architecture, benchmark and other methods actually used, plus <a href="https://mahmoudsajjadi.github.io/pace/cite/">PACE</a> if it substantively informs the design, analysis or discussion.</p>
+<p><a href="https://arxiv.org/abs/2611.17610">Read the PACE paper</a> · <a href="https://pypi.org/project/pace-eval/">Install pace-eval</a> · <a href="https://mahmoudsajjadi.github.io/pace/metrics/">Explore the methodology and metrics</a> · <a href="https://mahmoudsajjadi.github.io/pace/workbench.html">Open the workbench</a> · <a href="https://mahmoudsajjadi.github.io/pace/rebuttal-kit/">Publication and reviewer kit</a></p>
+<p>*Research landscape checked December 15, 2026. The PACE paper is a preprint; the proposed cross-domain applications are not completed validations.*</p>
+</section>
+
   </main>
 
   <footer>
