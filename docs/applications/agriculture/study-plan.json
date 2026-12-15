@@ -1,0 +1,56 @@
+{
+  "name": "Agriculture and precision farming",
+  "question": "Does a crop-information and review team improve the accuracy of agricultural advisory answers beyond equally resourced single-model retrieval?",
+  "design": "Use dated public agronomy questions with region, crop and season metadata; have agronomists score evidence accuracy against authorized reference material.",
+  "policies": [
+    "One assistant answers agronomy questions.",
+    "Independent answers use a fixed expert-rubric selection procedure.",
+    "One assistant revises under equal retrieval budgets.",
+    "Crop, local-context and review agents share evidence."
+  ],
+  "outcomes": [
+    "Reference accuracy",
+    "Region/season applicability",
+    "Unsupported recommendations",
+    "Query count and expert review time"
+  ],
+  "controls": [
+    "Same climate and crop context",
+    "Same regional source access",
+    "Report results across locations"
+  ],
+  "unit": "Question ID, crop, region, season",
+  "industry": "Agricultural advisory platforms: accurate reviewed answers per service cost.",
+  "interpretation": "Use offline advisory evaluation only; do not deploy unvalidated farm treatment recommendations.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "AI AgriBench and CropWizard benchmarking research",
+      "url": "https://publish.illinois.edu/cropwizard/benchmarking-research-and-ai-agribench/",
+      "note": "An agronomy evaluation initiative that supplies domain-relevant benchmark context",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

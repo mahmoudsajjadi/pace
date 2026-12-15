@@ -1,8 +1,8 @@
 # Proposed evaluation plan: Defensive cybersecurity
 
-Not a completed experiment or official domain validation.
+Status: proposed design, not a completed experiment.
 
-## Research question
+## Question
 Do collaborating defensive analysts improve alert triage or evidence classification beyond matched independent analysis?
 
 ## Design
@@ -26,18 +26,25 @@ Use authorized, sanitized defensive alert records with a reference classificatio
 - Evaluate false alarms and missed detections separately.
 - No claims about real-world security assurance without deployment-specific validation.
 
-## Complete before data collection
-- [ ] Specify primary endpoint and analysis unit: Alert ID; incident cluster; reference label; predicted label; evidence support
-- [ ] Sample-size rationale and paired/cluster-aware analysis
-- [ ] Model IDs, versions and seeds
-- [ ] Declare resource axes, matching tolerance and comparison direction
-- [ ] Information/tool access and selection/aggregation rule
-- [ ] Failure handling, uncertainty and missing-resource policy
-- [ ] Ethics and data permissions
-- [ ] Preregister or timestamp protocol where appropriate
+## Industry measure
+Defensive security: verified alert classifications per analyst-hour.
+
+## Analysis unit
+Alert ID; incident cluster; reference label; predicted label; evidence support
+
+## Complete before running
+- [ ] Primary endpoint and sample-size rationale
+- [ ] Model versions and seeds
+- [ ] Declared resource axes, tolerance, feasibility direction
+- [ ] Equal information and tool access, aggregation rules
+- [ ] Missing measurements, failures and uncertainty
+- [ ] Ethics, data permissions and independent validation
 
 ## Interpretation
 A lower false-positive rate is not necessarily a benefit if recall deteriorates. Report the trade-off and the cost of additional verification.
+
+## Methods template (complete truthfully)
+We compared [target policy] with [reference policies] on [task set]. Using the PACE protocol [cite only if actually used], we declared [resource axes and tolerance], recorded [observed resources and missing measurements], and controlled [information and tool access]. We estimated [domain endpoint and uncertainty] at the [analysis unit] level and retained [failure handling]. The comparison supports [specific conclusion within measured conditions]; it does not establish [unmeasured axes or causal claim].
 
 ## References
 - PACE v2: https://arxiv.org/html/2611.17610v2

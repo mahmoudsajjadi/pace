@@ -1,0 +1,56 @@
+{
+  "name": "Literature review, libraries and evidence synthesis",
+  "question": "Does an agent team retrieve and synthesize more accurate research evidence than one agent with equivalent database and verification access?",
+  "design": "Use a frozen document collection and expert-labeled literature questions. Assess evidence retrieval, attribution and synthesis independently.",
+  "policies": [
+    "One research assistant answers with citations.",
+    "Independent summaries use a fixed evidence-ranking rule.",
+    "One assistant iterates retrieval and correction with equal query and token allowances.",
+    "Search, extraction and citation-verification agents collaborate."
+  ],
+  "outcomes": [
+    "Document recall",
+    "Claim-level citation entailment",
+    "Unsupported synthesis",
+    "Search calls and reviewer time"
+  ],
+  "controls": [
+    "Same source corpus and access rights",
+    "Same search date",
+    "Same exclusion rules"
+  ],
+  "unit": "Question ID, source DOI, claim ID",
+  "industry": "Research libraries: verified evidence answers per librarian-hour.",
+  "interpretation": "Not a substitute for systematic-review protocols, screening or evidence appraisal.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Language agents achieve superhuman synthesis of scientific knowledge (PaperQA2)",
+      "url": "https://arxiv.org/abs/2409.13740",
+      "note": "Provides literature-search and synthesis task methodology",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

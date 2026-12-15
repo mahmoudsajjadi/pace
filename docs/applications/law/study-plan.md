@@ -1,8 +1,8 @@
 # Proposed evaluation plan: Law and legal reasoning
 
-Not a completed experiment or official domain validation.
+Status: proposed design, not a completed experiment.
 
-## Research question
+## Question
 Does multi-agent legal debate improve supported legal reasoning over a resource-matched single-model policy?
 
 ## Design
@@ -26,18 +26,25 @@ Use public legal reasoning tasks or properly licensed document sets with a fixed
 - Keep reference answers and legal review blinded to system identity.
 - Do not claim this benchmark substitutes for licensed legal judgment; protect privileged material.
 
-## Complete before data collection
-- [ ] Specify primary endpoint and analysis unit: Legal task ID; jurisdiction; source date; citation support
-- [ ] Sample-size rationale and paired/cluster-aware analysis
-- [ ] Model IDs, versions and seeds
-- [ ] Declare resource axes, matching tolerance and comparison direction
-- [ ] Information/tool access and selection/aggregation rule
-- [ ] Failure handling, uncertainty and missing-resource policy
-- [ ] Ethics and data permissions
-- [ ] Preregister or timestamp protocol where appropriate
+## Industry measure
+Legal research teams: correctly supported answers per professional-hour.
+
+## Analysis unit
+Legal task ID; jurisdiction; source date; citation support
+
+## Complete before running
+- [ ] Primary endpoint and sample-size rationale
+- [ ] Model versions and seeds
+- [ ] Declared resource axes, tolerance, feasibility direction
+- [ ] Equal information and tool access, aggregation rules
+- [ ] Missing measurements, failures and uncertainty
+- [ ] Ethics, data permissions and independent validation
 
 ## Interpretation
 If a team accesses more legal sources, separate information advantages from communication benefits. Report jurisdiction-specific limitations.
+
+## Methods template (complete truthfully)
+We compared [target policy] with [reference policies] on [task set]. Using the PACE protocol [cite only if actually used], we declared [resource axes and tolerance], recorded [observed resources and missing measurements], and controlled [information and tool access]. We estimated [domain endpoint and uncertainty] at the [analysis unit] level and retained [failure handling]. The comparison supports [specific conclusion within measured conditions]; it does not establish [unmeasured axes or causal claim].
 
 ## References
 - PACE v2: https://arxiv.org/html/2611.17610v2

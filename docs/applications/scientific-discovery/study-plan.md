@@ -1,8 +1,8 @@
 # Proposed evaluation plan: Scientific discovery and AI scientists
 
-Not a completed experiment or official domain validation.
+Status: proposed design, not a completed experiment.
 
-## Research question
+## Question
 Does an AI scientist team generate more useful, testable hypotheses than independent generation and matched iterative critique?
 
 ## Design
@@ -26,20 +26,27 @@ Define a bounded scientific question and a dated literature snapshot. Evaluate c
 - Define novelty relative to a dated corpus, not model confidence.
 - Keep exploratory hypotheses distinct from verified discoveries; observe domain safety and ethics requirements.
 
-## Complete before data collection
-- [ ] Specify primary endpoint and analysis unit: Research question; hypothesis ID; novelty rating; validation status
-- [ ] Sample-size rationale and paired/cluster-aware analysis
-- [ ] Model IDs, versions and seeds
-- [ ] Declare resource axes, matching tolerance and comparison direction
-- [ ] Information/tool access and selection/aggregation rule
-- [ ] Failure handling, uncertainty and missing-resource policy
-- [ ] Ethics and data permissions
-- [ ] Preregister or timestamp protocol where appropriate
+## Industry measure
+R&D: independently validated hypotheses per review or experiment budget.
+
+## Analysis unit
+Research question; hypothesis ID; novelty rating; validation status
+
+## Complete before running
+- [ ] Primary endpoint and sample-size rationale
+- [ ] Model versions and seeds
+- [ ] Declared resource axes, tolerance, feasibility direction
+- [ ] Equal information and tool access, aggregation rules
+- [ ] Missing measurements, failures and uncertainty
+- [ ] Ethics, data permissions and independent validation
 
 ## Interpretation
 Extra candidate generation can explain an apparent advantage. Report a matched candidate-selection comparator and distinguish expert judgment from demonstrated scientific discovery.
 
+## Methods template (complete truthfully)
+We compared [target policy] with [reference policies] on [task set]. Using the PACE protocol [cite only if actually used], we declared [resource axes and tolerance], recorded [observed resources and missing measurements], and controlled [information and tool access]. We estimated [domain endpoint and uncertainty] at the [analysis unit] level and retained [failure handling]. The comparison supports [specific conclusion within measured conditions]; it does not establish [unmeasured axes or causal claim].
+
 ## References
 - PACE v2: https://arxiv.org/html/2611.17610v2
 - Accelerating scientific discovery with Co-Scientist: https://www.nature.com/articles/s41586-026-10644-y
-- A multi-agent system for automating scientific discovery: https://www.nature.com/articles/s41586-026-10652-y
+- PaperQA2: https://arxiv.org/abs/2409.13740

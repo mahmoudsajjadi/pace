@@ -1,0 +1,56 @@
+{
+  "name": "Architecture, construction and BIM",
+  "question": "Does a team of BIM retrieval and checking agents answer building-model questions more accurately than one agent with the same IFC tools?",
+  "design": "Use public or synthetic IFC models and prespecified quantity and schema queries. Compare answers to independently computed references.",
+  "policies": [
+    "One BIM assistant performs the query.",
+    "Independent responses use the same schema validator.",
+    "One assistant iteratively corrects results with identical tool access.",
+    "Retrieval, schema and review agents coordinate."
+  ],
+  "outcomes": [
+    "Quantity error",
+    "Valid IFC references",
+    "Missing object rate",
+    "Tool calls and analyst time"
+  ],
+  "controls": [
+    "Same IFC version and project state",
+    "Same allowed geometry operations",
+    "Same unit conversions"
+  ],
+  "unit": "Model ID, IFC release, query ID",
+  "industry": "AEC firms: verified model queries per professional-hour.",
+  "interpretation": "No building-code certification or structural safety claims from the benchmark.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Multi-agent framework for schema-guided reasoning and tool-augmented interaction with IFC models",
+      "url": "https://doi.org/10.1016/j.autcon.2026.106888",
+      "note": "A relevant schema-aware agent research workflow",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

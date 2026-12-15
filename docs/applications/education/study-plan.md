@@ -1,8 +1,8 @@
 # Proposed evaluation plan: Education and intelligent tutoring
 
-Not a completed experiment or official domain validation.
+Status: proposed design, not a completed experiment.
 
-## Research question
+## Question
 Does a tutor–critic–assessor team improve feedback or learning outcomes beyond an equally resourced single-model tutor?
 
 ## Design
@@ -26,20 +26,28 @@ Compare feedback on the same anonymized or synthetic student essays, using a com
 - Distinguish quality of generated feedback from measured improvement in student learning.
 - Obtain appropriate consent and ethics approval for learner data; do not publish student records.
 
-## Complete before data collection
-- [ ] Specify primary endpoint and analysis unit: Student essays; rubric dimension; educator rating; student/classroom cluster
-- [ ] Sample-size rationale and paired/cluster-aware analysis
-- [ ] Model IDs, versions and seeds
-- [ ] Declare resource axes, matching tolerance and comparison direction
-- [ ] Information/tool access and selection/aggregation rule
-- [ ] Failure handling, uncertainty and missing-resource policy
-- [ ] Ethics and data permissions
-- [ ] Preregister or timestamp protocol where appropriate
+## Industry measure
+Educational technology: rubric-aligned feedback per educator-hour.
+
+## Analysis unit
+Student essays; rubric dimension; educator rating; student/classroom cluster
+
+## Complete before running
+- [ ] Primary endpoint and sample-size rationale
+- [ ] Model versions and seeds
+- [ ] Declared resource axes, tolerance, feasibility direction
+- [ ] Equal information and tool access, aggregation rules
+- [ ] Missing measurements, failures and uncertainty
+- [ ] Ethics, data permissions and independent validation
 
 ## Interpretation
 If independent drafts or private revision perform similarly, a stronger claim about the pedagogical value of agent communication is not supported by this comparison. If the team improves feedback at a comparable budget, report that specific outcome, not a general claim about learning.
+
+## Methods template (complete truthfully)
+We compared [target policy] with [reference policies] on [task set]. Using the PACE protocol [cite only if actually used], we declared [resource axes and tolerance], recorded [observed resources and missing measurements], and controlled [information and tool access]. We estimated [domain endpoint and uncertainty] at the [analysis unit] level and retained [failure handling]. The comparison supports [specific conclusion within measured conditions]; it does not establish [unmeasured axes or causal claim].
 
 ## References
 - PACE v2: https://arxiv.org/html/2611.17610v2
 - A Comparative Empirical Evaluation of Single-Agent and Multi-Agent LLM Prompting Strategies for Automated Formative Feedback in Education: https://www.suaspress.org/ojs/index.php/JIET/article/view/v1n2a05
 - AI-Powered Educational Agents: Opportunities, Innovations, and Ethical Challenges: https://www.mdpi.com/2078-2489/16/6/469
+- Simulating Classroom Education with LLM-Empowered Agents: https://aclanthology.org/2025.naacl-long.520/

@@ -1,0 +1,62 @@
+{
+  "name": "Human-computer interaction and accessibility",
+  "question": "Do multi-agent interface-review workflows detect more accessibility defects than a single model with the same automated checking tools?",
+  "design": "Use public or synthetic interface examples with known accessibility issues and a frozen test suite. Have qualified reviewers adjudicate ambiguous results.",
+  "policies": [
+    "One reviewer analyzes each interface.",
+    "Independent reviews use the same consolidation rule.",
+    "One reviewer iterates under an equal inspection budget.",
+    "Interface, accessibility and evidence-review agents collaborate."
+  ],
+  "outcomes": [
+    "Verified defect recall and precision",
+    "False-positive burden",
+    "Test calls and review time",
+    "User outcomes in separate studies"
+  ],
+  "controls": [
+    "Same interface version",
+    "Same test suite and permissions",
+    "Same review criteria"
+  ],
+  "unit": "Interface ID, issue ID, test result",
+  "industry": "Product design: verified defects found per reviewer-hour.",
+  "interpretation": "Automated checks do not establish accessibility compliance or lived user experience.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "A11y LLM Eval",
+      "url": "https://microsoft.github.io/a11y-llm-eval-report/index.html",
+      "note": "Evaluation of model-generated accessibility-related interface outputs",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "OSWorld",
+      "url": "https://os-world.github.io/",
+      "note": "Related computer-use evaluation tasks",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

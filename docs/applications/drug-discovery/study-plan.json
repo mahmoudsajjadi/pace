@@ -1,0 +1,62 @@
+{
+  "name": "Drug discovery and pharmaceutical research",
+  "question": "Does agent collaboration improve the reliability of evidence curation and nonexperimental drug-research programming?",
+  "design": "Use public, curated benchmark questions on published nonhazardous results and reproducible analysis of public data. Score answers against withheld annotations, with independent expert review.",
+  "policies": [
+    "One assistant answers with a frozen reference corpus.",
+    "Independent evidence summaries use the same verification rule.",
+    "One assistant revises under the same query and token budgets.",
+    "Retrieval, analysis and review agents share evidence."
+  ],
+  "outcomes": [
+    "Evidence precision",
+    "Reproducible analysis rate",
+    "Unsupported claims",
+    "Query count, compute and curator time"
+  ],
+  "controls": [
+    "Same evidence corpus and dataset splits",
+    "Same reference identifiers",
+    "No exposure to held-out labels"
+  ],
+  "unit": "Question ID, reference claim, analysis artifact",
+  "industry": "Pharma informatics: correct evidence summaries per review-hour.",
+  "interpretation": "Research-only evaluation; no compound design optimization, synthesis instructions, treatment advice or clinical claims.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "DrugAgent: Automating AI-aided Drug Discovery Programming through LLM Multi-Agent Collaboration",
+      "url": "https://arxiv.org/abs/2411.15692",
+      "note": "Motivates reproducibility checks for research programming",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "FrontierDrugBench",
+      "url": "https://arxiv.org/abs/2612.06918",
+      "note": "An expert-designed domain benchmark, use appropriate safe tasks only",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

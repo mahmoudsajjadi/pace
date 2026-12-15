@@ -1,0 +1,56 @@
+{
+  "name": "Materials science and engineering",
+  "question": "Do specialized materials agents improve the selection of candidates beyond an equally resourced single-model search?",
+  "design": "Use a frozen public materials-property dataset and fixed candidate set; score predictions against withheld measurements or prespecified simulation results.",
+  "policies": [
+    "One assistant ranks existing candidates.",
+    "Independent rankings are combined using a frozen rule.",
+    "One assistant iterates predictions with equal simulation access.",
+    "Retrieval, property-prediction and ranking agents exchange evidence."
+  ],
+  "outcomes": [
+    "Held-out property error",
+    "Top-k recall",
+    "Invalid candidate rate",
+    "Simulation count, CPU/GPU time and inference cost"
+  ],
+  "controls": [
+    "Identical candidate pool",
+    "Identical simulator settings",
+    "No test-label access during ranking"
+  ],
+  "unit": "Material ID, property, simulation version",
+  "industry": "Materials R&D: verified candidates per simulation-hour.",
+  "interpretation": "Predicted properties require independent experimental validation; avoid treating generated candidates as discoveries.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Hierarchical Multi-agent Large Language Model Reasoning for Autonomous Functional Materials Discovery (MASTER)",
+      "url": "https://arxiv.org/abs/2512.13930",
+      "note": "A multi-agent simulation workflow relevant to matched simulation budgets",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

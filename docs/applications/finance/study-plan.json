@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Finance and financial research",
+  "name": "Finance and financial research",
   "question": "Does an analyst–risk–review team provide better financial forecasts or document analysis than a comparable single-model workflow?",
   "design": "Use dated public filings or historical simulation tasks. Enforce point-in-time availability, predefine the prediction horizon and evaluate on forward-held-out periods. Keep any hypothetical transaction costs fixed.",
   "policies": [
@@ -21,31 +20,44 @@
     "Compare against simple statistical or non-LLM references as well as sampled LLM policies.",
     "Treat simulated performance as research, not investment guidance or a guarantee."
   ],
-  "unit_notes": "Forecast ID; date cutoff; market regime; target; prediction error",
+  "unit": "Forecast ID; date cutoff; market regime; target; prediction error",
+  "industry": "Financial research: correct time-stamped analysis per review-hour.",
+  "interpretation": "A workflow that sees more data or trades more often is not an isolated coordination comparison. Report resource differences, uncertainty across time and out-of-sample results.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "TradingAgents: Multi-Agents LLM Financial Trading Framework (preprint)",
-      "url": "https://arxiv.org/abs/2412.20138"
+      "url": "https://arxiv.org/abs/2412.20138",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "FinRobot",
+      "url": "https://arxiv.org/abs/2405.14767",
+      "note": "Financial agent framework and tool-access context.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

@@ -1,0 +1,62 @@
+{
+  "name": "Customer service, retail and e-commerce",
+  "question": "Do support-agent teams resolve more customer cases than a single tool-using agent with comparable policy and retrieval access?",
+  "design": "Use simulated support dialogs and fixed order/account states with deterministic policy and final-state scoring. Preserve unsuccessful cases and escalations.",
+  "policies": [
+    "One support model handles the request.",
+    "Independent candidate plans use a fixed policy checker.",
+    "One support model revises with equal tools and turn limits.",
+    "Support, policy and review agents exchange messages."
+  ],
+  "outcomes": [
+    "Resolution rate",
+    "Policy adherence",
+    "Incorrect state changes",
+    "Cost, latency and escalation time"
+  ],
+  "controls": [
+    "Same user simulator and order state",
+    "Same refund rules and tools",
+    "Same success rubric"
+  ],
+  "unit": "Case ID, initial state, terminal state",
+  "industry": "Retail/support leaders: correctly resolved tickets per dollar and escalation load.",
+  "interpretation": "Use synthetic accounts only; no real purchases, refunds or account changes.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "note": "A direct retail and airline customer-service benchmark",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "CRMArena dataset",
+      "url": "https://huggingface.co/datasets/Salesforce/CRMArena",
+      "note": "CRM workflow tasks for enterprise evaluation",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

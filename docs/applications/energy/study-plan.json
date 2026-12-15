@@ -1,0 +1,56 @@
+{
+  "name": "Energy systems and power engineering",
+  "question": "Do engineering-analysis agents produce more correct offline power-system reports than a single analyst agent with the same simulator access?",
+  "design": "Use public synthetic power-system cases in an isolated simulator; evaluate prespecified calculation and documentation tasks against verified references.",
+  "policies": [
+    "One agent analyzes the case.",
+    "Independent report candidates use the same validator.",
+    "One agent revises using the same simulation limit.",
+    "Data, analysis and review agents collaborate offline."
+  ],
+  "outcomes": [
+    "Numerical agreement",
+    "Constraint-report accuracy",
+    "Invalid simulation rate",
+    "Simulator calls and runtime"
+  ],
+  "controls": [
+    "Same case version and assumptions",
+    "Same simulator configuration",
+    "Same validation access"
+  ],
+  "unit": "Case ID, simulator version, report artifact",
+  "industry": "Utility R&D: verified offline studies per engineering-hour.",
+  "interpretation": "No live-grid control, critical-infrastructure access or operational deployment; qualified engineers review results.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Power Systems Agent Benchmark",
+      "url": "https://arxiv.org/abs/2606.20950",
+      "note": "Executable evaluation tasks for electric power engineering",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

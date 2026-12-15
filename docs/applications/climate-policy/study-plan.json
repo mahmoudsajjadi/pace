@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Climate research and public policy",
+  "name": "Climate research and public policy",
   "question": "Does a multi-perspective AI analysis team improve evidence-grounded policy assessments compared with an equally resourced single model?",
   "design": "Select historical, public policy analysis tasks and frozen climate and socioeconomic datasets. Establish a rubric with domain experts that evaluates evidence, uncertainty and trade-offs rather than agreement with a preferred policy.",
   "policies": [
@@ -21,31 +20,44 @@
     "Separate evidence quality from normative policy preferences.",
     "Model outputs are research support, not validated forecasts or authoritative policy decisions."
   ],
-  "unit_notes": "Policy question; scenario; evidence citation; uncertainty rating",
+  "unit": "Policy question; scenario; evidence citation; uncertainty rating",
+  "industry": "Policy analysis: evidence-supported scenario reports per review-hour.",
+  "interpretation": "More perspectives or longer output can improve apparent completeness without better factual grounding. Use matched output constraints and independent evidence checks.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "ClimatePolicyGen: A multi-agent framework for climate policy generation using multivariate and multimodal time series inputs",
-      "url": "https://www.sciencedirect.com/science/article/pii/S2667305326000372"
+      "url": "https://www.sciencedirect.com/science/article/pii/S2667305326000372",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "GeoAgentic-RAG",
+      "url": "https://doi.org/10.1016/j.jag.2026.105195",
+      "note": "Adjacent geospatial evidence workflow.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

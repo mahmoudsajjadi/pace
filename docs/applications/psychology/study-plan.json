@@ -1,0 +1,62 @@
+{
+  "name": "Psychology and behavioral science",
+  "question": "Does interaction among simulated language agents improve agreement with held-out behavioral observations beyond independent simulations?",
+  "design": "Use published aggregate behavioral data and prespecified response distributions. Compare interactive and independent simulations with equal observation windows and prompts.",
+  "policies": [
+    "One model generates a response distribution.",
+    "Independent simulated participants are aggregated.",
+    "One model generates iterative simulations within the same allowance.",
+    "Simulated participants exchange messages under a fixed scenario."
+  ],
+  "outcomes": [
+    "Distribution error",
+    "Held-out behavioral agreement",
+    "Sensitivity to prompts",
+    "Tokens and simulation runtime"
+  ],
+  "controls": [
+    "Same demographic information and scenario",
+    "Equal simulated population sizes",
+    "Same sampling rules"
+  ],
+  "unit": "Scenario ID, aggregate statistic, simulation seed",
+  "industry": "Behavioral research: reproducible simulation results per study budget.",
+  "interpretation": "Do not infer real psychological states or substitute simulations for consented human studies.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "url": "https://arxiv.org/abs/2304.03442",
+      "note": "An interactive agent simulation foundation",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "Stanford HAI: Simulating Human Behavior with AI Agents",
+      "url": "https://hai.stanford.edu/policy/simulating-human-behavior-with-ai-agents",
+      "note": "Discusses empirical comparison and consent considerations",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

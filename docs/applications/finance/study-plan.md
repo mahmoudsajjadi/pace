@@ -1,8 +1,8 @@
 # Proposed evaluation plan: Finance and financial research
 
-Not a completed experiment or official domain validation.
+Status: proposed design, not a completed experiment.
 
-## Research question
+## Question
 Does an analyst–risk–review team provide better financial forecasts or document analysis than a comparable single-model workflow?
 
 ## Design
@@ -26,19 +26,27 @@ Use dated public filings or historical simulation tasks. Enforce point-in-time a
 - Compare against simple statistical or non-LLM references as well as sampled LLM policies.
 - Treat simulated performance as research, not investment guidance or a guarantee.
 
-## Complete before data collection
-- [ ] Specify primary endpoint and analysis unit: Forecast ID; date cutoff; market regime; target; prediction error
-- [ ] Sample-size rationale and paired/cluster-aware analysis
-- [ ] Model IDs, versions and seeds
-- [ ] Declare resource axes, matching tolerance and comparison direction
-- [ ] Information/tool access and selection/aggregation rule
-- [ ] Failure handling, uncertainty and missing-resource policy
-- [ ] Ethics and data permissions
-- [ ] Preregister or timestamp protocol where appropriate
+## Industry measure
+Financial research: correct time-stamped analysis per review-hour.
+
+## Analysis unit
+Forecast ID; date cutoff; market regime; target; prediction error
+
+## Complete before running
+- [ ] Primary endpoint and sample-size rationale
+- [ ] Model versions and seeds
+- [ ] Declared resource axes, tolerance, feasibility direction
+- [ ] Equal information and tool access, aggregation rules
+- [ ] Missing measurements, failures and uncertainty
+- [ ] Ethics, data permissions and independent validation
 
 ## Interpretation
 A workflow that sees more data or trades more often is not an isolated coordination comparison. Report resource differences, uncertainty across time and out-of-sample results.
 
+## Methods template (complete truthfully)
+We compared [target policy] with [reference policies] on [task set]. Using the PACE protocol [cite only if actually used], we declared [resource axes and tolerance], recorded [observed resources and missing measurements], and controlled [information and tool access]. We estimated [domain endpoint and uncertainty] at the [analysis unit] level and retained [failure handling]. The comparison supports [specific conclusion within measured conditions]; it does not establish [unmeasured axes or causal claim].
+
 ## References
 - PACE v2: https://arxiv.org/html/2611.17610v2
 - TradingAgents: Multi-Agents LLM Financial Trading Framework (preprint): https://arxiv.org/abs/2412.20138
+- FinRobot: https://arxiv.org/abs/2405.14767

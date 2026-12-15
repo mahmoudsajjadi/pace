@@ -1,0 +1,56 @@
+{
+  "name": "Human resources and workplace knowledge systems",
+  "question": "Does a multi-agent workplace-policy assistant produce more accurate sourced responses than a single assistant under the same information and review budget?",
+  "design": "Use fictional or public policy questions with expert-approved references. Evaluate consistency and accessibility of answers, not applicant or employee ranking.",
+  "policies": [
+    "One policy assistant responds.",
+    "Independent responses use the same verification rule.",
+    "One assistant revises within equal query and token allowances.",
+    "Policy retrieval, interpretation and review agents exchange evidence."
+  ],
+  "outcomes": [
+    "Policy accuracy",
+    "Citation correctness",
+    "Consistency across paraphrases",
+    "Human escalation and cost"
+  ],
+  "controls": [
+    "Same policy version and jurisdiction",
+    "Same employee context",
+    "Evaluate aggregate error across test scenarios"
+  ],
+  "unit": "Policy question ID, document version, reference clause",
+  "industry": "Workplace knowledge teams: correct policy answers per human review-hour.",
+  "interpretation": "No hiring, promotion or individual employment decisions; use appropriate human and legal review.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Mapping the use of large language models in hiring decisions: a scoping review",
+      "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1798519/full",
+      "note": "Adjacent workplace-AI risks and evaluation context, not evidence of policy-assistant performance",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Telecommunications and network service research",
+  "question": "Does an agent team improve the accuracy of telecom support and documentation tasks without more retrieval or diagnostic-tool calls?",
+  "design": "Use synthetic service tickets, public telecom documentation and a sandbox with known final states. Exclude live networks and sensitive configurations.",
+  "policies": [
+    "One support agent solves the ticket.",
+    "Independent recommendations use a fixed checker.",
+    "One agent revises with the same query and tool budgets.",
+    "Documentation, service and review agents share results."
+  ],
+  "outcomes": [
+    "Ticket resolution",
+    "Policy adherence",
+    "Unnecessary escalations",
+    "Calls, latency and human review time"
+  ],
+  "controls": [
+    "Same service rules and documentation",
+    "Same mock tool permissions",
+    "No privileged data"
+  ],
+  "unit": "Ticket ID, scenario version, expected state",
+  "industry": "Telecom support: correctly resolved cases per service cost.",
+  "interpretation": "Authorized sandbox evaluation only; no network intrusion or live infrastructure actions.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Open-Telco AI benchmark catalog",
+      "url": "https://www.open-telco.ai/benchmarks/",
+      "note": "Domain knowledge, reasoning and task benchmarks",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "τ-bench",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "note": "A tool-and-policy interaction methodology applicable to service tasks",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

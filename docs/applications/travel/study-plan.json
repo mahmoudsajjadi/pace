@@ -1,0 +1,62 @@
+{
+  "name": "Travel, tourism and hospitality",
+  "question": "Do itinerary-planning agents improve feasibility and preference coverage compared with one planner with the same search resources?",
+  "design": "Use a fixed synthetic or cached travel inventory with prices, times and user constraints. Verify itineraries independently for feasibility; do not make bookings.",
+  "policies": [
+    "One agent constructs a plan.",
+    "Independent plans are selected by a fixed feasibility rule.",
+    "One agent revises with equal query and time limits.",
+    "Transport, lodging and itinerary review agents coordinate."
+  ],
+  "outcomes": [
+    "Constraint satisfaction",
+    "Preference coverage",
+    "Cost deviation",
+    "Search calls and runtime"
+  ],
+  "controls": [
+    "Same inventory date and user requirements",
+    "Same transport assumptions",
+    "Same budget and verification tools"
+  ],
+  "unit": "Scenario ID, inventory snapshot, itinerary ID",
+  "industry": "Travel technology: feasible itineraries per service cost.",
+  "interpretation": "No actual booking or claim of current availability from static test data.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "GroupTravelBench",
+      "url": "https://arxiv.org/abs/2605.25200",
+      "note": "Multi-person planning and preference coordination benchmark",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "TREK",
+      "url": "https://arxiv.org/abs/2607.26977",
+      "note": "Deterministically evaluated complex itinerary tasks",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

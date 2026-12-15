@@ -1,0 +1,1 @@
+﻿item_id,policy_id,trial_id,model_version,domain_outcome_name,domain_outcome_value,outcome_unit,prompt_tokens,completion_tokens,reasoning_tokens_if_reported,cost_usd,latency_s,independent_samples,external_tool_calls,domain_resource_name,domain_resource_value,domain_resource_unit,failure_status,evidence_artifact,notes

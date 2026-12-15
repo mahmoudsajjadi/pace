@@ -1,0 +1,56 @@
+{
+  "name": "Marketing and consumer research",
+  "question": "Does a multi-agent analysis team summarize consumer research more accurately than independent analyses under similar budgets?",
+  "design": "Use public or consented anonymized survey results and known aggregate statistics. Evaluate summaries against held-out factual references, not persuasive effectiveness.",
+  "policies": [
+    "One analyst summarizes the survey.",
+    "Independent summaries use the same factuality rubric.",
+    "One analyst revises using the same retrieval and calculation allowance.",
+    "Research, statistics and fact-checking agents share analyses."
+  ],
+  "outcomes": [
+    "Factual accuracy",
+    "Segment-summary error",
+    "Unsupported extrapolation",
+    "Analyst time and compute cost"
+  ],
+  "controls": [
+    "Same survey sample and weights",
+    "Same data access",
+    "Same prespecified segment definitions"
+  ],
+  "unit": "Survey question, segment, aggregate statistic",
+  "industry": "Market research: accurate evidence summaries per analyst-hour.",
+  "interpretation": "Synthetic consumers do not establish actual purchasing behavior; no deceptive targeting.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "LLM-Based Multi-Agent System for Simulating and Analyzing Marketing and Consumer Behavior",
+      "url": "https://arxiv.org/abs/2510.18155",
+      "note": "A related consumer simulation study, validate against observed data",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

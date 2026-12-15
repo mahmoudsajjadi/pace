@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Education and intelligent tutoring",
+  "name": "Education and intelligent tutoring",
   "question": "Does a tutor–critic–assessor team improve feedback or learning outcomes beyond an equally resourced single-model tutor?",
   "design": "Compare feedback on the same anonymized or synthetic student essays, using a common rubric and frozen source materials. Randomize output presentation to blinded educators; group analyses by student or classroom when observations repeat.",
   "policies": [
@@ -21,35 +20,50 @@
     "Distinguish quality of generated feedback from measured improvement in student learning.",
     "Obtain appropriate consent and ethics approval for learner data; do not publish student records."
   ],
-  "unit_notes": "Student essays; rubric dimension; educator rating; student/classroom cluster",
+  "unit": "Student essays; rubric dimension; educator rating; student/classroom cluster",
+  "industry": "Educational technology: rubric-aligned feedback per educator-hour.",
+  "interpretation": "If independent drafts or private revision perform similarly, a stronger claim about the pedagogical value of agent communication is not supported by this comparison. If the team improves feedback at a comparable budget, report that specific outcome, not a general claim about learning.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "A Comparative Empirical Evaluation of Single-Agent and Multi-Agent LLM Prompting Strategies for Automated Formative Feedback in Education",
-      "url": "https://www.suaspress.org/ojs/index.php/JIET/article/view/v1n2a05"
+      "url": "https://www.suaspress.org/ojs/index.php/JIET/article/view/v1n2a05",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
     },
     {
       "title": "AI-Powered Educational Agents: Opportunities, Innovations, and Ethical Challenges",
-      "url": "https://www.mdpi.com/2078-2489/16/6/469"
+      "url": "https://www.mdpi.com/2078-2489/16/6/469",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "Simulating Classroom Education with LLM-Empowered Agents",
+      "url": "https://aclanthology.org/2025.naacl-long.520/",
+      "note": "A classroom simulation study; compare simulation validity separately from learning outcomes.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

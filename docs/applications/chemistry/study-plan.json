@@ -1,0 +1,62 @@
+{
+  "name": "Chemistry and computational chemistry",
+  "question": "Does a chemistry literature and calculation team answer benchmark questions more reliably than a single tool-using model?",
+  "design": "Use curated nonhazardous chemical-property and literature questions with known reference answers. Freeze the source corpus and calculation tools; have chemists review the outputs without seeing the architecture.",
+  "policies": [
+    "One chemistry assistant answers with the permitted sources.",
+    "Independent answers are selected using the same property-checking rule.",
+    "One assistant revises with identical retrieval and calculation limits.",
+    "Literature, calculation and review agents exchange evidence."
+  ],
+  "outcomes": [
+    "Property-answer error",
+    "Citation entailment",
+    "Abstention on unsupported questions",
+    "Tokens, calculation calls and expert review time"
+  ],
+  "controls": [
+    "Same property units and molecular identifiers",
+    "Same source and calculation version",
+    "No extra verification access for the team"
+  ],
+  "unit": "Question ID, property, units, source version",
+  "industry": "Research informatics team: benchmark verified answers per analyst-hour.",
+  "interpretation": "Restrict evaluation to safe literature and property-analysis tasks; no autonomous synthesis or hazardous procedures.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "ChemCrow: Augmenting large language models with chemistry tools",
+      "url": "https://www.nature.com/articles/s42256-024-00832-8",
+      "note": "Tool-augmented chemistry agents motivate controlling external tool access",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "Coscientist: Autonomous chemical research with large language models",
+      "url": "https://www.nature.com/articles/s41586-023-06792-0",
+      "note": "Illustrates why lab automation resources cannot be reduced to tokens alone",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

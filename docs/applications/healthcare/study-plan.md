@@ -1,8 +1,8 @@
 # Proposed evaluation plan: Healthcare and clinical AI research
 
-Not a completed experiment or official domain validation.
+Status: proposed design, not a completed experiment.
 
-## Research question
+## Question
 Does a panel of language-model agents improve clinical reasoning compared with the same model using independent samples or private revision?
 
 ## Design
@@ -26,19 +26,27 @@ Use retrospective, public or properly authorized de-identified clinical vignette
 - Count failures and unanswerable cases and separate diagnostic accuracy from safety.
 - Obtain ethics and privacy approvals as needed; no patient-facing deployment or clinical validation is implied.
 
-## Complete before data collection
-- [ ] Specify primary endpoint and analysis unit: Clinical vignette ID; reference outcome; expert rating; safety flag
-- [ ] Sample-size rationale and paired/cluster-aware analysis
-- [ ] Model IDs, versions and seeds
-- [ ] Declare resource axes, matching tolerance and comparison direction
-- [ ] Information/tool access and selection/aggregation rule
-- [ ] Failure handling, uncertainty and missing-resource policy
-- [ ] Ethics and data permissions
-- [ ] Preregister or timestamp protocol where appropriate
+## Industry measure
+Clinical AI research: correctly evaluated retrospective cases per clinician-hour.
+
+## Analysis unit
+Clinical vignette ID; reference outcome; expert rating; safety flag
+
+## Complete before running
+- [ ] Primary endpoint and sample-size rationale
+- [ ] Model versions and seeds
+- [ ] Declared resource axes, tolerance, feasibility direction
+- [ ] Equal information and tool access, aggregation rules
+- [ ] Missing measurements, failures and uncertainty
+- [ ] Ethics, data permissions and independent validation
 
 ## Interpretation
 A favorable benchmark result is a scoped research finding, not evidence of clinical safety, patient benefit or readiness for deployment. Resource parity does not replace clinical validation.
 
+## Methods template (complete truthfully)
+We compared [target policy] with [reference policies] on [task set]. Using the PACE protocol [cite only if actually used], we declared [resource axes and tolerance], recorded [observed resources and missing measurements], and controlled [information and tool access]. We estimated [domain endpoint and uncertainty] at the [analysis unit] level and retained [failure handling]. The comparison supports [specific conclusion within measured conditions]; it does not establish [unmeasured axes or causal claim].
+
 ## References
 - PACE v2: https://arxiv.org/html/2611.17610v2
 - MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making: https://proceedings.neurips.cc/paper_files/paper/2024/hash/90d1fc07f46e31387978b88e7e057a31-Abstract-Conference.html
+- MDAgents (arXiv full record): https://arxiv.org/abs/2404.15155

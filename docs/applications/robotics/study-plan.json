@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Robotics and engineering",
+  "name": "Robotics and engineering",
   "question": "Does inter-robot language-model communication improve planning quality compared with noncommunicating or centralized planning under comparable resources?",
   "design": "Start with safe simulation tasks, fixed initial states, robot capabilities and a shared evaluation environment. Separate language planning from physical execution and controller performance.",
   "policies": [
@@ -21,31 +20,38 @@
     "Account separately for simulator/validator calls, communication and physical execution.",
     "Do not infer safe real-world operation from simulation performance."
   ],
-  "unit_notes": "Scenario ID; simulator seed; robot capability; feasibility result",
+  "unit": "Scenario ID; simulator seed; robot capability; feasibility result",
+  "industry": "Robotics R&D: verified simulated plans per planning budget.",
+  "interpretation": "Coordination can be necessary for distributed sensing or control. Report that information structure explicitly rather than treating an infeasible single-agent comparator as a fair baseline.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "RoCo: Dialectic Multi-Robot Collaboration with Large Language Models",
-      "url": "https://project-roco.github.io/"
+      "url": "https://project-roco.github.io/",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

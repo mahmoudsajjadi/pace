@@ -1,0 +1,62 @@
+{
+  "name": "Data science, statistics and analytics",
+  "question": "Do planner, analyst and reviewer agents produce more correct data analyses than a single agent using the same data and execution resources?",
+  "design": "Use fixed public datasets and held-out analytical tasks, with a deterministic answer or reproducible reference analysis. Run in a versioned sandbox.",
+  "policies": [
+    "One agent writes and runs analysis.",
+    "Independent notebooks are selected using a fixed rubric.",
+    "One agent iterates code with equal execution and token limits.",
+    "Planner, analyst and reviewer agents collaborate."
+  ],
+  "outcomes": [
+    "Answer correctness",
+    "Reproducible notebook execution",
+    "Statistical errors",
+    "Execution calls and wall time"
+  ],
+  "controls": [
+    "Same dataset and environment",
+    "No test answer access",
+    "Same permitted packages and execution time"
+  ],
+  "unit": "Task ID, dataset hash, output artifact",
+  "industry": "Analytics teams: correct reproducible reports per analyst-hour.",
+  "interpretation": "Correct code execution alone does not establish sound inference; check analysis assumptions.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "DSBench: How Far Are Data Science Agents from Becoming Data Science Experts?",
+      "url": "https://arxiv.org/abs/2409.07703",
+      "note": "Realistic data-analysis tasks for comparing workflows",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "DSAgentBench",
+      "url": "https://arxiv.org/abs/2608.10366",
+      "note": "End-to-end data-science workflow benchmark",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Social science and agent-based simulation",
+  "name": "Social science and agent-based simulation",
   "question": "Do interactions between simulated language-model agents improve the validity of an agent-based social model relative to noninteractive or conventional controls?",
   "design": "Define a social-science construct and comparison target before simulation. Use documented agent populations, interaction networks, seeds and external validation data. The experimental unit is often a simulation run, not a single generated utterance.",
   "policies": [
@@ -21,35 +20,50 @@
     "Report multiple seeds; use run-level or cluster-aware inference.",
     "Do not treat simulated people as evidence of actual public opinion or behavior."
   ],
-  "unit_notes": "Simulation run ID; seed; population spec; network; observed summary",
+  "unit": "Simulation run ID; seed; population spec; network; observed summary",
+  "industry": "Social research: reproducible scenario analyses per study budget.",
+  "interpretation": "This is a domain adaptation rather than a direct test of PACE accuracy statistics. A simulated population can have more plausible outputs without better empirical validity.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "Beyond static responses: multi-agent LLM systems as a new paradigm for social science research",
-      "url": "https://www.nature.com/articles/s41599-026-08832-2"
+      "url": "https://www.nature.com/articles/s41599-026-08832-2",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
     },
     {
       "title": "Large language models empowered agent-based modeling and simulation: a survey and perspectives",
-      "url": "https://www.nature.com/articles/s41599-024-03611-3"
+      "url": "https://www.nature.com/articles/s41599-024-03611-3",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "Generative Agents",
+      "url": "https://arxiv.org/abs/2304.03442",
+      "note": "Interactive simulated behavior; external validity needs separate evidence.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

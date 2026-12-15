@@ -1,0 +1,56 @@
+{
+  "name": "Semiconductors and electronic design automation",
+  "question": "Do LLM design-review agents improve small digital design tasks compared with an equally resourced single coding agent?",
+  "design": "Use small public digital logic exercises with a fixed open verification environment. Compare functional test and synthesis results to independently defined references.",
+  "policies": [
+    "One agent produces a candidate design.",
+    "Independent candidates use the same functional test procedure.",
+    "One agent iteratively repairs the design within the same test and runtime budget.",
+    "Designer, verification and review agents collaborate."
+  ],
+  "outcomes": [
+    "Functional pass rate",
+    "Constraint violations",
+    "Test and synthesis calls",
+    "Runtime and token cost"
+  ],
+  "controls": [
+    "Same library, simulator and tool versions",
+    "Same held-out tests",
+    "Same hardware limits"
+  ],
+  "unit": "Design task ID, tool version, test result",
+  "industry": "EDA teams: verified small design tasks per engineering-hour.",
+  "interpretation": "Limit to benign open digital logic examples; benchmark success is not silicon sign-off.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "ChipBench: A Next-Step Benchmark for Evaluating LLM Performance in AI-Aided Chip Design",
+      "url": "https://arxiv.org/abs/2601.21448",
+      "note": "Provides domain-specific evaluation tasks",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

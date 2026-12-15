@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Supply chain and operations research",
+  "name": "Supply chain and operations research",
   "question": "Does information sharing between language-model supply-chain agents improve decisions beyond independent agents or centralized optimization?",
   "design": "Use a reproducible inventory or logistics simulator with fixed demand scenarios, lead times, service constraints and initial inventories. Compare policies across common random scenarios.",
   "policies": [
@@ -21,31 +20,44 @@
     "Give comparable forecasting and solver access; measure extra tool computation.",
     "Simulation does not establish operational effectiveness or safe autonomous deployment."
   ],
-  "unit_notes": "Demand scenario; seed; cost; service level; constraint violations",
+  "unit": "Demand scenario; seed; cost; service level; constraint violations",
+  "industry": "Operations: feasible plans per optimization budget and analyst-hour.",
+  "interpretation": "A communication benefit can be real under local observations, but must be distinguished from access to better forecasts or globally available information.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "Agentic LLMs in the supply chain: towards autonomous multi-agent consensus-seeking",
-      "url": "https://doi.org/10.1080/00207543.2025.2604311"
+      "url": "https://doi.org/10.1080/00207543.2025.2604311",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "A4PS: Agentic AI-assisted advanced planning and scheduling",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0278612526000154",
+      "note": "Adjacent production scheduling context.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

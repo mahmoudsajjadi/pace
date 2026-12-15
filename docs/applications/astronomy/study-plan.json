@@ -1,0 +1,56 @@
+{
+  "name": "Astronomy and astrophysics",
+  "question": "Do literature, catalog and analysis agents improve answers to astronomical data questions under comparable resources?",
+  "design": "Use a fixed public catalog release and dated literature; define reference values and valid units before inference. Independently check generated analyses.",
+  "policies": [
+    "One astronomy assistant returns a sourced answer.",
+    "Independent answers use the same catalog-validation rule.",
+    "One assistant iterates queries with the same catalog access.",
+    "Catalog, literature and analysis agents exchange results."
+  ],
+  "outcomes": [
+    "Numerical error with units",
+    "Correct object identification",
+    "Reproducible analysis",
+    "Query counts and elapsed time"
+  ],
+  "controls": [
+    "Same catalog release",
+    "Same cross-match radius and coordinate system",
+    "Keep discovery claims separate from benchmark results"
+  ],
+  "unit": "Object ID, catalog version, measured property",
+  "industry": "Observatory data services: correct catalog analyses per analyst-hour.",
+  "interpretation": "No claim of new astronomical discovery without independent observation or validation.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "AstroMLab project and astronomy LLM resources",
+      "url": "https://huggingface.co/AstroMLab",
+      "note": "Domain model and research resources, not proof of multi-agent advantage",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

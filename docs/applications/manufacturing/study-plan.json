@@ -1,0 +1,62 @@
+{
+  "name": "Manufacturing, Industry 4.0 and industrial engineering",
+  "question": "Do planning and scheduling agents find more feasible production plans than a single assistant or established optimizer at comparable budgets?",
+  "design": "Use synthetic job-shop instances and frozen capacity constraints. Validate plans with an independent scheduling checker and include a conventional optimizer reference.",
+  "policies": [
+    "One model generates a plan.",
+    "Independent plans use the same feasibility checker.",
+    "One model iterates schedules with equal solver calls.",
+    "Planner, constraint reviewer and scheduler exchange proposed plans."
+  ],
+  "outcomes": [
+    "Feasibility",
+    "Makespan and tardiness",
+    "Constraint violations",
+    "Solver time and token cost"
+  ],
+  "controls": [
+    "Same machine calendars and job priorities",
+    "Same objective weights",
+    "Same solver access"
+  ],
+  "unit": "Instance ID, capacity scenario, schedule ID",
+  "industry": "Industrial engineering: feasible schedules per planning-hour.",
+  "interpretation": "Simulation only; no automatic machine control or safety certification.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Adaptive task planning and coordination in multi-agent manufacturing systems using large language models",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0736584526000244",
+      "note": "Role-based manufacturing coordination research",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "A4PS: Agentic AI-assisted advanced planning and scheduling",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0278612526000154",
+      "note": "Provides a domain-specific planning context",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Software engineering and coding agents",
+  "name": "Software engineering and coding agents",
   "question": "Do planner, coder and tester agents fix more software tasks than a single coding agent with the same tools and inference budget?",
   "design": "Evaluate isolated, authorized public repository tasks using fixed repository commits, dependency versions and hidden evaluation tests. Preserve patch artifacts and logs; record both accepted fixes and timeouts.",
   "policies": [
@@ -21,31 +20,44 @@
     "Use identical dependency and timeout rules; include crashes in the denominator.",
     "Do not attribute gains from extra test executions to coordination alone."
   ],
-  "unit_notes": "Task ID; repository revision; patch hash; hidden test result",
+  "unit": "Task ID; repository revision; patch hash; hidden test result",
+  "industry": "Developer tooling: independently verified issue resolutions per engineering-hour.",
+  "interpretation": "Separate the architecture effect from better verification access. Report whether a team outperforms private repair or candidate selection under the measured constraints.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "ChatDev: Communicative Agents for Software Development",
-      "url": "https://aclanthology.org/2024.acl-long.810/"
+      "url": "https://aclanthology.org/2024.acl-long.810/",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "SWE-bench",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "note": "Fixed software issue tasks and held-out testing.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

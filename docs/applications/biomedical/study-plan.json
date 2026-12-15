@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Bioinformatics and biomedical evidence",
+  "name": "Bioinformatics and biomedical evidence",
   "question": "Do specialized evidence-retrieval, extraction and verification agents improve the correctness of a biomedical evidence report at comparable resource budgets?",
   "design": "Use a frozen set of public tumor-variant or literature questions, with dated snapshots of approved evidence databases. Obtain a reference set from qualified curators and preserve source identifiers for every factual assertion.",
   "policies": [
@@ -21,35 +20,44 @@
     "Evaluate coverage and citation correctness separately; audit a blinded sample manually.",
     "Use public or appropriately authorized de-identified data; reports are research artifacts, not clinical advice."
   ],
-  "unit_notes": "Evidence question; reference claim; evidence ID; curator judgment",
+  "unit": "Evidence question; reference claim; evidence ID; curator judgment",
+  "industry": "Biomedical informatics: correct traceable claims per curator-hour.",
+  "interpretation": "A team may retrieve more evidence because it uses more queries. Compare retrieval opportunity and evidence quality separately before attributing gains to coordination.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "VERITUM: An agentic workflow for complete, reproducible, and citation-verified evidence reports on tumor variants (preprint)",
-      "url": "https://www.medrxiv.org/content/10.64898/2026.12.06.26369774v1"
+      "url": "https://www.medrxiv.org/content/10.64898/2026.12.06.26369774v1",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
     },
     {
-      "title": "A multi-agent system for automating scientific discovery",
-      "url": "https://www.nature.com/articles/s41586-026-10652-y"
+      "title": "PaperQA2: Language agents achieve superhuman synthesis of scientific knowledge",
+      "url": "https://arxiv.org/abs/2409.13740",
+      "note": "Literature retrieval and synthesis evaluation context.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

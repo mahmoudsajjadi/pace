@@ -1,0 +1,62 @@
+{
+  "name": "GIS, geospatial AI and remote sensing",
+  "question": "Do spatial reasoning agents improve reproducibility of geospatial analysis compared with a single agent using the same GIS tools?",
+  "design": "Use fixed public raster/vector datasets and spatial queries with deterministic GIS reference outputs; store analysis scripts and outputs.",
+  "policies": [
+    "One agent performs GIS analysis.",
+    "Independent spatial workflows use the same validity checks.",
+    "One agent iteratively repairs its workflow within the same tool budget.",
+    "Retrieval, spatial reasoning and validation agents coordinate."
+  ],
+  "outcomes": [
+    "Spatial query correctness",
+    "Geometry and coordinate-system validity",
+    "Reproducible outputs",
+    "GIS calls and runtime"
+  ],
+  "controls": [
+    "Identical CRS and geographic extent",
+    "Same source-data versions",
+    "Same spatial operators and tolerances"
+  ],
+  "unit": "Spatial query ID, layer version, CRS",
+  "industry": "GIS teams: correct reproducible analyses per staff-hour.",
+  "interpretation": "Avoid interpreting benchmark agreement as field validation; protect sensitive location data.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "GeoAgentic-RAG: A Multi-Agent framework for autonomous geospatial reasoning",
+      "url": "https://doi.org/10.1016/j.jag.2026.105195",
+      "note": "A direct multi-agent geospatial research connection",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "GeoAgent: a hierarchical LLM-based multi-agent architecture for autonomous spatial analysis",
+      "url": "https://doi.org/10.1080/13658816.2026.2624784",
+      "note": "Motivates testing hierarchy versus matched tool use",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

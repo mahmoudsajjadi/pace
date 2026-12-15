@@ -1,0 +1,56 @@
+{
+  "name": "Accounting, audit and financial reporting",
+  "question": "Do extraction, reconciliation and review agents improve financial-document audit task accuracy over a single analyst with the same evidence?",
+  "design": "Use public or synthetic financial statements with seeded known discrepancies and fixed reference answers. Keep document versions and review tools identical.",
+  "policies": [
+    "One assistant performs evidence reconciliation.",
+    "Independent findings use the same acceptance rule.",
+    "One assistant revises with equal calculator and document-query allowances.",
+    "Extraction, reconciliation and review agents collaborate."
+  ],
+  "outcomes": [
+    "Correct reconciliation",
+    "Missed discrepancy rate",
+    "False flags",
+    "Human review time and resource use"
+  ],
+  "controls": [
+    "Same documents and materiality rules",
+    "Same arithmetic tools",
+    "Same access restrictions"
+  ],
+  "unit": "Engagement ID, line item, supporting evidence",
+  "industry": "Audit technology: correct evidence checks per reviewer-hour.",
+  "interpretation": "No audit opinion, regulated financial advice or real client-data disclosure; independent professional review required.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "FinancialAuditBench: Benchmark Construction under Differential Privacy Using Real-World Priors",
+      "url": "https://arxiv.org/abs/2609.32835",
+      "note": "A benchmark for financial-statement audit tasks",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

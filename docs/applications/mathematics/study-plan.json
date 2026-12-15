@@ -1,0 +1,62 @@
+{
+  "name": "Mathematics and formal reasoning",
+  "question": "Do collaborating proof agents solve more formal problems than a single prover with comparable search and checker access?",
+  "design": "Use a held-out formal problem set with a fixed proof-assistant environment; accept proofs only after independent machine verification.",
+  "policies": [
+    "One model proposes a proof.",
+    "Independent proof attempts use the same checker and selection rule.",
+    "One model iteratively repairs its proof within the same allowance.",
+    "Proposer, critic and proof-checking agents collaborate."
+  ],
+  "outcomes": [
+    "Verified proof success",
+    "Invalid-proof rate",
+    "Checker invocations",
+    "Inference tokens and elapsed time"
+  ],
+  "controls": [
+    "Same theorem library version",
+    "Same timeout",
+    "No leakage from held-out solutions"
+  ],
+  "unit": "Theorem ID, library version, verifier result",
+  "industry": "Formal verification teams: accepted proofs per compute-hour.",
+  "interpretation": "Do not equate fluent informal explanations with checked proofs; report unresolved problems.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "miniF2F formal mathematics benchmark",
+      "url": "https://github.com/facebookresearch/minif2f",
+      "note": "A fixed benchmark for verifiable formal outcomes",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "Ax-Prover: a deep reasoning agentic framework for theorem proving",
+      "url": "https://iopscience.iop.org/article/10.1088/2632-2153/ae9452/meta",
+      "note": "Illustrates agentic proof search and checker-based evaluation",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

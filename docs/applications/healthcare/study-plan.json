@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Healthcare and clinical AI research",
+  "name": "Healthcare and clinical AI research",
   "question": "Does a panel of language-model agents improve clinical reasoning compared with the same model using independent samples or private revision?",
   "design": "Use retrospective, public or properly authorized de-identified clinical vignettes with pre-established reference answers. Keep clinical inputs and allowed guideline versions constant. Have qualified clinicians assess responses blinded to architecture.",
   "policies": [
@@ -21,31 +20,44 @@
     "Count failures and unanswerable cases and separate diagnostic accuracy from safety.",
     "Obtain ethics and privacy approvals as needed; no patient-facing deployment or clinical validation is implied."
   ],
-  "unit_notes": "Clinical vignette ID; reference outcome; expert rating; safety flag",
+  "unit": "Clinical vignette ID; reference outcome; expert rating; safety flag",
+  "industry": "Clinical AI research: correctly evaluated retrospective cases per clinician-hour.",
+  "interpretation": "A favorable benchmark result is a scoped research finding, not evidence of clinical safety, patient benefit or readiness for deployment. Resource parity does not replace clinical validation.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making",
-      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/90d1fc07f46e31387978b88e7e057a31-Abstract-Conference.html"
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/90d1fc07f46e31387978b88e7e057a31-Abstract-Conference.html",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
+    },
+    {
+      "title": "MDAgents (arXiv full record)",
+      "url": "https://arxiv.org/abs/2404.15155",
+      "note": "Adaptive LLM collaboration motivates resource-aware comparator design.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

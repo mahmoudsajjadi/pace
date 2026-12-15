@@ -1,0 +1,56 @@
+{
+  "name": "Journalism, media and fact-checking",
+  "question": "Does an evidence-retrieval and verification team improve fact-check accuracy over a resource-matched single-model workflow?",
+  "design": "Use public fact-check benchmark claims with dated source snapshots and gold evidence. Blind assessors to the method and include unanswerable claims.",
+  "policies": [
+    "One fact-checking agent retrieves evidence.",
+    "Independent verdicts use a fixed evidence-based rule.",
+    "One agent revises with equal search and verification budgets.",
+    "Retrieval, evidence and review agents communicate."
+  ],
+  "outcomes": [
+    "Verdict accuracy",
+    "Evidence entailment",
+    "Unsupported or missed claims",
+    "Search calls and review time"
+  ],
+  "controls": [
+    "Same corpus cutoff",
+    "Same source permissions",
+    "Keep publication labels out of prompts"
+  ],
+  "unit": "Claim ID, source snapshot, evidence ID",
+  "industry": "Newsrooms: correctly supported fact checks per editor-hour.",
+  "interpretation": "Do not publish generated claims without editorial verification; benchmark accuracy is not proof of truth in novel cases.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "Debating to verify: A robust and explainable multi-agent LLM system for fact-checking",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2405959526000883",
+      "note": "Directly relevant multi-agent fact-verification research",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

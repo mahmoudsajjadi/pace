@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Defensive cybersecurity",
+  "name": "Defensive cybersecurity",
   "question": "Do collaborating defensive analysts improve alert triage or evidence classification beyond matched independent analysis?",
   "design": "Use authorized, sanitized defensive alert records with a reference classification. Keep the task offline or in a controlled research environment; evaluate labels and evidence support rather than execution of adversarial actions.",
   "policies": [
@@ -21,31 +20,38 @@
     "Evaluate false alarms and missed detections separately.",
     "No claims about real-world security assurance without deployment-specific validation."
   ],
-  "unit_notes": "Alert ID; incident cluster; reference label; predicted label; evidence support",
+  "unit": "Alert ID; incident cluster; reference label; predicted label; evidence support",
+  "industry": "Defensive security: verified alert classifications per analyst-hour.",
+  "interpretation": "A lower false-positive rate is not necessarily a benefit if recall deteriorates. Report the trade-off and the cost of additional verification.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "LLM-Based Agents for Cybersecurity: A Systematic Review of Architectures, Applications, and Open Challenges",
-      "url": "https://www.mdpi.com/2624-800x/6/5/159"
+      "url": "https://www.mdpi.com/2624-800x/6/5/159",
+      "note": "Domain background or benchmark context; no adoption of PACE is implied.",
+      "verification": "carried forward from prior guide; author review recommended"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

@@ -1,6 +1,5 @@
 {
-  "status": "proposed design; not completed research",
-  "field": "Scientific discovery and AI scientists",
+  "name": "Scientific discovery and AI scientists",
   "question": "Does an AI scientist team generate more useful, testable hypotheses than independent generation and matched iterative critique?",
   "design": "Define a bounded scientific question and a dated literature snapshot. Evaluate candidate hypotheses using prespecified criteria and blinded domain experts; keep any downstream experimental validation independent of model selection.",
   "policies": [
@@ -21,35 +20,44 @@
     "Define novelty relative to a dated corpus, not model confidence.",
     "Keep exploratory hypotheses distinct from verified discoveries; observe domain safety and ethics requirements."
   ],
-  "unit_notes": "Research question; hypothesis ID; novelty rating; validation status",
+  "unit": "Research question; hypothesis ID; novelty rating; validation status",
+  "industry": "R&D: independently validated hypotheses per review or experiment budget.",
+  "interpretation": "Extra candidate generation can explain an apparent advantage. Report a matched candidate-selection comparator and distinguish expert judgment from demonstrated scientific discovery.",
+  "status": "proposed design; no results",
   "primary_outcome": "",
   "analysis_unit": "",
-  "sample_size_and_power_rationale": "",
-  "models_versions_seeds": "",
-  "declared_resources": {
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
     "reasoning_tokens": "",
     "total_tokens": "",
-    "monetary_cost": "",
+    "cost": "",
     "latency": "",
     "independent_samples": "",
-    "external_tool_calls": ""
+    "external_tools": ""
   },
-  "budget_tolerance_and_feasibility_rule": "",
-  "missing_measurement_policy": "",
-  "uncertainty_method": "",
-  "failure_handling": "",
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
   "information_access": "",
-  "ethics_and_data_permissions": "",
-  "results_status": "not run",
-  "method_reference": "https://arxiv.org/abs/2611.17610",
-  "domain_references": [
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
     {
       "title": "Accelerating scientific discovery with Co-Scientist",
-      "url": "https://www.nature.com/articles/s41586-026-10644-y"
+      "url": "https://www.nature.com/articles/s41586-026-10644-y",
+      "note": "Co-Scientist illustrates collaborative hypothesis-generation workflows; compare candidate and validation resources.",
+      "verification": "primary source retrieved in this audit"
     },
     {
-      "title": "A multi-agent system for automating scientific discovery",
-      "url": "https://www.nature.com/articles/s41586-026-10652-y"
+      "title": "PaperQA2",
+      "url": "https://arxiv.org/abs/2409.13740",
+      "note": "Literature retrieval and synthesis evaluation.",
+      "verification": "primary source or official project retrieved in this audit"
     }
-  ]
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
 }

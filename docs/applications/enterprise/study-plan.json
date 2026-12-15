@@ -1,0 +1,62 @@
+{
+  "name": "Enterprise automation, ERP and knowledge work",
+  "question": "Do specialized enterprise agents complete more workflow tasks than a single agent using identical permissions and system resources?",
+  "design": "Use synthetic or authorized sandbox enterprise tasks with explicit initial and target state. Require deterministic state verification and log human escalation.",
+  "policies": [
+    "One agent performs the workflow.",
+    "Independent candidate plans use the same validation rule.",
+    "One agent iterates within identical tool permissions and budgets.",
+    "Planner, system specialist and reviewer coordinate in a sandbox."
+  ],
+  "outcomes": [
+    "Correct final state",
+    "Policy violations",
+    "Escalation rate",
+    "Latency, API cost and human handling time"
+  ],
+  "controls": [
+    "Same roles and access rights",
+    "Same initial state",
+    "Same allowed mutations"
+  ],
+  "unit": "Task ID, state snapshot, expected result",
+  "industry": "Enterprise operations: valid tasks completed per total cost including human escalation.",
+  "interpretation": "No real financial transactions, live account changes or sensitive data in benchmark runs.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "WorkArena: How Capable are Web Agents at Solving Common Knowledge Work Tasks?",
+      "url": "https://servicenow.github.io/WorkArena/",
+      "note": "A reproducible enterprise workflow benchmark",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    },
+    {
+      "title": "OSWorld",
+      "url": "https://os-world.github.io/",
+      "note": "Computer-use evaluation infrastructure",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}

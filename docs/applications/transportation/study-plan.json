@@ -1,0 +1,56 @@
+{
+  "name": "Transportation and traffic research",
+  "question": "Do multiple LLM planning agents improve simulated transport analysis beyond a resource-matched single-agent planner?",
+  "design": "Use fixed historical or synthetic traffic scenarios with offline simulation and deterministic feasibility checks; include a non-LLM transport model.",
+  "policies": [
+    "One agent proposes an analysis or schedule.",
+    "Independent plans use the same simulator and ranking rule.",
+    "One agent iterates with the same simulation and time allowance.",
+    "Planning, demand and review agents coordinate offline."
+  ],
+  "outcomes": [
+    "Simulation-based delay",
+    "Constraint violations",
+    "Plan validity",
+    "Simulator runs and elapsed time"
+  ],
+  "controls": [
+    "Same demand traces and network",
+    "Same simulation seeds",
+    "Same objective functions"
+  ],
+  "unit": "Scenario ID, demand seed, network version",
+  "industry": "Transport planners: feasible scenarios evaluated per staff-hour.",
+  "interpretation": "No deployment to live traffic systems; offline simulation is not safety validation.",
+  "status": "proposed design; no results",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_rationale": "",
+  "model_versions_seeds": "",
+  "resource_axes": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tools": ""
+  },
+  "domain_resources": "",
+  "budget_tolerance_and_direction": "",
+  "information_access": "",
+  "aggregation_rule": "",
+  "missing_measurements": "",
+  "failure_handling": "",
+  "uncertainty_analysis": "",
+  "ethics_permissions": "",
+  "artifact_links": "",
+  "references": [
+    {
+      "title": "LLMLight: Large Language Models as Traffic Signal Control Agents",
+      "url": "https://arxiv.org/abs/2312.16044",
+      "note": "A related LLM-agent research setting, evaluate only in simulation",
+      "verification": "primary source or official project retrieved or identified in this audit"
+    }
+  ],
+  "method_reference": "https://arxiv.org/abs/2611.17610"
+}
