@@ -1,0 +1,55 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Social science and agent-based simulation",
+  "question": "Do interactions between simulated language-model agents improve the validity of an agent-based social model relative to noninteractive or conventional controls?",
+  "design": "Define a social-science construct and comparison target before simulation. Use documented agent populations, interaction networks, seeds and external validation data. The experimental unit is often a simulation run, not a single generated utterance.",
+  "policies": [
+    "A conventional non-LLM agent-based or statistical reference model.",
+    "Independent LLM-generated responses under the same population assumptions.",
+    "A noninteractive LLM policy with matched observation and generation opportunities.",
+    "An interactive LLM society with a frozen network and communication policy."
+  ],
+  "outcomes": [
+    "Agreement with independent empirical patterns",
+    "Sensitivity to agent profiles, prompts and network assumptions",
+    "Distributional outcomes, stability and run-to-run variation",
+    "Total simulation steps, agent calls, tokens and compute time"
+  ],
+  "controls": [
+    "Keep agent count, simulated time and exogenous events comparable.",
+    "Assess representativeness separately from language plausibility.",
+    "Report multiple seeds; use run-level or cluster-aware inference.",
+    "Do not treat simulated people as evidence of actual public opinion or behavior."
+  ],
+  "unit_notes": "Simulation run ID; seed; population spec; network; observed summary",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "Beyond static responses: multi-agent LLM systems as a new paradigm for social science research",
+      "url": "https://www.nature.com/articles/s41599-026-08832-2"
+    },
+    {
+      "title": "Large language models empowered agent-based modeling and simulation: a survey and perspectives",
+      "url": "https://www.nature.com/articles/s41599-024-03611-3"
+    }
+  ]
+}

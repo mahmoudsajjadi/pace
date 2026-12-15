@@ -1,0 +1,51 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Software engineering and coding agents",
+  "question": "Do planner, coder and tester agents fix more software tasks than a single coding agent with the same tools and inference budget?",
+  "design": "Evaluate isolated, authorized public repository tasks using fixed repository commits, dependency versions and hidden evaluation tests. Preserve patch artifacts and logs; record both accepted fixes and timeouts.",
+  "policies": [
+    "One coding agent attempts a patch in a fixed sandbox.",
+    "Independent patch candidates are selected by a fixed validation rule.",
+    "One agent performs iterative repair using identical test and tool allowances.",
+    "Planner, implementer and reviewer exchange messages with the same sandbox and budget."
+  ],
+  "outcomes": [
+    "Task resolution on held-out tests",
+    "Regression failures and invalid patches",
+    "Human code review quality on a blinded subset",
+    "Input/output tokens, tool calls, test executions, CPU time and latency"
+  ],
+  "controls": [
+    "Give all policies the same repository state, tests, runtime and edit permissions.",
+    "Prevent leakage from held-out tests and distinguish test-time selection from final evaluation.",
+    "Use identical dependency and timeout rules; include crashes in the denominator.",
+    "Do not attribute gains from extra test executions to coordination alone."
+  ],
+  "unit_notes": "Task ID; repository revision; patch hash; hidden test result",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "ChatDev: Communicative Agents for Software Development",
+      "url": "https://aclanthology.org/2024.acl-long.810/"
+    }
+  ]
+}

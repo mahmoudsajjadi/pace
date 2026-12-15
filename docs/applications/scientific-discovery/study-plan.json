@@ -1,0 +1,55 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Scientific discovery and AI scientists",
+  "question": "Does an AI scientist team generate more useful, testable hypotheses than independent generation and matched iterative critique?",
+  "design": "Define a bounded scientific question and a dated literature snapshot. Evaluate candidate hypotheses using prespecified criteria and blinded domain experts; keep any downstream experimental validation independent of model selection.",
+  "policies": [
+    "One model generates a ranked hypothesis list.",
+    "Independent candidate sets are combined with the same ranking rule.",
+    "One model iteratively critiques and revises proposals with the same evidence and budget.",
+    "A generator, critic and synthesis team exchanges messages and produces a ranked list."
+  ],
+  "outcomes": [
+    "Expert-rated plausibility, novelty and testability",
+    "Reference-supported claims and duplicate hypotheses",
+    "Independent computational or experimental validation where feasible",
+    "Tokens, literature retrievals, simulation calls, laboratory resources and expert time"
+  ],
+  "controls": [
+    "Fix the number of submitted candidates or report coverage separately.",
+    "Give each arm the same search corpus and validation tool access.",
+    "Define novelty relative to a dated corpus, not model confidence.",
+    "Keep exploratory hypotheses distinct from verified discoveries; observe domain safety and ethics requirements."
+  ],
+  "unit_notes": "Research question; hypothesis ID; novelty rating; validation status",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "Accelerating scientific discovery with Co-Scientist",
+      "url": "https://www.nature.com/articles/s41586-026-10644-y"
+    },
+    {
+      "title": "A multi-agent system for automating scientific discovery",
+      "url": "https://www.nature.com/articles/s41586-026-10652-y"
+    }
+  ]
+}

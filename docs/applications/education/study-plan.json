@@ -1,0 +1,55 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Education and intelligent tutoring",
+  "question": "Does a tutor–critic–assessor team improve feedback or learning outcomes beyond an equally resourced single-model tutor?",
+  "design": "Compare feedback on the same anonymized or synthetic student essays, using a common rubric and frozen source materials. Randomize output presentation to blinded educators; group analyses by student or classroom when observations repeat.",
+  "policies": [
+    "One tutor produces feedback in a single pass (weak diagnostic baseline).",
+    "Independent tutor feedback drafts with a fixed selection or aggregation rule.",
+    "One tutor revises its own feedback using the same total token allowance, rubric and retrieval access.",
+    "Tutor, critic and assessor communicate under the same declared budget; retain separate logs."
+  ],
+  "outcomes": [
+    "Rubric-aligned feedback accuracy and actionable specificity",
+    "Incorrect feedback and inappropriate hints",
+    "Blinded educator ratings; actual learning gain and delayed retention only in a separately designed learner study",
+    "Tokens, calls, retrieval queries, latency and educator review time"
+  ],
+  "controls": [
+    "Use identical rubrics, student context and reference answers.",
+    "Keep feedback length limits and assessment procedures comparable.",
+    "Distinguish quality of generated feedback from measured improvement in student learning.",
+    "Obtain appropriate consent and ethics approval for learner data; do not publish student records."
+  ],
+  "unit_notes": "Student essays; rubric dimension; educator rating; student/classroom cluster",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "A Comparative Empirical Evaluation of Single-Agent and Multi-Agent LLM Prompting Strategies for Automated Formative Feedback in Education",
+      "url": "https://www.suaspress.org/ojs/index.php/JIET/article/view/v1n2a05"
+    },
+    {
+      "title": "AI-Powered Educational Agents: Opportunities, Innovations, and Ethical Challenges",
+      "url": "https://www.mdpi.com/2078-2489/16/6/469"
+    }
+  ]
+}

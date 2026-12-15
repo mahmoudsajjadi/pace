@@ -1,0 +1,55 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Law and legal reasoning",
+  "question": "Does multi-agent legal debate improve supported legal reasoning over a resource-matched single-model policy?",
+  "design": "Use public legal reasoning tasks or properly licensed document sets with a fixed jurisdiction and law-as-of date. Evaluate outputs using reference answers and qualified legal reviewers; record exact cited authorities.",
+  "policies": [
+    "One model analyzes the same legal question and corpus.",
+    "Independent analyses are selected or aggregated using a fixed rubric.",
+    "One model revises its legal analysis using identical retrieval and token budgets.",
+    "Argument, counterargument and synthesis agents communicate with the same authorities."
+  ],
+  "outcomes": [
+    "Task-specific legal reasoning accuracy",
+    "Citation validity, jurisdiction relevance and authority support",
+    "Unsupported legal propositions, omissions and abstention",
+    "Tokens, search calls, documents examined, latency and reviewer time"
+  ],
+  "controls": [
+    "Freeze applicable jurisdiction, time and source corpus.",
+    "Verify citations against actual sources; do not reward plausible fabricated case names.",
+    "Keep reference answers and legal review blinded to system identity.",
+    "Do not claim this benchmark substitutes for licensed legal judgment; protect privileged material."
+  ],
+  "unit_notes": "Legal task ID; jurisdiction; source date; citation support",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "L-MAD: A Systematic Evaluation of Multi-Agent Debate Structures in Legal Reasoning",
+      "url": "https://proceedings.mlr.press/v356/nguyen26a.html"
+    },
+    {
+      "title": "LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/89e44582fd28ddfea1ea4dcb0ebbf4b0-Abstract-Datasets_and_Benchmarks.html"
+    }
+  ]
+}

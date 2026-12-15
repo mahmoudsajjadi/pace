@@ -1,0 +1,51 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Robotics and engineering",
+  "question": "Does inter-robot language-model communication improve planning quality compared with noncommunicating or centralized planning under comparable resources?",
+  "design": "Start with safe simulation tasks, fixed initial states, robot capabilities and a shared evaluation environment. Separate language planning from physical execution and controller performance.",
+  "policies": [
+    "A centralized planner has all permissible observations.",
+    "Independent plan candidates use an identical feasibility checker.",
+    "One planner revises candidates with matched planning and simulator calls.",
+    "Distributed robot planners share messages under declared communication and computation limits."
+  ],
+  "outcomes": [
+    "Simulation task completion and plan feasibility",
+    "Constraint violations and failed executions",
+    "Planning latency, simulator calls and communication traffic",
+    "LLM tokens, compute and separately measured execution energy if available"
+  ],
+  "controls": [
+    "Keep actuator capability, sensor access, initial states and safety limits identical where appropriate.",
+    "Use pooled versus partitioned observation comparisons to isolate information effects.",
+    "Account separately for simulator/validator calls, communication and physical execution.",
+    "Do not infer safe real-world operation from simulation performance."
+  ],
+  "unit_notes": "Scenario ID; simulator seed; robot capability; feasibility result",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "RoCo: Dialectic Multi-Robot Collaboration with Large Language Models",
+      "url": "https://project-roco.github.io/"
+    }
+  ]
+}

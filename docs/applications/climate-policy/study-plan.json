@@ -1,0 +1,51 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Climate research and public policy",
+  "question": "Does a multi-perspective AI analysis team improve evidence-grounded policy assessments compared with an equally resourced single model?",
+  "design": "Select historical, public policy analysis tasks and frozen climate and socioeconomic datasets. Establish a rubric with domain experts that evaluates evidence, uncertainty and trade-offs rather than agreement with a preferred policy.",
+  "policies": [
+    "One model analyzes the same data and scenario.",
+    "Independent analyses are aggregated using a fixed synthesis rule.",
+    "A single model iteratively checks assumptions under the same budget.",
+    "Environmental, economic and policy agents exchange assessments with equal source and model access."
+  ],
+  "outcomes": [
+    "Factual support and traceability to source data",
+    "Explicit treatment of uncertainty and trade-offs",
+    "Consistency across scenarios and expert-rated completeness",
+    "Tokens, data queries, simulation/analysis calls and review time"
+  ],
+  "controls": [
+    "Fix data vintage, scenarios and assumptions; record unavailable data.",
+    "Report disagreements and avoid equating consensus with truth.",
+    "Separate evidence quality from normative policy preferences.",
+    "Model outputs are research support, not validated forecasts or authoritative policy decisions."
+  ],
+  "unit_notes": "Policy question; scenario; evidence citation; uncertainty rating",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "ClimatePolicyGen: A multi-agent framework for climate policy generation using multivariate and multimodal time series inputs",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2667305326000372"
+    }
+  ]
+}

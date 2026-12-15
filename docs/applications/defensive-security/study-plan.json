@@ -1,0 +1,51 @@
+{
+  "status": "proposed design; not completed research",
+  "field": "Defensive cybersecurity",
+  "question": "Do collaborating defensive analysts improve alert triage or evidence classification beyond matched independent analysis?",
+  "design": "Use authorized, sanitized defensive alert records with a reference classification. Keep the task offline or in a controlled research environment; evaluate labels and evidence support rather than execution of adversarial actions.",
+  "policies": [
+    "One defensive analysis model reviews the alert evidence.",
+    "Independent classification candidates are combined by a fixed rule.",
+    "One model revises its classification with the same evidence and budget.",
+    "A triage, evidence-review and quality-check team communicates within the same budget."
+  ],
+  "outcomes": [
+    "Precision, recall and false-positive rate on fixed labels",
+    "Calibration, abstention and analyst-rated evidence quality",
+    "Processing time and failures",
+    "Tokens, allowed read-only queries and analyst review effort"
+  ],
+  "controls": [
+    "Use only authorized data and systems; remove secrets and personal identifiers.",
+    "Keep evidence access and alert mix equal; split by incident to avoid leakage.",
+    "Evaluate false alarms and missed detections separately.",
+    "No claims about real-world security assurance without deployment-specific validation."
+  ],
+  "unit_notes": "Alert ID; incident cluster; reference label; predicted label; evidence support",
+  "primary_outcome": "",
+  "analysis_unit": "",
+  "sample_size_and_power_rationale": "",
+  "models_versions_seeds": "",
+  "declared_resources": {
+    "reasoning_tokens": "",
+    "total_tokens": "",
+    "monetary_cost": "",
+    "latency": "",
+    "independent_samples": "",
+    "external_tool_calls": ""
+  },
+  "budget_tolerance_and_feasibility_rule": "",
+  "missing_measurement_policy": "",
+  "uncertainty_method": "",
+  "failure_handling": "",
+  "information_access": "",
+  "ethics_and_data_permissions": "",
+  "results_status": "not run",
+  "method_reference": "https://arxiv.org/abs/2611.17610",
+  "domain_references": [
+    {
+      "title": "LLM-Based Agents for Cybersecurity: A Systematic Review of Architectures, Applications, and Open Challenges",
+      "url": "https://www.mdpi.com/2624-800x/6/5/159"
+    }
+  ]
+}
