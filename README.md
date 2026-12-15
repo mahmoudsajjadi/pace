@@ -66,7 +66,7 @@ Category C requires measured resources and a declared matching tolerance. Missin
 **PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs**
 
 **Author:** Seyed Mahmoud Sajjadi Mohammadabadi  
-**Affiliation:** Department of Computer Science and Engineering, University of Nevada, Reno  
+**Affiliation:** University of Nevada, Reno  
 **Correspondence:** `mahmoud.sajjadi@unr.edu`  
 **Status:** Preprint under peer review ([arXiv:2611.17610](https://arxiv.org/abs/2611.17610), v2 revised November 22, 2026; [HTML version](https://arxiv.org/html/2611.17610v2)). No conference endorsement or certification is claimed.  
 **Assets:** Visual Cheatsheet: [`docs/assets/pace_cheatsheet.pdf`](docs/assets/pace_cheatsheet.pdf) | Local Workbench: [`docs/workbench.html`](docs/workbench.html) | Citation Guide: [How to Cite PACE](https://mahmoudsajjadi.github.io/pace/cite/)

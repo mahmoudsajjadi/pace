@@ -8,7 +8,7 @@ abstract: "Software, extracted data, and analysis code for comparing multi-agent
 authors:
   - family-names: "Sajjadi Mohammadabadi"
     given-names: "Seyed Mahmoud"
-    affiliation: "Department of Computer Science and Engineering, University of Nevada, Reno"
+    affiliation: "University of Nevada, Reno"
     email: "mahmoud.sajjadi@unr.edu"
 license: "Apache-2.0"
 repository-code: "https://github.com/mahmoudsajjadi/pace"
@@ -41,7 +41,7 @@ preferred-citation:
   authors:
     - family-names: "Sajjadi Mohammadabadi"
       given-names: "Seyed Mahmoud"
-      affiliation: "Department of Computer Science and Engineering, University of Nevada, Reno"
+      affiliation: "University of Nevada, Reno"
   year: 2026
   doi: "10.48550/arXiv.2611.17610"
   url: "https://arxiv.org/abs/2611.17610"

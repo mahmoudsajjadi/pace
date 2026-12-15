@@ -2,7 +2,7 @@
 
 > **Project:** PACE (Parity-Aware Compute Evaluation), package `pace-eval` (v0.3.1, Apache-2.0)
 > **Paper:** PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs (Preprint, under peer review)
-> **Author:** Seyed Mahmoud Sajjadi Mohammadabadi (Department of Computer Science and Engineering, University of Nevada, Reno)
+> **Author:** Seyed Mahmoud Sajjadi Mohammadabadi (University of Nevada, Reno)
 > **Canonical Website:** https://mahmoudsajjadi.github.io/pace/
 > **arXiv:** https://arxiv.org/abs/2611.17610 (HTML v2: https://arxiv.org/html/2611.17610v2 | PDF: https://arxiv.org/pdf/2611.17610 | DOI: 10.48550/arXiv.2611.17610)
 > **GitHub:** https://github.com/mahmoudsajjadi/pace
