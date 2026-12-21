@@ -89,6 +89,11 @@
 pace pool-size --agents 3 --rounds 2 --prompt-tokens 400 --msg-tokens 100
 # k_tok 7.200 (r=0.2000), recommended pool size 8</code></pre>
 
+  <h2>Evaluating LangGraph, AutoGen, CrewAI, and Inspect AI workflows</h2>
+  <p>PACE does not require rewriting your agent graph. Export per-item accuracy, total tokens (including inter-agent messages and tool outputs), cost, and elapsed latency from your <strong>LangGraph</strong>, <strong>AutoGen</strong>, <strong>CrewAI</strong>, or <strong>Inspect AI</strong> runs into two JSONL files (one for the multi-agent run and one for a single-agent self-consistency baseline sized to $k \ge k_{\mathrm{tok}}$ with identical tools), then run:</p>
+  <pre><code>pace compare-logs --sas single_agent.jsonl --mas multi_agent.jsonl --card-out eval_card.tex</code></pre>
+  <p>For end-to-end adapters and workflow pairings with HAL and MAST, see the <a href="https://mahmoudsajjadi.github.io/pace/applications/evaluation-workflows/">evaluation workflows guide</a> and <a href="https://mahmoudsajjadi.github.io/pace/related-methodologies/">related methodologies comparison</a>.</p>
+
   <h2>Checklist before you ship or review a multi-agent system</h2>
   <ol>
     <li><strong>Log the resources of both arms:</strong> thinking tokens, total tokens, dollar cost, latency, number of independent samples, and external tool or verifier calls.</li>
