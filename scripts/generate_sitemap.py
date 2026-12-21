@@ -3,61 +3,67 @@ from __future__ import annotations
 
 import pathlib
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 BASE = "https://mahmoudsajjadi.github.io/pace/"
-DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
+REPO = pathlib.Path(__file__).resolve().parent.parent
+DOCS = REPO / "docs"
 EXTRA_ASSETS = ["assets/pace_cheatsheet.pdf"]
 
 
-def existing_lastmods(sitemap_path: pathlib.Path) -> dict[str, str]:
-    if not sitemap_path.exists():
-        return {}
-    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    tree = ET.parse(sitemap_path)
-    out: dict[str, str] = {}
-    for url_el in tree.getroot().findall("sm:url", ns):
-        loc = url_el.findtext("sm:loc", default="", namespaces=ns).strip()
-        lm = url_el.findtext("sm:lastmod", default="", namespaces=ns).strip()
-        if loc and lm:
-            out[loc] = lm
-    return out
+def git_lastmod(path: pathlib.Path, fallback: str) -> str:
+    try:
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", str(path.relative_to(REPO))],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        out = res.stdout.strip()
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", out):
+            return out
+    except Exception:
+        pass
+    return fallback
 
 
-def collect_canonical_urls() -> list[str]:
-    urls: set[str] = set()
+def collect_canonical_entries(today: str) -> list[tuple[str, str]]:
+    entries: dict[str, str] = {}
     for html_file in sorted(DOCS.rglob("*.html")):
         txt = html_file.read_text(encoding="utf-8", errors="replace")
         if re.search(r'content="[^"]*noindex', txt, re.I):
             continue
         m = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', txt, re.I)
         if m:
-            urls.add(m.group(1).strip())
+            entries[m.group(1).strip()] = git_lastmod(html_file, today)
     for asset in EXTRA_ASSETS:
-        if (DOCS / asset).exists():
-            urls.add(BASE + asset)
-    return sorted(urls)
+        asset_path = DOCS / asset
+        if asset_path.exists():
+            entries[BASE + asset] = git_lastmod(asset_path, today)
+    return sorted(entries.items(), key=lambda x: x[0])
 
 
 def main() -> None:
     sitemap_xml = DOCS / "sitemap.xml"
     sitemap_txt = DOCS / "sitemap.txt"
-    old_lm = existing_lastmods(sitemap_xml)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    urls = collect_canonical_urls()
+    entries = collect_canonical_entries(today)
     urlset = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
-    for u in urls:
+    for u, lm in entries:
         url_el = ET.SubElement(urlset, "url")
         ET.SubElement(url_el, "loc").text = u
-        ET.SubElement(url_el, "lastmod").text = old_lm.get(u, today)
+        ET.SubElement(url_el, "lastmod").text = lm
 
     tree = ET.ElementTree(urlset)
     ET.indent(tree, space="  ")
     tree.write(sitemap_xml, encoding="utf-8", xml_declaration=True)
-    sitemap_txt.write_text("\n".join(urls) + "\n", encoding="utf-8")
-    print(f"Generated {len(urls)} canonical URLs in sitemap.xml and sitemap.txt")
+    sitemap_txt.write_text("\n".join(u for u, _ in entries) + "\n", encoding="utf-8")
+    unique_dates = len({lm for _, lm in entries})
+    print(f"Generated {len(entries)} canonical URLs ({unique_dates} distinct lastmod dates)")
 
 
 if __name__ == "__main__":
